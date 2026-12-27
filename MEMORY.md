@@ -3,6 +3,39 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
+## 2026-12-27: Final bootstrap corrections (not a milestone session)
+
+Branch `bootstrap/planning-docs`, on top of `9447e69`. Committed locally at the user's
+request. Not pushed, and no PR opened. Run by Claude Code on Opus 5.5.
+
+**What it did**
+- Recorded the planner's verified repository-tree count of RegBench-Py JSON records
+  (77 positive, 77 negative) in DECISIONS.md D5. It is attributed to the planner's earlier
+  inspection of https://github.com/wenwen-666/ORION.
+- Recorded the planner's two checked examples in D6: pylint-dev/astroid#2459 and
+  ManimCommunity/manim#3520. Their before and after commit IDs were checked against GitHub
+  metadata. The other 152 records have not been independently checked by the planner.
+- Checked that both example PR links return HTTP 200. That shows the pages exist. It does
+  not check commit IDs.
+- Updated unresolved questions 4 and 5 below.
+
+**Issues hit**
+- The brief gives no labels or commit IDs for the two examples, so D6 does not record them.
+
+**What changed**
+- DECISIONS.md: the header notes (what the planner's inspection covers, link-check dates),
+  D5 and D6.
+- MEMORY.md: this entry, and unresolved questions 4 and 5.
+- AGENTS.md, CLAUDE.md, PLAN.md, README.md, LICENSE and .gitignore are unchanged.
+
+**What is done**
+- Record counts are verified by the planner (D5).
+- Full-dataset commit validation is not done. The planner checked 2 of 154 records; 152 are
+  unchecked (D6).
+- The Python package name stays undecided, pending the user's approval.
+- No application code was written. No milestone 1 session has started. Gate 1 has not
+  passed.
+
 ## 2026-12-26: Repository bootstrap (not a milestone session)
 
 Branch `bootstrap/planning-docs`, created locally from `main` at `a92bc16`. Not pushed, and
@@ -45,10 +78,13 @@ names Sonnet 5.6, high for milestone 1 work.
 2. **Docker runtime:** none is installed, and which one to use is the user's choice. It is
    needed before Docker work starts.
 3. **ARM compatibility:** whether benchmark projects build in Docker on arm64 is unmeasured.
-4. **RegBench-Py metadata:** the 77/77 record counts and the 154 commit pairs are
-   unverified. Session 1 inspects them.
-5. **Earlier spot check:** which two records were checked against GitHub earlier is not
-   recorded.
+4. **RegBench-Py commit validation:** the record counts are verified by the planner
+   (77 positive, 77 negative; DECISIONS.md D5). Full-dataset commit validation is not done.
+   Only 2 of 154 records had their before and after commit IDs checked against GitHub
+   metadata (D6). The other 152 are unchecked. Session 1 inspects the records.
+5. **Earlier spot check:** resolved 2026-12-27. The two checked records are
+   pylint-dev/astroid#2459 and ManimCommunity/manim#3520 (D6). Their labels and commit IDs
+   are not recorded in this repository.
 6. **Licences:** ORION's licence is unverified. The Testora (MIT) and AIDev (CC BY 4.0)
    claims were not re-checked during bootstrap.
 7. **Package name:** the spec's layout uses `undeclared/`. The package directory name under

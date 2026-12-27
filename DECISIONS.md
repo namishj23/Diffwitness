@@ -2,11 +2,12 @@
 
 Each decision lists its source and how far it has been verified. "The spec" is the revised
 project specification described in AGENTS.md. "Planner's earlier inspection" means
-inspection done by the project planner before bootstrap. Its details are not stored in this
-repository.
+inspection done by the project planner before bootstrap. Only the results quoted below are
+recorded here. The inspection's working notes are not stored in this repository.
 
-On 2026-12-26 every source URL below returned HTTP 200 (`curl -L`). A 200 response only
-shows that the page exists. It does not verify the claim.
+Every source URL below returned HTTP 200 (`curl -L`): the two pull request links in D6 on
+2026-12-27, all others on 2026-12-26. A 200 response only shows that the page exists. It
+does not verify the claim.
 
 ## D1. Working project name is DiffWitness
 
@@ -42,20 +43,27 @@ shows that the page exists. It does not verify the claim.
 
 ## D5. RegBench-Py contains 77 positive and 77 negative JSON records
 
-- Date: 2026-12-26
+- Date: 2026-12-26. Verification result recorded 2026-12-27.
 - Source: planner's earlier inspection of https://github.com/wenwen-666/ORION
+- Verification: verified by the planner's count of the repository tree, which found
+  77 positive and 77 negative RegBench-Py JSON records (154 in total). Claude Code has not
+  re-counted them.
+- Scope: this verifies the record counts only. Commit IDs are covered by D6.
 - Supporting source:
   - The spec (p.4) cites the RegBench-Py paper (https://arxiv.org/abs/2610.35223, Table I).
   - It states that the benchmark has 77 PRs that caused a regression and 77 clean ones.
   - The paper itself was not read during bootstrap.
-- Verification: not re-counted during bootstrap. Milestone 1 session 1 inspects the records.
 
 ## D6. Only two example records were checked against GitHub
 
-- Date: 2026-12-26
+- Date: 2026-12-26. Examples recorded 2026-12-27.
 - Source: planner's earlier inspection.
-- Two example records were checked against GitHub. Which two is not recorded.
-- The 154 commit pairs have not all been checked independently.
+- Checked examples. For each, the planner checked the before and after commit IDs against
+  GitHub metadata:
+  - https://github.com/pylint-dev/astroid/pull/2459
+  - https://github.com/ManimCommunity/manim/pull/3520
+- The remaining 152 records have not been independently checked by the planner.
+- This file does not record the two examples' labels or their commit IDs.
 
 ## D7. ORION licence was not verified
 
