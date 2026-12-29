@@ -62,6 +62,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
   Docker, and Docker.app and OrbStack.app are absent.
 - Later update (2026-12-30): Docker Desktop is installed (D25). The pinned Python 3.12 image
   runs on arm64. No benchmark project has been built yet, so this stays unverified.
+- Later update (2026-12-30): one of the 20 sampled PRs, saltstack/salt#62043, builds and runs
+  on arm64 at both commits. The other 19 have not been tried.
 
 ## D5. RegBench-Py contains 77 positive and 77 negative JSON records
 
@@ -93,6 +95,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
 - This file does not record the two examples' labels or their commit IDs.
 - Later update (2026-12-29): Roadmap v2 reports that both versions of every PR could be
   fetched from GitHub on 28 December (D15).
+- Later update (2026-12-30): Claude Code checked all 20 sampled PRs. Every commit pair exists.
+  For 17, the pair's diff matches the whole PR; for 3 it does not (D27).
 
 ## D7. ORION licence was not verified
 
@@ -335,8 +339,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
   file system and a private read-only `/work` with the caller's files. `/tmp` is the only
   writable place. Docker leaves `/dev/shm` and `/dev/mqueue` writable even with `--read-only`,
   so both are closed explicitly.
-- **Default limits:** 60 s, 1 GiB memory, 1 CPU, 128 processes, 1 MiB of output, 256 MiB in
-  `/tmp`. Callers can change them within fixed bounds but cannot switch one off.
+- **Default limits:** 60 s, 1 GiB memory, 1 CPU, 128 processes, 1,024 open files, 1 MiB of
+  output, 256 MiB in `/tmp`. Callers can change them within fixed bounds but cannot switch one off.
 - **Secrets:** docker commands run with an empty Docker configuration and four environment
   variables. Callers pass file contents, never host paths. Only a local Docker socket is used.
 - **Images:** built in a separate step with network access and no secrets. The runner never
@@ -367,15 +371,44 @@ A 200 response only shows that the page exists. It does not verify the claim.
 - **Remaining gap:** macOS grants the Docker app access to the whole Desktop folder. It has no
   per-folder choice. The limit above applies to what containers can be given.
 
+## D26. How the two versions are built and run
+
+- Date: 2026-12-30
+- Source: Roadmap v2 p.4 (sessions 3 to 5). The user approved combining the three sessions.
+- **Shared environment:** packages are resolved once, from the before version's own
+  requirements, with `uv` limited to releases published by the PR's merge date. Both versions
+  run on that one image, so Python and packages cannot differ. Each version's own requirements
+  are resolved too, so a PR that changes its dependencies is recorded.
+- **Recipes:** `bench/recipes.py` holds a hand-written recipe and one chosen test per PR. The
+  Python image is pinned by digest.
+- **Runs:** each of the three runs uses a new container. The recorded status is pass, fail (an
+  assertion did not hold), error or timeout. A missing, malformed or duplicate report, a skipped
+  test, or a run stopped for output or memory is an error, never a pass.
+- **Pairing:** records with a different PR, test or test file, or without runs 1 to 3 in order,
+  are refused. No verdict is given.
+- **Tuning only:** `bench pair` refuses every PR outside the tuning split.
+- **Known limit:** the report comes from the same process as the project's code. A hostile
+  project could forge it. The random token only guards against accidents.
+
+## D27. For some PRs, the benchmark's commits cover only the last commit
+
+- Date: 2026-12-30. Checked by Claude Code with GitHub's API, for the 20 sampled PRs only.
+- For saltstack/salt#62043, pypa/pipenv#6208 and pypa/pipenv#6178, the before commit already
+  contains the PR's earlier commits. For Salt, the whole PR changes 5 files (+99 -24), while
+  before to after changes 1 file (+2 -2).
+- **For now:** the benchmark's commits are used unchanged.
+- **Open:** whether to keep them or use the PR's real starting point is the user's decision. It
+  also matters later, because the description covers the whole PR while the diff does not.
+
 ## Open questions (as of 2026-12-30)
 
 1. **Python package name:** undecided, pending the user's approval (D1, D16, D23).
 2. **Docker's macOS permission:** covers the whole Desktop folder (D25).
-3. **ARM compatibility:** unmeasured (D4).
+3. **ARM compatibility:** 1 of 20 sampled PRs builds; 19 not tried (D4).
 4. **ORION reuse terms:** the authors' reply is pending. Its status is not known to Claude
    Code (D17).
-5. **Metadata check:** matching commit IDs to GitHub metadata is still recorded for 2 of 154
-   PRs only (D6, D15). None of the 20 sampled PRs has been fetched yet.
+5. **Commit pairs:** 3 of the 20 sampled PRs have a pair that covers only the last commit. Which
+   commits to use is the user's decision (D27). The other 134 PRs have not been checked.
 6. **Roadmap PDFs:** both are untracked in the project directory. Whether to commit them is
    the user's decision.
 7. **Repository count:** the paper says 65 repositories; the records give 62 (D22).

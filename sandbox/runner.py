@@ -47,11 +47,13 @@ class Limits:
     processes: int = 128
     output_bytes: int = _MIB
     tmp_mib: int = 256
+    open_files: int = 1024
 
     def __post_init__(self) -> None:
         ceilings = {
             "seconds": (0.1, 3600), "memory_mib": (16, 16384), "cpus": (0.1, 16),
             "processes": (1, 4096), "output_bytes": (1, 64 * _MIB), "tmp_mib": (1, 8192),
+            "open_files": (16, 65536),
         }
         for name, (low, high) in ceilings.items():
             value = getattr(self, name)
@@ -97,7 +99,7 @@ def create_arguments(
         "--pids-limit", str(limits.processes),
         "--ulimit", f"cpu={cpu_seconds}:{cpu_seconds}",
         "--ulimit", "core=0:0",
-        "--ulimit", "nofile=1024:1024",
+        "--ulimit", f"nofile={limits.open_files}:{limits.open_files}",
         "--log-driver", "none",  # otherwise flooded output would fill the disk
         # Behaviour
         "--init", "--no-healthcheck", "--hostname", "sandbox",

@@ -3,6 +3,7 @@
     python3 -m bench resolve-repositories   # once: freeze canonical repository identities
     python3 -m bench split                  # write bench/data/split.json
     python3 -m bench split --check          # regenerate in memory; exit 1 if the file differs
+    python3 -m bench pair PR_URL            # run one tuning PR's test on both versions (Docker)
 
 Exit codes: 0 success, 1 --check found a difference, 2 usage error, 3 bad input data,
 4 no exact split exists (stop for the user's decision, rule 3).
@@ -26,6 +27,7 @@ from bench.identity import (
     identities_to_json,
     resolve,
 )
+from bench.pairs import PairError, result_path, run_planned_pair
 from bench.regbench import DatasetError, Label, load_prs, verify_checkout
 from bench.split import (
     FINAL,
@@ -37,10 +39,13 @@ from bench.split import (
     render_json,
     split_to_json,
 )
+from sandbox.client import SandboxError
+from sandbox.results import RecordError
 
 DEFAULT_ORION = Path("external/ORION")
 DEFAULT_REPOSITORIES = Path("bench/data/repositories.json")
 DEFAULT_SPLIT = Path("bench/data/split.json")
+DEFAULT_RESULTS = Path("bench/results/milestone1")
 
 EXIT_OK, EXIT_DIFFERS, EXIT_BAD_INPUT, EXIT_INFEASIBLE = 0, 1, 3, 4
 
@@ -115,6 +120,21 @@ def _split(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _pair(args: argparse.Namespace) -> int:
+    verify_checkout(args.orion)
+    record = run_planned_pair(args.orion, args.split, args.pr)
+    path = result_path(args.results, args.pr)
+    write_atomically(path, record.to_json())
+    print(f"built: environment {record.environment_build_seconds} s, before "
+          f"{record.before.build_seconds} s, after {record.after.build_seconds} s")
+    for version in (record.before, record.after):
+        for run in version.runs:
+            print(f"{version.side} run {run.number}: {run.status.value} in {run.seconds} s "
+                  f"(test {run.test_seconds} s) {run.detail}".rstrip())
+    print(f"wrote {path}")
+    return EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python3 -m bench", description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -140,6 +160,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--check", action="store_true", help="compare a fresh run with --out; write nothing"
     )
     split_cmd.set_defaults(handler=_split)
+
+    pair_cmd = commands.add_parser("pair", help="run one tuning PR's test on both versions")
+    pair_cmd.add_argument("pr", help="pull request URL")
+    pair_cmd.add_argument("--orion", type=Path, default=DEFAULT_ORION)
+    pair_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
+    pair_cmd.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
+    pair_cmd.set_defaults(handler=_pair)
     return parser
 
 
@@ -150,7 +177,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except InfeasibleSplitError as error:
         print(f"no exact split: {error}", file=sys.stderr)
         return EXIT_INFEASIBLE
-    except (DatasetError, IdentityError, SplitError) as error:
+    except (DatasetError, IdentityError, SplitError, PairError, RecordError, SandboxError) as error:
         print(f"error: {error}", file=sys.stderr)
         return EXIT_BAD_INPUT
 

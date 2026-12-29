@@ -21,7 +21,8 @@ LOCAL = {"DOCKER_HOST": "unix:///nonexistent.sock"}
 
 class LimitsTest(unittest.TestCase):
     def test_no_limit_can_be_switched_off(self) -> None:
-        for name in ("seconds", "memory_mib", "cpus", "processes", "output_bytes", "tmp_mib"):
+        for name in ("seconds", "memory_mib", "cpus", "processes", "output_bytes", "tmp_mib",
+                     "open_files"):
             for value in (0, -1, float("inf"), float("nan")):
                 with self.subTest(name=name, value=value), self.assertRaises(ValueError):
                     Limits(**{name: value})

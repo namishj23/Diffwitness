@@ -23,15 +23,20 @@ def build_image(
     tag: str,
     timeout: float = 1800,
     docker: Optional[str] = None,
+    no_cache: bool = False,
 ) -> str:
-    """Build an image from files (which must include a Dockerfile) and return its ID."""
+    """Build an image from files (which must include a Dockerfile) and return its ID.
+
+    no_cache rebuilds every step, so that a measured build time is a real one.
+    """
     if _TAG.match(tag) is None:
         raise SandboxError(f"image tags must look like diffwitness-<name>:<version>, got {tag!r}")
     if "Dockerfile" not in files:
         raise SandboxError("the build context has no Dockerfile")
     with DockerClient(docker) as client, staged_files(files) as context:
+        options = ["--no-cache"] if no_cache else []
         client.run("build", "--network", "default", "--provenance=false", "--tag", tag,
-                   str(context), timeout=timeout)
+                   *options, str(context), timeout=timeout)
         done = client.run("image", "inspect", "--format", "{{.Id}}", tag)
     return done.stdout.decode("ascii").strip()
 

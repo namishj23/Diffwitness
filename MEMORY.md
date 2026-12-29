@@ -3,6 +3,37 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
+## 2026-12-30: Milestone 1, sessions 3 to 5: before, after and repeated runs
+
+Branch `milestone-1/sessions-3-5-paired-runs`, from `main` at `9d2ee42`. Run by Claude Code on
+Opus 5.6; v2 names Sonnet 5.6, high. The user approved combining the three sessions.
+
+**What it did**
+- Built saltstack/salt#62043, first in the sample order, at both commits with the same Python
+  and packages (DECISIONS.md D26).
+- Ran one of Salt's own tests three times on each version: 6 passes (PLAN.md).
+- Wrote the paired record format, the `bench pair` command and their tests.
+- Compared all 20 sampled commit pairs with GitHub (D27).
+
+**Issues hit**
+- Salt looks up the current user's name, and the sandbox user had none. The environment image
+  now names that user.
+- Salt's test setup needs 4,096 open files. That is now a bounded limit; the default stays 1,024.
+- Salt's test plugins leave threads running, so Python never exited. The harness now leaves as
+  soon as its report is written.
+- For 3 of the 20 PRs, the benchmark's commits cover only the PR's last commit (D27).
+
+**What changed**
+- Added `sandbox/project.py`, `sandbox/results.py`, `sandbox/inside/run_one_test.py`,
+  `bench/pairs.py`, `bench/recipes.py`, `bench/results/milestone1/` and three test files.
+- `sandbox/runner.py` (open-files limit), `sandbox/build.py` (uncached builds, for honest build
+  times), `bench/cli.py` (`pair`), the sandbox tests, and the planning documents.
+
+**What is done**
+- Sessions 3 to 5 are done; their PR needs review and merge.
+- Next is the user's HAND verdict function and its tests (session 6). Gate 1 is not passed: 19 of
+  the 20 PRs have not been tried, and no known regression has been reproduced.
+
 ## 2026-12-30: Milestone 1, session 2: sandbox
 
 Branch `milestone-1/session-2-sandbox`, from `main` at `2494c14`. Run by Claude Code on Opus
@@ -170,10 +201,10 @@ names Sonnet 5.6, high for milestone 1 work.
 
 1. **Docker's macOS permission:** it covers the whole Desktop folder, because macOS has no
    per-folder choice. Containers are limited to this folder (DECISIONS.md D25).
-2. **ARM compatibility:** whether benchmark projects build in Docker on arm64 is unmeasured.
-3. **Commit validation:** only 2 of 154 records have had their before and after commit IDs
-   checked against GitHub metadata (DECISIONS.md D6). None of the 20 sampled PRs has been
-   fetched yet.
+2. **ARM compatibility:** 1 of the 20 sampled PRs builds on arm64. The other 19 have not been
+   tried.
+3. **Commit pairs:** checked for the 20 sampled PRs. For 3 of them the pair covers only the PR's
+   last commit, and which commits to use is the user's decision (DECISIONS.md D27).
 4. **Licences:** ORION has no licence file (checked 2026-12-29); the authors' reply on reuse
    is not known to Claude Code. The Testora (MIT) and AIDev (CC BY 4.0) claims were not
    re-checked.

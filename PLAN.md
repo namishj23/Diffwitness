@@ -6,11 +6,11 @@ Source: Roadmap v2 (28 December 2026). It takes precedence over the 26 December 
 Status on 2026-12-30:
 - The planning documents are aligned with Roadmap v2 and merged into `main` (PR #1,
   2026-12-29).
-- Milestone 1 is in progress. Session 1 (split and sample) is merged (PR #2). Session 2
-  (sandbox) is done and awaiting review and merge. Sessions 3 to 8 are pending, and Gate 1
-  has not passed.
-- The code so far is the benchmark split in `bench/` and the container runner in `sandbox/`.
-  There is no reviewer code yet.
+- Milestone 1 is in progress. Sessions 1 and 2 are merged (PRs #2 and #3). Sessions 3, 4 and 5
+  were done together, with the user's approval, and await review and merge. Sessions 6 to 8
+  are pending, and Gate 1 has not passed.
+- The code so far is the benchmark tooling in `bench/` and the container runner and paired runs
+  in `sandbox/`. There is no reviewer code yet.
 
 ## Milestones (summary)
 
@@ -20,7 +20,7 @@ the one before it passes its gate (v2 p.1).
 
 | # | Milestone | Hours | Gate to pass (v2 p.1 summary) | Claude Code model and effort | Status |
 |---|-----------|-------|-------------------------------|------------------------------|--------|
-| 1 | Two-version runner | 16 | 14 of 20 PRs build on both versions, one known regression reproduced, sandbox tests pass | per session, see below | in progress: sessions 1 and 2 done |
+| 1 | Two-version runner | 16 | 14 of 20 PRs build on both versions, one known regression reproduced, sandbox tests pass | per session, see below | in progress: sessions 1 to 5 done |
 | 2 | Scorer and baseline | 18 | Baseline scored on the tuning PRs with cost logged; buildable final-test PRs counted | Opus 5.6, high | not started |
 | 3 | Test-writing agent | 26 | 60% of tuning PRs get a test that runs and reaches a changed line | Opus 5.6, high | not started |
 | 4 | Filters and declared check | 18 | Precision 0.65 and recall 0.40 on the tuning PRs | Opus 5.6, high | not started |
@@ -36,17 +36,17 @@ Milestones 2 to 7 stay at this summary level until they are planned.
 - **Goal:** run one test against two versions of a project, safely, and show that enough of
   the benchmark builds on the user's Mac (v2 p.4).
 - **Estimate:** 16 hours, as 8 sessions of about 2 hours. This estimate is unverified.
-- **Status:** **in progress.** Sessions 1 and 2 are done; sessions 3 to 8 are pending.
+- **Status:** **in progress.** Sessions 1 to 5 are done; sessions 6 to 8 are pending.
 
 ### Sessions
 
 | # | Session | Work (v2 p.4) | Claude Code model and effort | Status |
 |---|---------|---------------|------------------------------|--------|
 | 1 | Split and sample **HAND** | The user writes the sampling rules. Claude Code writes a seeded script that follows them. It puts 20 regression and 20 clean PRs in tuning and 114 in the final test, keeping each project on one side. The script then draws 10 and 10 from tuning for this gate. Commit the split file. | Sonnet 5.6, high | done, merged in PR #2 (ran on Opus 5.5) |
-| 2 | Sandbox | Build the container runner with the safety rules (AGENTS.md). Prove them with hostile scripts that read environment variables, open a connection, loop forever and flood the output. | Opus 5.6, high | done 2026-12-30, awaiting merge |
-| 3 | Old version | Build one tuning PR at its before commit and run one test. Install packages as they were on the PR's merge date, using uv with `--exclude-newer`. | Sonnet 5.6, high | pending |
-| 4 | New version | Do the same at the after commit, with the same Python and the same package versions. If the PR changes its own dependencies, record that. | Sonnet 5.6, high | pending |
-| 5 | Results | Run each test three times per version. Record pass, fail, error or timeout, and save the output. | Sonnet 5.6, high | pending |
+| 2 | Sandbox | Build the container runner with the safety rules (AGENTS.md). Prove them with hostile scripts that read environment variables, open a connection, loop forever and flood the output. | Opus 5.6, high | done, merged in PR #3 |
+| 3 | Old version | Build one tuning PR at its before commit and run one test. Install packages as they were on the PR's merge date, using uv with `--exclude-newer`. | Sonnet 5.6, high | done 2026-12-30, awaiting merge (ran on Opus 5.6) |
+| 4 | New version | Do the same at the after commit, with the same Python and the same package versions. If the PR changes its own dependencies, record that. | Sonnet 5.6, high | done 2026-12-30, awaiting merge (ran on Opus 5.6) |
+| 5 | Results | Run each test three times per version. Record pass, fail, error or timeout, and save the output. | Sonnet 5.6, high | done 2026-12-30, awaiting merge (ran on Opus 5.6) |
 | 6 | Verdict rules **HAND** | The user writes the function and its tests, following v2's definition (see below). | Opus 5.6, high (review only) | pending |
 | 7 | Run the 20 | Run all 20 overnight, with resume. Give every failure a named cause. Spend at most 30 minutes fixing any one PR. | Sonnet 5.6, medium | pending |
 | 8 | Gate | Pick one regression PR from the 20, find the project's own fix, and take the test from it. That test should pass on old and fail on new. Run the full suite and record the counts. | Sonnet 5.6, high | pending |
@@ -134,18 +134,45 @@ images in a separate step with network access and no secrets (DECISIONS.md D24).
 - Weakening 11 protections one at a time made the matching test fail every time.
 - No benchmark project has been built or run yet.
 
+### Sessions 3 to 5 results (measured 2026-12-30)
+
+- **PR:** https://github.com/saltstack/salt/pull/62043, first in the sample's draw order.
+- **Command:** `python3 -m bench pair https://github.com/saltstack/salt/pull/62043`. The full
+  record is `bench/results/milestone1/saltstack-salt-62043.json`.
+- **Test:** Salt's own `test_mockclient` in
+  `tests/pytests/unit/utils/jinja/test_salt_cache_loader.py`, identical in both versions. A
+  trace confirmed that it runs the line the PR changed, and that each container ran its own
+  version of that line.
+- **Environment:** Python 3.9.13 on arm64 and 41 packages, limited to releases published by the
+  merge date. No difference between the versions; the PR does not change its dependencies.
+- **Build times:** shared environment 14.6 s, before 9.4 s, after 8.9 s. The first
+  ever environment build took 28.2 s, because the base images had to be downloaded.
+
+| Version | Run | Outcome | Container time (s) | Test time (s) |
+|---------|----:|---------|-------------------:|--------------:|
+| before | 1 | pass | 1.7 | 0.0001 |
+| before | 2 | pass | 1.687 | 0.0001 |
+| before | 3 | pass | 1.709 | 0.0001 |
+| after | 1 | pass | 1.705 | 0.0001 |
+| after | 2 | pass | 1.706 | 0.0001 |
+| after | 3 | pass | 1.718 | 0.0001 |
+
+- This says nothing about whether the PR caused a regression. The test was chosen to prove
+  the runner works, and the verdict rules are the user's (session 6).
+- With 121 tests in total, all pass: 104 without Docker and 17 with it.
+
 ### Gate 1
 
-Status: **not passed**. One of the four conditions has been measured (session 2).
+Status: **not passed**. One of the four conditions has been measured in full (session 2).
 
 The four conditions, exactly as v2 p.4 states them:
 
 | Condition | Measured | Evidence |
 |-----------|----------|----------|
-| At least 14 of 20 PRs build on both versions. | not measured | none |
+| At least 14 of 20 PRs build on both versions. | 1 of 1 tried so far; 19 not tried | sessions 3 to 5 results |
 | One known regression is reproduced by a test. | not measured | none |
 | All four hostile scripts are contained. | 4 of 4 on 2026-12-30; run again at the gate | session 2 results; `tests/test_sandbox_docker.py` |
-| The build time per PR is recorded. | not recorded | none |
+| The build time per PR is recorded. | recorded for 1 of 20 | `bench/results/milestone1/` |
 
 Also at the gate: run the full test suite and record the counts (v2 p.3 session rules; p.4
 session 8).
@@ -192,4 +219,5 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 | 2026-12-27 | Bootstrap corrections (not a milestone session) | `bootstrap/planning-docs` | none | DECISIONS.md D5 and D6 updated; committed locally as `a8dac04`. |
 | 2026-12-29 | Align planning documents with Roadmap v2 (not a milestone session) | `bootstrap/planning-docs` | #1, merged 2026-12-29 | AGENTS.md, PLAN.md and DECISIONS.md updated for review. MEMORY.md and CLAUDE.md were out of scope. |
 | 2026-12-30 | Milestone 1, session 1: split and sample | `milestone-1/session-1-split-sample` | #2, merged 2026-12-29 (UTC) | Split and 20-PR sample made with seed 42; 69 tests pass. See the session 1 results above. |
-| 2026-12-30 | Milestone 1, session 2: sandbox | `milestone-1/session-2-sandbox` | opened at the end of the session | Container runner and image build step; 4 of 4 hostile scripts contained; 97 tests pass. |
+| 2026-12-30 | Milestone 1, session 2: sandbox | `milestone-1/session-2-sandbox` | #3, merged 2026-12-29 (UTC) | Container runner and image build step; 4 of 4 hostile scripts contained; 97 tests pass. |
+| 2026-12-30 | Milestone 1, sessions 3 to 5: before, after and repeated runs | `milestone-1/sessions-3-5-paired-runs` | opened at the end of the session | saltstack/salt#62043 built at both commits; 3 passes before, 3 passes after; 121 tests pass. |
