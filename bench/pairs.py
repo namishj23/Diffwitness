@@ -10,8 +10,9 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Tuple
 
-from bench.recipes import PLANS
+from bench.recipes import PLANS, RegressionPlan
 from bench.regbench import DATASET_DIRECTORY, LABEL_BY_FOLDER, DatasetError, parse_pr_url
 from sandbox.project import run_pair
 from sandbox.results import PairedRecord
@@ -70,4 +71,21 @@ def run_planned_pair(orion_dir: Path, split_file: Path, url: str) -> PairedRecor
         raise PairError(f"no recipe yet for {url} (see bench/recipes.py)")
     versions = load_versions(orion_dir, url)
     return run_pair(plan.recipe, url, versions.before, versions.after, versions.merged_at,
-                    plan.test_id, plan.limits)
+                    plan.test_id, plan.limits, plan.test_commit, plan.test_file)
+
+
+def run_regression(
+    orion_dir: Path, split_file: Path, regression: RegressionPlan
+) -> Tuple[PairedRecord, PairedRecord]:
+    """Run the test from a project's fix on the PR's versions, then on the fixed version.
+
+    Returns two records: before the PR and after it, then after it and at the fix commit. The
+    second one shows that the test passes again once the project's own fix is in place.
+    """
+    require_tuning(split_file, regression.pr)
+    versions, plan = load_versions(orion_dir, regression.pr), regression.plan
+
+    def pair(old: str, new: str) -> PairedRecord:
+        return run_pair(plan.recipe, regression.pr, old, new, versions.merged_at, plan.test_id,
+                        plan.limits, plan.test_commit, plan.test_file)
+    return (pair(versions.before, versions.after), pair(versions.after, regression.fix_commit))

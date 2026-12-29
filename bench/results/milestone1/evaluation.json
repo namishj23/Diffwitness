@@ -1,0 +1,1280 @@
+{
+  "format": "diffwitness-evaluation/1",
+  "summary": {
+    "sampled": 20,
+    "attempted": 20,
+    "built_on_both_versions": 18,
+    "built_and_test_answered_on_both": 18,
+    "failed": 2
+  },
+  "prs": [
+    {
+      "draw_order": 1,
+      "pr": "https://github.com/saltstack/salt/pull/62043",
+      "note": "the recorded pair covers only the PR's last commit",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:11:34Z",
+          "inputs_sha256": "a74467129645e86689321ed439dad9f813b942ccb5ded59d0a55fff39668956a",
+          "before": "dc212c05a15e8a03a5c1be287d71e2ddf2fb9f79",
+          "after": "4e91f385d98fe9e656dec298520eee7597513b2d",
+          "test_id": "tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 22.1,
+            "before": 14.2,
+            "after": 15.3
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 66.9,
+          "parallel_jobs": 4,
+          "record": "saltstack-salt-62043.json",
+          "record_sha256": "982572044c001043cf4f0277dc2663491ccac2693763bf65107a5ac2a95ea4ec"
+        },
+        {
+          "started_utc": "2026-12-29T20:18:31Z",
+          "inputs_sha256": "da1fb812449f1dfa97f30f216c966be75e55185724a7168246c348daef2f1fb3",
+          "before": "dc212c05a15e8a03a5c1be287d71e2ddf2fb9f79",
+          "after": "4e91f385d98fe9e656dec298520eee7597513b2d",
+          "test_id": "tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 17.1,
+            "before": 14.8,
+            "after": 20.8
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 68.9,
+          "parallel_jobs": 4,
+          "record": "saltstack-salt-62043.json",
+          "record_sha256": "dcb946bda065c378a99911daf41ee82bbceb5ad901a73449c224946c62cfb5e7"
+        }
+      ]
+    },
+    {
+      "draw_order": 2,
+      "pr": "https://github.com/basnijholt/adaptive-lighting/pull/590",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:11:34Z",
+          "inputs_sha256": "20b4de934bdd722a453bcd2184b7449697be0ff07e67fb1bc2641ad9ca832ddc",
+          "before": "29e54185e3218d0692cd7a3f3be7607f411cc71c",
+          "after": "2033fcebe9d6edb0c792f0c7c505d21362629599",
+          "test_id": "tests/components/adaptive_lighting/test_switch.py::test_adaptive_lighting_switches",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 63.4,
+            "before": 4.2,
+            "after": 3.8
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 82.4,
+          "parallel_jobs": 4,
+          "record": "basnijholt-adaptive-lighting-590.json",
+          "record_sha256": "3cae276f2e80d952c083ad761b907e5a482edd4167bd5a36a28cdfdfa22735e3"
+        },
+        {
+          "started_utc": "2026-12-29T20:18:31Z",
+          "inputs_sha256": "d57d67d25a83e0a33f518e628077644fed475baf8201989558c184bce45abdab",
+          "before": "29e54185e3218d0692cd7a3f3be7607f411cc71c",
+          "after": "2033fcebe9d6edb0c792f0c7c505d21362629599",
+          "test_id": "tests/components/adaptive_lighting/test_switch.py::test_adaptive_lighting_switches",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 33.6,
+            "before": 4.5,
+            "after": 4.5
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 54.3,
+          "parallel_jobs": 4,
+          "record": "basnijholt-adaptive-lighting-590.json",
+          "record_sha256": "2c7cb07fdb598ded1dbe058f6d3d3cd0c4bf8ce90207e2450bb98f2f599d8642"
+        }
+      ]
+    },
+    {
+      "draw_order": 3,
+      "pr": "https://github.com/pylint-dev/astroid/pull/2459",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:11:34Z",
+          "inputs_sha256": "e821067d1b3bbc6377cf3722d2a0de6503c69bd092490121fc6b7f4a753d7776",
+          "before": "3bcf5ec78f3c5a064b5149c47ec5ca03ea9f3769",
+          "after": "3dbf1393de191fd10b09741badfe1b075fdadbac",
+          "test_id": "tests/test_nodes.py::AsStringTest::test_f_strings",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 28.8,
+            "before": 5.9,
+            "after": 4.9
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 45.5,
+          "parallel_jobs": 4,
+          "record": "pylint-dev-astroid-2459.json",
+          "record_sha256": "b560cdabef57feb4c09a12eccd67fafd8ce53bedf100c86a466bc00a5d412aaf"
+        },
+        {
+          "started_utc": "2026-12-29T20:18:31Z",
+          "inputs_sha256": "b7719b73f34c7d81cff0508bd4c6f2cb9a2a17bf0b610fe0ab5f32f0a8a1a7fc",
+          "before": "3bcf5ec78f3c5a064b5149c47ec5ca03ea9f3769",
+          "after": "3dbf1393de191fd10b09741badfe1b075fdadbac",
+          "test_id": "tests/test_nodes.py::AsStringTest::test_f_strings",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 4.6,
+            "before": 4.3,
+            "after": 4.5
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 20.5,
+          "parallel_jobs": 4,
+          "record": "pylint-dev-astroid-2459.json",
+          "record_sha256": "6257f93a15324b4c37e18b280357d1a93c0375458e34608f13ad0f4036c7a8c0"
+        }
+      ]
+    },
+    {
+      "draw_order": 4,
+      "pr": "https://github.com/cookiecutter/cookiecutter/pull/1997",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:11:34Z",
+          "inputs_sha256": "fb1e6778d8d322bd12ccd7c03a3449b6191ee02f4b12303e576f12ed9e971241",
+          "before": "0fb68d913116d940a15c407535c88c0d5ab3e7ba",
+          "after": "04b42e1cb32526b8f0fd34f46529344d424fac7a",
+          "test_id": "tests/test_generate_files.py::test_generate_files",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 32.5,
+            "before": 4.5,
+            "after": 4.7
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 47.5,
+          "parallel_jobs": 4,
+          "record": "cookiecutter-cookiecutter-1997.json",
+          "record_sha256": "b28c3f1e0cdece8a32562eef8b8d6c1d933dc81fbf808c7bdc75088f6a68f682"
+        },
+        {
+          "started_utc": "2026-12-29T20:18:31Z",
+          "inputs_sha256": "c5406e31aac16ff7d58c609d4250b4149ed5c38062227b6589d345ad7d3a1b47",
+          "before": "0fb68d913116d940a15c407535c88c0d5ab3e7ba",
+          "after": "04b42e1cb32526b8f0fd34f46529344d424fac7a",
+          "test_id": "tests/test_generate_files.py::test_generate_files",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 5.6,
+            "before": 4.9,
+            "after": 4.5
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 23.4,
+          "parallel_jobs": 4,
+          "record": "cookiecutter-cookiecutter-1997.json",
+          "record_sha256": "3eae581e701eee9ad762a20e540178e2a407eeeb816cf893fa86d1f5b2831a32"
+        }
+      ]
+    },
+    {
+      "draw_order": 5,
+      "pr": "https://github.com/sympy/sympy/pull/21589",
+      "note": "the recorded pair also contains unrelated upstream changes",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:12:20Z",
+          "inputs_sha256": "44d2a53752b6887478f393a73b5c9a6c0342d455b659ae589df1954297b96d48",
+          "before": "cc67e93c1e05a46fb3d5c4f445086aa89dc09353",
+          "after": "4b9c8f8a31896c88c2d6943a6aae45329933b0f4",
+          "test_id": "sympy/series/tests/test_limits.py::test_basic1",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 23.7,
+            "before": 14.5,
+            "after": 14.3
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "fail",
+              "fail",
+              "fail"
+            ]
+          },
+          "total_seconds": 63.9,
+          "parallel_jobs": 4,
+          "record": "sympy-sympy-21589.json",
+          "record_sha256": "2fc96df5fcb8db7d7dba086db9fcbbc76eea4b717c56aff35f5e006dea0d212c"
+        },
+        {
+          "started_utc": "2026-12-29T20:18:51Z",
+          "inputs_sha256": "ab7067a79c9741a61715db85133a35973aa1dcb4dcb847fff0551b5d55eea8af",
+          "before": "cc67e93c1e05a46fb3d5c4f445086aa89dc09353",
+          "after": "4b9c8f8a31896c88c2d6943a6aae45329933b0f4",
+          "test_id": "sympy/series/tests/test_limits.py::test_basic1",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 12.0,
+            "before": 9.3,
+            "after": 14.9
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "fail",
+              "fail",
+              "fail"
+            ]
+          },
+          "total_seconds": 48.2,
+          "parallel_jobs": 4,
+          "record": "sympy-sympy-21589.json",
+          "record_sha256": "53d8be2d9e6d71079ef2e078ad47cc8f3b235bef7c1a93707de81507cef3b1f2"
+        }
+      ]
+    },
+    {
+      "draw_order": 6,
+      "pr": "https://github.com/pipecat-ai/pipecat/pull/2358",
+      "note": "the recorded pair differs from the PR by one line",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:12:22Z",
+          "inputs_sha256": "878eeff1ae771ed895cdc9ef16be27c5092e79f691c3022a41d0cddb7dd1cacf",
+          "before": "d8f4db88278461ccd15ad879e77bb0cd0de4dff8",
+          "after": "a5ea6e1642d28c1a443a056ea12316f5c09ca3bf",
+          "test_id": "tests/test_pipeline.py::TestPipeline::test_pipeline_single",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 29.6,
+            "before": 159.1,
+            "after": 159.5
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 358.1,
+          "parallel_jobs": 4,
+          "record": "pipecat-ai-pipecat-2358.json",
+          "record_sha256": "bd6d0c9817db6322d58de12c23f9170e3e087b1503306dca08f60667eef8a5b4"
+        },
+        {
+          "started_utc": "2026-12-29T20:18:54Z",
+          "inputs_sha256": "7a18df029c6871f2d159316522ddddcf42d534f057513b5b5679c744c4d623fa",
+          "before": "d8f4db88278461ccd15ad879e77bb0cd0de4dff8",
+          "after": "a5ea6e1642d28c1a443a056ea12316f5c09ca3bf",
+          "test_id": "tests/test_pipeline.py::TestPipeline::test_pipeline_single",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 14.3,
+            "before": 160.1,
+            "after": 158.7
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 344.0,
+          "parallel_jobs": 4,
+          "record": "pipecat-ai-pipecat-2358.json",
+          "record_sha256": "7b2edfc912e9afb24ed99514513dd1cd6908d84f0cbe65191dc91d144f28380d"
+        }
+      ]
+    },
+    {
+      "draw_order": 7,
+      "pr": "https://github.com/urwid/urwid/pull/809",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:12:41Z",
+          "inputs_sha256": "d8d84f1b752002836f2cf7d54ac84688ff2fb6e288104f7e112ceb2e485322fd",
+          "before": "7ac12bfa805b72e23461aabc7186a30e7871489c",
+          "after": "d8a0e5e1f3eb06902be73cd3f3cec1ca33c5d5b9",
+          "test_id": "tests/test_text_layout.py::CalcBreaksTest::test_calc_breaks_utf8",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 6.1,
+            "before": 4.7,
+            "after": 5.4
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 21.3,
+          "parallel_jobs": 4,
+          "record": "urwid-urwid-809.json",
+          "record_sha256": "6ec1ad667dc04f7dcf1eb52cc542a904543507cea00b130fc695d715cd9a1796"
+        },
+        {
+          "started_utc": "2026-12-29T20:19:25Z",
+          "inputs_sha256": "c788f6a380fcfb8f686fbf5425e35f9bf1ffcf21b46a08d53bde7d5b61487e2d",
+          "before": "7ac12bfa805b72e23461aabc7186a30e7871489c",
+          "after": "d8a0e5e1f3eb06902be73cd3f3cec1ca33c5d5b9",
+          "test_id": "tests/test_text_layout.py::CalcBreaksTest::test_calc_breaks_utf8",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 4.4,
+            "before": 5.6,
+            "after": 4.6
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 20.0,
+          "parallel_jobs": 4,
+          "record": "urwid-urwid-809.json",
+          "record_sha256": "9e5f0d36981def2ca3b8513fe14116084c1cb49b1c4589fbe04697ddb6ebbb24"
+        }
+      ]
+    },
+    {
+      "draw_order": 8,
+      "pr": "https://github.com/pytest-dev/pytest/pull/11721",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:12:57Z",
+          "inputs_sha256": "5edb587a7dd9cafdf893ae199594fe205b1e659667b338058386f5371d2dd983",
+          "before": "f017df443a589494b0a47488b1616db7c12dc8cd",
+          "after": "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+          "test_id": "testing/test_session.py::TestNewSession::test_maxfail",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 17.2,
+            "before": 5.6,
+            "after": 6.0
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 35.6,
+          "parallel_jobs": 4,
+          "record": "pytest-dev-pytest-11721.json",
+          "record_sha256": "9548a15be4262bffc34e2e74e8b9c83aab9d2c3ff997be146f49bd0b2c5c2ce7"
+        },
+        {
+          "started_utc": "2026-12-29T20:19:39Z",
+          "inputs_sha256": "2ba247b64ac9a1a15ab39d734669d3d8eab6f10aa0aa5943dd9c077f422d425a",
+          "before": "f017df443a589494b0a47488b1616db7c12dc8cd",
+          "after": "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+          "test_id": "testing/test_session.py::TestNewSession::test_maxfail",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 4.9,
+            "before": 5.6,
+            "after": 5.7
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 23.0,
+          "parallel_jobs": 4,
+          "record": "pytest-dev-pytest-11721.json",
+          "record_sha256": "e59f9bebf47a82506e972e88a8c069abc3002b4d28d2771ffcefccd843f57c7d"
+        }
+      ]
+    },
+    {
+      "draw_order": 9,
+      "pr": "https://github.com/sympy/sympy/pull/19425",
+      "note": "the recorded pair also contains unrelated upstream changes",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:13:02Z",
+          "inputs_sha256": "380ce5071397d131fb66d9dcf829345f96402be016dbcb213015ec2543cd3631",
+          "before": "2d5c901e44fe289499e747ee04bf2065719cb666",
+          "after": "3d8216faa4d8d22b407455043117aa2a24401a39",
+          "test_id": "sympy/printing/tests/test_latex.py::test_latex_basic",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 19.2,
+            "before": 14.9,
+            "after": 12.7
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "fail",
+              "fail",
+              "fail"
+            ]
+          },
+          "total_seconds": 58.6,
+          "parallel_jobs": 4,
+          "record": "sympy-sympy-19425.json",
+          "record_sha256": "fd51249be2d7bc341255365ef03e76574278bcdcae16f8950ba935332f6e93b4"
+        },
+        {
+          "started_utc": "2026-12-29T20:19:39Z",
+          "inputs_sha256": "c6615794695e002d14c797f315f00d5ac290cf5600268589b6a62fbe2714c8c0",
+          "before": "2d5c901e44fe289499e747ee04bf2065719cb666",
+          "after": "3d8216faa4d8d22b407455043117aa2a24401a39",
+          "test_id": "sympy/printing/tests/test_latex.py::test_latex_basic",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 11.9,
+            "before": 15.9,
+            "after": 14.2
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "fail",
+              "fail",
+              "fail"
+            ]
+          },
+          "total_seconds": 53.6,
+          "parallel_jobs": 4,
+          "record": "sympy-sympy-19425.json",
+          "record_sha256": "7eebbea531c0043137d229244292a519fade6d7c7792224574858ffc669ad0f0"
+        }
+      ]
+    },
+    {
+      "draw_order": 10,
+      "pr": "https://github.com/pytest-dev/pytest-xdist/pull/824",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:13:24Z",
+          "inputs_sha256": "9aaf38ce69504e45d2ac009fa186559d10967bd651e93b6fda952a81aa855257",
+          "before": "f04cd22fd6448737c0195245d51915b984cf5114",
+          "after": "25cc1a4119415c32dcb74523325ff1332e85948b",
+          "test_id": "testing/test_looponfail.py::TestStatRecorder::test_filechange",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 15.6,
+            "before": 5.1,
+            "after": 4.5
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 29.3,
+          "parallel_jobs": 4,
+          "record": "pytest-dev-pytest-xdist-824.json",
+          "record_sha256": "97f71921d4f0a6ce4defafca6c134036ecf46d5037a19fcd3bd55e2f16a036fa"
+        },
+        {
+          "started_utc": "2026-12-29T20:19:45Z",
+          "inputs_sha256": "e9c4dfd765882b711c7fc4fa83d1b1e8bbde9b04a25fe05acdf302dad3f57237",
+          "before": "f04cd22fd6448737c0195245d51915b984cf5114",
+          "after": "25cc1a4119415c32dcb74523325ff1332e85948b",
+          "test_id": "testing/test_looponfail.py::TestStatRecorder::test_filechange",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 4.0,
+            "before": 5.2,
+            "after": 4.3
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 18.0,
+          "parallel_jobs": 4,
+          "record": "pytest-dev-pytest-xdist-824.json",
+          "record_sha256": "b5733f37c94e7da7213bfda328521fc3f998f2dc5d55bf777b4bd031e2b36612"
+        }
+      ]
+    },
+    {
+      "draw_order": 11,
+      "pr": "https://github.com/microsoft/graphrag/pull/1179",
+      "named_cause": "a required package version no longer exists: lancedb 0.13 was removed from PyPI",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:13:32Z",
+          "inputs_sha256": "0d82832fa0969847c7acccad24c5bc9f02cc670fd12187e7f50d01ad02bf8b5f",
+          "before": "fbc483e4e57c76e198a828b773af4896486df7ee",
+          "after": "be7d3eb189e56f96490a00b34a9101d19379f037",
+          "test_id": "tests/verbs/test_create_final_communities.py::test_create_final_communities",
+          "state": "failed",
+          "stage": "environment build",
+          "cause": "No solution found when resolving dependencies\n#11 3.168   cause: Because there are no versions of lancedb and graphrag depends on lancedb>=0.13.0,<0.14.0, we can conclude that your requirements are unsatisfiable.\n#11 ERROR: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\" did not complete successfully: exit code: 1\n------\n > [resolve 2/2] RUN cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock:\n3.168 error: No solution found when resolving dependencies\n3.168   cause: Because there are no versions of lancedb and graphrag depends on lancedb>=0.13.0,<0.14.0, we can conclude that your requirements are unsatisfiable.\n------\nDockerfile:10\n--------------------\n   8 |     FROM base AS resolve\n   9 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/microsoft/graphrag fbc483e4e57c76e198a828b773af4896486df7ee && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = fbc483e4e57c76e198a828b773af4896486df7ee\n  10 | >>> RUN cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\n  11 |     FROM base\n  12 |     COPY --from=resolve /environment.lock /environment.lock\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\" did not complete successfully: exit code: 1",
+          "build_seconds": {
+            "environment": 17.4
+          },
+          "total_seconds": 17.4,
+          "parallel_jobs": 4
+        },
+        {
+          "started_utc": "2026-12-29T20:20:02Z",
+          "inputs_sha256": "eba743488548bf70ab22ac6e34f45f4dcce4b59afcddd7300c0c167d6a004d9c",
+          "before": "fbc483e4e57c76e198a828b773af4896486df7ee",
+          "after": "be7d3eb189e56f96490a00b34a9101d19379f037",
+          "test_id": "tests/verbs/test_create_final_communities.py::test_create_final_communities",
+          "state": "failed",
+          "stage": "environment build",
+          "cause": "No solution found when resolving dependencies\n#11 1.163   cause: Because there are no versions of lancedb and graphrag depends on lancedb>=0.13.0,<0.14.0, we can conclude that your requirements are unsatisfiable.\n#11 ERROR: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\" did not complete successfully: exit code: 1\n------\n > [resolve 2/2] RUN cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock:\n1.163 error: No solution found when resolving dependencies\n1.163   cause: Because there are no versions of lancedb and graphrag depends on lancedb>=0.13.0,<0.14.0, we can conclude that your requirements are unsatisfiable.\n------\nDockerfile:10\n--------------------\n   8 |     FROM base AS resolve\n   9 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/microsoft/graphrag fbc483e4e57c76e198a828b773af4896486df7ee && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = fbc483e4e57c76e198a828b773af4896486df7ee\n  10 | >>> RUN cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\n  11 |     FROM base\n  12 |     COPY --from=resolve /environment.lock /environment.lock\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\" did not complete successfully: exit code: 1",
+          "build_seconds": {
+            "environment": 5.5
+          },
+          "total_seconds": 5.5,
+          "parallel_jobs": 4
+        }
+      ]
+    },
+    {
+      "draw_order": 12,
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/1979",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:13:50Z",
+          "inputs_sha256": "ddec7ab145aaa6d3327daab19b38bfed809e2027a4622c8da816b9b3acf932cd",
+          "before": "dfb6a9a4f337c780be832a2f6fe84fe292e24015",
+          "after": "2f1227c504064d6859cb05d567999262f99b7937",
+          "test_id": "test/test_client.py::ClientUnitTest::test_keyword_arg_defaults",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 7.9,
+            "before": 3.9,
+            "after": 4.8
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 84.1,
+          "parallel_jobs": 4,
+          "record": "mongodb-mongo-python-driver-1979.json",
+          "record_sha256": "990cd81b3928a5d14e01f782a014c322f2eb97b5c86c674b8e48279da7fd800b"
+        },
+        {
+          "started_utc": "2026-12-29T20:20:03Z",
+          "inputs_sha256": "31a71c40e4b9b598bfb8d79ec85826f2a1afa696f4defb86a88069a9b4192edb",
+          "before": "dfb6a9a4f337c780be832a2f6fe84fe292e24015",
+          "after": "2f1227c504064d6859cb05d567999262f99b7937",
+          "test_id": "test/test_client.py::ClientUnitTest::test_keyword_arg_defaults",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 5.2,
+            "before": 6.0,
+            "after": 4.4
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 84.3,
+          "parallel_jobs": 4,
+          "record": "mongodb-mongo-python-driver-1979.json",
+          "record_sha256": "c59dfb97ff2ea0b0785b0f697cf7593893726fd1633682815e5e14c448960314"
+        }
+      ]
+    },
+    {
+      "draw_order": 13,
+      "pr": "https://github.com/ManimCommunity/manim/pull/3524",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:13:53Z",
+          "inputs_sha256": "62ddbed8c225259837c39640e2dd235718918e095158bab5a2e6a66834b03fde",
+          "before": "fcd81b21a41e883c19b6fbac47cb947713b2693f",
+          "after": "206f8740b97df49526e86a85cfba4858980742bd",
+          "test_id": "tests/test_config.py::test_tempconfig",
+          "state": "done",
+          "answered": false,
+          "build_seconds": {
+            "environment": 36.4,
+            "before": 7.3,
+            "after": 5.6
+          },
+          "statuses": {
+            "before": [
+              "error",
+              "error",
+              "error"
+            ],
+            "after": [
+              "error",
+              "error",
+              "error"
+            ]
+          },
+          "total_seconds": 60.5,
+          "parallel_jobs": 4,
+          "record": "ManimCommunity-manim-3524.json",
+          "record_sha256": "856b277cec172e41d66ddd3f5d44f0017b3d27c7639cd2237c2250de4516bf97"
+        },
+        {
+          "started_utc": "2026-12-29T20:20:08Z",
+          "inputs_sha256": "a3fe270c7b5f4827b7a6d68aed0082ddaeefe6de22ed73b3040abf81f26f45b6",
+          "before": "fcd81b21a41e883c19b6fbac47cb947713b2693f",
+          "after": "206f8740b97df49526e86a85cfba4858980742bd",
+          "test_id": "tests/test_config.py::test_tempconfig",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 33.6,
+            "before": 6.5,
+            "after": 6.2
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 57.8,
+          "parallel_jobs": 4,
+          "record": "ManimCommunity-manim-3524.json",
+          "record_sha256": "608daaaa499df96b6390ae0857cc069e62d920494f7ef8c348b58d7c895fb9b5"
+        }
+      ]
+    },
+    {
+      "draw_order": 14,
+      "pr": "https://github.com/minio/minio-py/pull/1253",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:14:01Z",
+          "inputs_sha256": "bc5011346e3f8967426a5faf3a8d3e4b15cd9c65d80640e508f12f1673547768",
+          "before": "851e75217bced7d970e436cb5155c2e1a09cb1aa",
+          "after": "3d5f32606b6500af1c2ede7dbf217e87cbc76bc7",
+          "test_id": "tests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 16.0,
+            "before": 3.8,
+            "after": 3.5
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 28.1,
+          "parallel_jobs": 4,
+          "record": "minio-minio-py-1253.json",
+          "record_sha256": "a2315b32aaad312b380c6bd8ad060d42acf992e9d914f555243449edea4f0d03"
+        },
+        {
+          "started_utc": "2026-12-29T20:20:33Z",
+          "inputs_sha256": "8d92f30d58d6b2ff49d21698e3311798cd634aa6dbba3686ba67ff819220d923",
+          "before": "851e75217bced7d970e436cb5155c2e1a09cb1aa",
+          "after": "3d5f32606b6500af1c2ede7dbf217e87cbc76bc7",
+          "test_id": "tests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 4.0,
+            "before": 3.7,
+            "after": 3.3
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 16.3,
+          "parallel_jobs": 4,
+          "record": "minio-minio-py-1253.json",
+          "record_sha256": "abae6060c5edd7fa1eaa0fb1b62b6c29e29a4b0630f8570cdf89994c5b7eca94"
+        }
+      ]
+    },
+    {
+      "draw_order": 15,
+      "pr": "https://github.com/pypa/pipenv/pull/6208",
+      "note": "the recorded pair covers only the PR's last commit",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:14:29Z",
+          "inputs_sha256": "6e285e2e1b7a3bd68e59c50a43432599ed1d7543fac62f2dc11d751c84f4024e",
+          "before": "9cddf58267028ebab47d27e4c87e397c028336af",
+          "after": "b9ef7adc8c9aa9031cb2a400189d5854823f5e3b",
+          "test_id": "tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 14.9,
+            "before": 8.2,
+            "after": 7.3
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 35.6,
+          "parallel_jobs": 4,
+          "record": "pypa-pipenv-6208.json",
+          "record_sha256": "896b9800a1d2dc2bda490c9503fb5774bf061435977f7855b707b34c528d9794"
+        },
+        {
+          "started_utc": "2026-12-29T20:20:49Z",
+          "inputs_sha256": "82ec86290c7519975698ec5ffbdc3856dd073e1ffdaa2521d23bcde8e9f08b2f",
+          "before": "9cddf58267028ebab47d27e4c87e397c028336af",
+          "after": "b9ef7adc8c9aa9031cb2a400189d5854823f5e3b",
+          "test_id": "tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 5.6,
+            "before": 7.8,
+            "after": 8.0
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 27.5,
+          "parallel_jobs": 4,
+          "record": "pypa-pipenv-6208.json",
+          "record_sha256": "c36c004c4dc7585b3bd08597e5fc3b00ed7141eceb5e7d18790927b6a51da779"
+        }
+      ]
+    },
+    {
+      "draw_order": 16,
+      "pr": "https://github.com/pypa/pipenv/pull/6178",
+      "note": "the recorded pair covers only the PR's last commit",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:14:54Z",
+          "inputs_sha256": "6b91c74aea599a821e55526e0645689c99ee9ee4bc81e7a1a521cddbd85596aa",
+          "before": "b39111bb057adfe43dd87a330e4076a374d268ac",
+          "after": "e4ce15f1b8d54880712457afbae9796e2e38d803",
+          "test_id": "tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 4.3,
+            "before": 8.7,
+            "after": 7.2
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 25.6,
+          "parallel_jobs": 4,
+          "record": "pypa-pipenv-6178.json",
+          "record_sha256": "6a61454b37dd237880454925ab171bdd21836342d2f7e361c93ff2639e5fe2b5"
+        },
+        {
+          "started_utc": "2026-12-29T20:21:06Z",
+          "inputs_sha256": "03f393cbed045eda4715a8ff573b1bb087bad0579b126aa03d90439fbe011ade",
+          "before": "b39111bb057adfe43dd87a330e4076a374d268ac",
+          "after": "e4ce15f1b8d54880712457afbae9796e2e38d803",
+          "test_id": "tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 4.3,
+            "before": 8.2,
+            "after": 8.0
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 27.1,
+          "parallel_jobs": 4,
+          "record": "pypa-pipenv-6178.json",
+          "record_sha256": "7ddbd7bf154d03e1262132cf8e16b7ba629f556123bc052c06763beb28bc1906"
+        }
+      ]
+    },
+    {
+      "draw_order": 17,
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/1951",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:15:05Z",
+          "inputs_sha256": "b2ee1b9a224496b7530187e70833d2501e71f6f9ffe469b57e12d17027db7f64",
+          "before": "849ed7970f45a104d35f77dec8c7ec684e596087",
+          "after": "7e83c8c67f556e61ec7d7d75a544044a04c0b63d",
+          "test_id": "test/test_bson.py::TestBSON::test_basic_decode",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 3.9,
+            "before": 7.7,
+            "after": 4.3
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 83.0,
+          "parallel_jobs": 4,
+          "record": "mongodb-mongo-python-driver-1951.json",
+          "record_sha256": "e8aa2b9c706e6fbf6331b90a86d9a57ffd2c437e531f53114066820b685195a7"
+        },
+        {
+          "started_utc": "2026-12-29T20:21:17Z",
+          "inputs_sha256": "710e7926daf64ea993c2171af1cb9847b1bfe0eb5188310cd46d5cd6e1075e70",
+          "before": "849ed7970f45a104d35f77dec8c7ec684e596087",
+          "after": "7e83c8c67f556e61ec7d7d75a544044a04c0b63d",
+          "test_id": "test/test_bson.py::TestBSON::test_basic_decode",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 4.0,
+            "before": 4.3,
+            "after": 4.1
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 80.3,
+          "parallel_jobs": 4,
+          "record": "mongodb-mongo-python-driver-1951.json",
+          "record_sha256": "45b62776fccfd0356d63323f32eec6bb265a037c78cbc7b3cc12b8b603e29379"
+        }
+      ]
+    },
+    {
+      "draw_order": 18,
+      "pr": "https://github.com/huggingface/datasets/pull/6165",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:15:14Z",
+          "inputs_sha256": "e00fdc361fdc5bf73f557bcb67916c73637ab436e940fb74d465a496dc368093",
+          "before": "0b6bb2f0e7a460d4ed04855eafe1184a7ce7c09c",
+          "after": "5503e7beb5a31926aec03c6c9b24813f9f83cd7b",
+          "test_id": "tests/test_iterable_dataset.py::test_arrow_examples_iterable",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 33.2,
+            "before": 6.3,
+            "after": 4.9
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 55.8,
+          "parallel_jobs": 4,
+          "record": "huggingface-datasets-6165.json",
+          "record_sha256": "023298222d6bf7276a091b5f2b5dd281728232777bd3ef2644ec8a2d2fa53564"
+        },
+        {
+          "started_utc": "2026-12-29T20:21:27Z",
+          "inputs_sha256": "7877b109ca1ec8f85997fe1f08e527dcfccc49eefb45bd890dc1d3ea4cf693cb",
+          "before": "0b6bb2f0e7a460d4ed04855eafe1184a7ce7c09c",
+          "after": "5503e7beb5a31926aec03c6c9b24813f9f83cd7b",
+          "test_id": "tests/test_iterable_dataset.py::test_arrow_examples_iterable",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 10.2,
+            "before": 5.2,
+            "after": 5.1
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 33.3,
+          "parallel_jobs": 4,
+          "record": "huggingface-datasets-6165.json",
+          "record_sha256": "cc161fc54c980c625bf86e240e5b312d3d88a4f722b1f03df7e0b35e080f393c"
+        }
+      ]
+    },
+    {
+      "draw_order": 19,
+      "pr": "https://github.com/tortoise/tortoise-orm/pull/1756",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:15:19Z",
+          "inputs_sha256": "4eba50f500494ca2083e51dc1240764638798aa7b56153ea1c6072f7011bfa0a",
+          "before": "0f92aa33f17fd837b1ef7ab3e3e533a8497a71e6",
+          "after": "aee6e5c680fdc29eb7547712f40df2a855246ab3",
+          "test_id": "tests/test_queryset.py::TestQueryset::test_first",
+          "state": "done",
+          "answered": false,
+          "build_seconds": {
+            "environment": 4.7,
+            "before": 4.2,
+            "after": 4.1
+          },
+          "statuses": {
+            "before": [
+              "error",
+              "error",
+              "error"
+            ],
+            "after": [
+              "error",
+              "error",
+              "error"
+            ]
+          },
+          "total_seconds": 19.8,
+          "parallel_jobs": 4,
+          "record": "tortoise-tortoise-orm-1756.json",
+          "record_sha256": "90b6b9283807a43d0b4220cfe8ba6d26a12049a7ae9d1bf5bb39773aad7712eb"
+        },
+        {
+          "started_utc": "2026-12-29T20:21:33Z",
+          "inputs_sha256": "61c06d81aec30f7e7dbad5360e5cb7b694d447db1d70883b3f7e7e2479611c78",
+          "before": "0f92aa33f17fd837b1ef7ab3e3e533a8497a71e6",
+          "after": "aee6e5c680fdc29eb7547712f40df2a855246ab3",
+          "test_id": "tests/test_queryset.py::TestQueryset::test_first",
+          "state": "done",
+          "answered": true,
+          "build_seconds": {
+            "environment": 4.3,
+            "before": 4.9,
+            "after": 4.3
+          },
+          "statuses": {
+            "before": [
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "after": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "total_seconds": 21.1,
+          "parallel_jobs": 4,
+          "record": "tortoise-tortoise-orm-1756.json",
+          "record_sha256": "b162124d04859422e5aeed0d44db746b64d01d547eadbed6d428ae460de5a5a1"
+        }
+      ]
+    },
+    {
+      "draw_order": 20,
+      "pr": "https://github.com/microsoft/graphrag/pull/783",
+      "named_cause": "a required package version no longer exists: lancedb 0.11 was removed from PyPI",
+      "attempts": [
+        {
+          "started_utc": "2026-12-29T20:15:39Z",
+          "inputs_sha256": "1095a12fccbb13156652105145e17d5251eef58605e01cb8bc15330a2dc95e91",
+          "before": "d26491a622f7b819e837165bd480cf5d406705d7",
+          "after": "7e1529ac198ba1d1c55e3e75d497a49cee8c9376",
+          "test_id": "tests/unit/indexing/graph/extractors/community_reports/test_sort_context.py::test_sort_context",
+          "state": "failed",
+          "stage": "environment build",
+          "cause": "No solution found when resolving dependencies\n#11 2.207   cause: Because there are no versions of lancedb and graphrag depends on lancedb>=0.11.0,<0.12.0, we can conclude that your requirements are unsatisfiable.\n#11 ERROR: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\" did not complete successfully: exit code: 1\n------\n > [resolve 2/2] RUN cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock:\n2.207 error: No solution found when resolving dependencies\n2.207   cause: Because there are no versions of lancedb and graphrag depends on lancedb>=0.11.0,<0.12.0, we can conclude that your requirements are unsatisfiable.\n------\nDockerfile:10\n--------------------\n   8 |     FROM base AS resolve\n   9 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/microsoft/graphrag d26491a622f7b819e837165bd480cf5d406705d7 && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = d26491a622f7b819e837165bd480cf5d406705d7\n  10 | >>> RUN cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\n  11 |     FROM base\n  12 |     COPY --from=resolve /environment.lock /environment.lock\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\" did not complete successfully: exit code: 1",
+          "build_seconds": {
+            "environment": 6.1
+          },
+          "total_seconds": 6.1,
+          "parallel_jobs": 4
+        },
+        {
+          "started_utc": "2026-12-29T20:21:54Z",
+          "inputs_sha256": "8c4c5eaebe4e4dd90633eefe8c8f21b344052e40741b3fcdbe77159323a38795",
+          "before": "d26491a622f7b819e837165bd480cf5d406705d7",
+          "after": "7e1529ac198ba1d1c55e3e75d497a49cee8c9376",
+          "test_id": "tests/unit/indexing/graph/extractors/community_reports/test_sort_context.py::test_sort_context",
+          "state": "failed",
+          "stage": "environment build",
+          "cause": "No solution found when resolving dependencies\n#11 1.510   cause: Because there are no versions of lancedb and graphrag depends on lancedb>=0.11.0,<0.12.0, we can conclude that your requirements are unsatisfiable.\n#11 ERROR: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\" did not complete successfully: exit code: 1\n------\n > [resolve 2/2] RUN cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock:\n1.510 error: No solution found when resolving dependencies\n1.510   cause: Because there are no versions of lancedb and graphrag depends on lancedb>=0.11.0,<0.12.0, we can conclude that your requirements are unsatisfiable.\n------\nDockerfile:10\n--------------------\n   8 |     FROM base AS resolve\n   9 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/microsoft/graphrag d26491a622f7b819e837165bd480cf5d406705d7 && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = d26491a622f7b819e837165bd480cf5d406705d7\n  10 | >>> RUN cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\n  11 |     FROM base\n  12 |     COPY --from=resolve /environment.lock /environment.lock\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\" did not complete successfully: exit code: 1",
+          "build_seconds": {
+            "environment": 3.2
+          },
+          "total_seconds": 3.2,
+          "parallel_jobs": 4
+        }
+      ]
+    }
+  ]
+}

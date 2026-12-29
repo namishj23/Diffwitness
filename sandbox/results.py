@@ -71,25 +71,40 @@ def _report(stdout: bytes, token: str) -> Tuple[Optional[Dict[str, Any]], str]:
 
 
 def _judge(report: Mapping[str, Any]) -> Tuple[Status, str]:
+    """Classify a complete report.
+
+    FAIL is evidence for a verdict, so it needs a clean run: exactly one test, every phase
+    reported, and nothing wrong except the assertion. If the teardown also broke, the run is an
+    ERROR, and its detail keeps the assertion message.
+    """
     collected, phases = report["collected"], report["phases"]
     if len(collected) != 1:
         return Status.ERROR, f"expected exactly one test, pytest collected {len(collected)}"
+    asserted, timed_out, errors = "", "", []
     for phase in phases:
         if phase["outcome"] == "passed":
             continue
         problem = f"{phase.get('exception', 'no exception')}: {phase.get('message', '')}".strip()
         if phase["outcome"] == "skipped":
-            return Status.ERROR, f"the test did not run to an answer ({problem})"
-        if phase["when"] == "call" and phase.get("assertion") is True:
-            if str(phase.get("message", "")).startswith("Timeout >"):  # pytest-timeout
-                return Status.TIMEOUT, problem
-            return Status.FAIL, problem
-        return Status.ERROR, f"{phase['when']} raised {problem}"
-    if [phase["when"] for phase in phases] != ["setup", "call", "teardown"]:
-        return Status.ERROR, "the test did not complete all its phases"
-    if report["exit"] != 0:
-        return Status.ERROR, f"the test passed but pytest exited with {report['exit']}"
-    return Status.PASS, ""
+            errors.append(f"the test did not run to an answer ({problem})")
+        elif phase["when"] != "call" or phase.get("assertion") is not True:
+            errors.append(f"{phase['when']} raised {problem}")
+        elif str(phase.get("message", "")).startswith("Timeout >"):  # pytest-timeout
+            timed_out = problem
+        else:
+            asserted = problem
+    if not errors and [phase["when"] for phase in phases] != ["setup", "call", "teardown"]:
+        errors.append("the test did not complete all its phases")
+    expected_exit = 1 if asserted or timed_out else 0
+    if not errors and report["exit"] != expected_exit:
+        errors.append(f"pytest exited with {report['exit']}, expected {expected_exit}")
+    if errors:
+        if asserted or timed_out:
+            errors.append(f"the test itself reported {asserted or timed_out}")
+        return Status.ERROR, "; ".join(errors)
+    if timed_out:
+        return Status.TIMEOUT, timed_out
+    return (Status.FAIL, asserted) if asserted else (Status.PASS, "")
 
 
 def read_run(number: int, result: SandboxResult, token: str) -> TestRun:

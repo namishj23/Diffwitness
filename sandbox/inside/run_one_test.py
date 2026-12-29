@@ -10,7 +10,7 @@ import os
 import sys
 
 
-def main(token, source, test_id):
+def main(token, source, test_id, *options):
     os.chdir(source)
     sys.path.insert(0, source)
     import pytest
@@ -32,7 +32,7 @@ def main(token, source, test_id):
                 phase["assertion"] = isinstance(error, (AssertionError, pytest.fail.Exception))
             report["phases"].append(phase)
 
-    arguments = ["-p", "no:cacheprovider", "--rootdir", source, test_id]
+    arguments = ["-p", "no:cacheprovider", "--rootdir", source] + list(options) + [test_id]
     report["exit"] = int(pytest.main(arguments, plugins=[Recorder()]))
     sys.__stdout__.write("\nDIFFWITNESS-REPORT %s %s\n" % (token, json.dumps(report)))
     sys.__stdout__.flush()

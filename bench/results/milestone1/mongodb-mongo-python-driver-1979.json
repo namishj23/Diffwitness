@@ -1,0 +1,147 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 5.2,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/mongodb/mongo-python-driver/pull/1979",
+    "test_id": "test/test_client.py::ClientUnitTest::test_keyword_arg_defaults",
+    "test_sha256": "415665052b722b4d4f478ab927af4019a2cc248f41209538818619e50ad727df",
+    "commit": "dfb6a9a4f337c780be832a2f6fe84fe292e24015",
+    "image": "sha256:836744e56c3e262e426be7f7fd26b123fc4e5010f10a98c5f89e1c9b74ec5927",
+    "build_seconds": 6.0,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.7 (main, Dec  3 2024, 23:21:01) [GCC 12.2.0]",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "environment_image": "sha256:1ea36dbf84c1671156f18bae4c11f6278d3c5a982eec665a66d64f33cc00a724",
+      "package_cutoff": "2024-10-29T16:28:33Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "dfb6a9a4f337c780be832a2f6fe84fe292e24015",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "dnspython==2.7.0",
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pip==24.2",
+      "pluggy==1.5.0",
+      "pytest-asyncio==0.24.0",
+      "pytest==8.3.3"
+    ],
+    "declared_packages": [
+      "dnspython==2.7.0",
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pluggy==1.5.0",
+      "pytest-asyncio==0.24.0",
+      "pytest==8.3.3"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.934,
+        "test_seconds": 0.0008,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_client.py .                                                    [100%]\n\n============================== 1 passed in 10.10s ==============================\n\nDIFFWITNESS-REPORT 2e94b2d6457c082c2c1dd9d1b7cca62b {\"collected\": [\"test/test_client.py::ClientUnitTest::test_keyword_arg_defaults\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.027068796000094}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0007798749998073617}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.014766041999791923}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 11.077,
+        "test_seconds": 0.0005,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_client.py .                                                    [100%]\n\n============================== 1 passed in 10.11s ==============================\n\nDIFFWITNESS-REPORT 27cace7cfa90a9eafcf8040782373562 {\"collected\": [\"test/test_client.py::ClientUnitTest::test_keyword_arg_defaults\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.033957670999825}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0004731670001092425}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.008431000000200584}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.693,
+        "test_seconds": 0.0018,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_client.py .                                                    [100%]\n\n============================== 1 passed in 10.09s ==============================\n\nDIFFWITNESS-REPORT 6b540c0f390754240de7ae129f5497b8 {\"collected\": [\"test/test_client.py::ClientUnitTest::test_keyword_arg_defaults\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.027831419999984}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0017710420002003957}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.009427041999970243}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/mongodb/mongo-python-driver/pull/1979",
+    "test_id": "test/test_client.py::ClientUnitTest::test_keyword_arg_defaults",
+    "test_sha256": "415665052b722b4d4f478ab927af4019a2cc248f41209538818619e50ad727df",
+    "commit": "2f1227c504064d6859cb05d567999262f99b7937",
+    "image": "sha256:230dea5b7ecde80a5c8060554a30f46375600c34d3474ece91236d8a042c2e21",
+    "build_seconds": 4.4,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.7 (main, Dec  3 2024, 23:21:01) [GCC 12.2.0]",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "environment_image": "sha256:1ea36dbf84c1671156f18bae4c11f6278d3c5a982eec665a66d64f33cc00a724",
+      "package_cutoff": "2024-10-29T16:28:33Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "dfb6a9a4f337c780be832a2f6fe84fe292e24015",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "dnspython==2.7.0",
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pip==24.2",
+      "pluggy==1.5.0",
+      "pytest-asyncio==0.24.0",
+      "pytest==8.3.3"
+    ],
+    "declared_packages": [
+      "dnspython==2.7.0",
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pluggy==1.5.0",
+      "pytest-asyncio==0.24.0",
+      "pytest==8.3.3"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.758,
+        "test_seconds": 0.0005,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_client.py .                                                    [100%]\n\n============================== 1 passed in 10.10s ==============================\n\nDIFFWITNESS-REPORT e78743dfa94add3975990881ede519a1 {\"collected\": [\"test/test_client.py::ClientUnitTest::test_keyword_arg_defaults\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.03101492099995}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0004787500001839362}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.009146750000127213}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.817,
+        "test_seconds": 0.001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_client.py .                                                    [100%]\n\n============================== 1 passed in 10.12s ==============================\n\nDIFFWITNESS-REPORT 13515f837ed390530e7fea0a1175cbd2 {\"collected\": [\"test/test_client.py::ClientUnitTest::test_keyword_arg_defaults\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.047697837000214}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0010274159999426047}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.012686666999798035}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.868,
+        "test_seconds": 0.0006,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_client.py .                                                    [100%]\n\n============================== 1 passed in 10.11s ==============================\n\nDIFFWITNESS-REPORT 2c3d754de93c7840dde0342f43ae9208 {\"collected\": [\"test/test_client.py::ClientUnitTest::test_keyword_arg_defaults\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.035517379999874}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0006452909997278766}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.010054041999865149}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

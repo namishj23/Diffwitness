@@ -64,6 +64,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
   runs on arm64. No benchmark project has been built yet, so this stays unverified.
 - Later update (2026-12-30): one of the 20 sampled PRs, saltstack/salt#62043, builds and runs
   on arm64 at both commits. The other 19 have not been tried.
+- Later update (2026-12-30, sessions 7 and 8): 18 of the 20 build and run on arm64. Neither
+  failure is caused by ARM: both need a package version that was removed from PyPI.
 
 ## D5. RegBench-Py contains 77 positive and 77 negative JSON records
 
@@ -97,6 +99,7 @@ A 200 response only shows that the page exists. It does not verify the claim.
   fetched from GitHub on 28 December (D15).
 - Later update (2026-12-30): Claude Code checked all 20 sampled PRs. Every commit pair exists.
   For 17, the pair's diff matches the whole PR; for 3 it does not (D27).
+  Corrected the same day: a direct comparison gives 14 that match and 6 that do not (D27).
 
 ## D7. ORION licence was not verified
 
@@ -390,29 +393,57 @@ A 200 response only shows that the page exists. It does not verify the claim.
 - **Known limit:** the report comes from the same process as the project's code. A hostile
   project could forge it. The random token only guards against accidents.
 
-## D27. For some PRs, the benchmark's commits cover only the last commit
+## D27. The benchmark's commit pairs are kept, although 6 of 20 do not match their PR
 
-- Date: 2026-12-30. Checked by Claude Code with GitHub's API, for the 20 sampled PRs only.
-- For saltstack/salt#62043, pypa/pipenv#6208 and pypa/pipenv#6178, the before commit already
-  contains the PR's earlier commits. For Salt, the whole PR changes 5 files (+99 -24), while
-  before to after changes 1 file (+2 -2).
-- **For now:** the benchmark's commits are used unchanged.
-- **Open:** whether to keep them or use the PR's real starting point is the user's decision. It
-  also matters later, because the description covers the whole PR while the diff does not.
+- Date: 2026-12-30. Checked by Claude Code for the 20 sampled PRs only.
+- **Decision:** the user chose to keep the benchmark's recorded commit pairs (sessions 6 to 8
+  brief) and to record where they differ from the PR.
+- **Only the PR's last commit** (saltstack/salt#62043, pypa/pipenv#6208, pypa/pipenv#6178): the
+  before commit already contains the PR's earlier commits. For Salt, the whole PR changes 5 files
+  (+99 -24), while before to after changes 1 file (+2 -2).
+- **Unrelated upstream changes too** (sympy/sympy#21589, sympy/sympy#19425): the before commit is
+  not where the PR branched off. For #19425, before to after changes 324 files; the PR changes 9.
+- **One extra line** (pipecat-ai/pipecat#2358).
+- **Correction:** this entry first listed only the first three. That check used GitHub's compare
+  view, which hides upstream changes. The six come from comparing the two commits directly.
+- **Why it matters later:** in these PRs a test can fail because of code the PR never touched, and
+  the description covers a different change from the diff.
+
+## D28. An assertion failure counts only if the rest of the run was clean
+
+- Date: 2026-12-30
+- Source: a review of PR #4, confirmed by a test before the fix.
+- A run whose assertion failed and whose teardown also broke was recorded as `fail`. It is now
+  `error`, because `fail` is evidence for a verdict and a broken teardown means the environment
+  cannot be trusted. The detail keeps both messages.
+- An incomplete report, or one that disagrees with pytest's exit code, is also an `error`.
+- No recorded result changed. The user's HAND verdict rules are separate and untouched.
+
+## D29. How the 20-PR evaluation is run and counted
+
+- Date: 2026-12-30
+- **Built** means the shared environment and both versions built. The stricter count, where all six
+  runs also ended in a pass or a fail, is reported beside it.
+- **Test file:** both versions always run the same file, taken from the before commit, or from the
+  fix commit for the known regression.
+- **Resume:** a PR is skipped only if its last attempt used exactly the same recipe, commits,
+  build files, harness and limits, and its saved record is unchanged. Earlier attempts are kept.
+- **Failures** stay in the results with a named cause. No PR is replaced, and no package is
+  swapped for a version published after the merge date.
 
 ## Open questions (as of 2026-12-30)
 
 1. **Python package name:** undecided, pending the user's approval (D1, D16, D23).
 2. **Docker's macOS permission:** covers the whole Desktop folder (D25).
-3. **ARM compatibility:** 1 of 20 sampled PRs builds; 19 not tried (D4).
+3. **GraphRAG:** 2 of the 20 PRs cannot be built because `lancedb` below 0.14 is gone from PyPI
+   (D29). Whether to allow a workaround is the user's decision.
 4. **ORION reuse terms:** the authors' reply is pending. Its status is not known to Claude
    Code (D17).
-5. **Commit pairs:** 3 of the 20 sampled PRs have a pair that covers only the last commit. Which
-   commits to use is the user's decision (D27). The other 134 PRs have not been checked.
+5. **Commit pairs:** the other 134 PRs have not been compared with their pairs (D27).
 6. **Roadmap PDFs:** both are untracked in the project directory. Whether to commit them is
    the user's decision.
 7. **Repository count:** the paper says 65 repositories; the records give 62 (D22).
 8. **Python version:** the project has no pinned Python version.
 
-Resolved on 2026-12-30: the Docker runtime (D25), uv (D23), the ORION download location (D20), the HAND sampling rules (D19), and
+Resolved on 2026-12-30: which commit pairs to use (D27), ARM compatibility for the sample (D4), the Docker runtime (D25), uv (D23), the ORION download location (D20), the HAND sampling rules (D19), and
 whether an exact 20/20 split exists (it does; D19).

@@ -1,0 +1,147 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 4.0,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/mongodb/mongo-python-driver/pull/1951",
+    "test_id": "test/test_bson.py::TestBSON::test_basic_decode",
+    "test_sha256": "e712606a1f2430bc45a9a536326be8bf118868945122090a19b53435db9c7939",
+    "commit": "849ed7970f45a104d35f77dec8c7ec684e596087",
+    "image": "sha256:04557f5cd6df6ee0b4a47eab7f0d526270026ec4c1dc9eb839b547a25533a62a",
+    "build_seconds": 4.3,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.7 (main, Dec  3 2024, 23:21:01) [GCC 12.2.0]",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "environment_image": "sha256:1f962ca009537cef71b36b357c4676d33093098baf5559ef18bb0546174b5b24",
+      "package_cutoff": "2024-10-21T12:24:40Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "849ed7970f45a104d35f77dec8c7ec684e596087",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "dnspython==2.7.0",
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pip==24.2",
+      "pluggy==1.5.0",
+      "pytest-asyncio==0.24.0",
+      "pytest==8.3.3"
+    ],
+    "declared_packages": [
+      "dnspython==2.7.0",
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pluggy==1.5.0",
+      "pytest-asyncio==0.24.0",
+      "pytest==8.3.3"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.841,
+        "test_seconds": 0.0003,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_bson.py .                                                      [100%]\n\n============================== 1 passed in 10.09s ==============================\n\nDIFFWITNESS-REPORT fb04e107bb7adb03a7d8f5f980967330 {\"collected\": [\"test/test_bson.py::TestBSON::test_basic_decode\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.036763088000043}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0003056669997931749}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0161586660001376}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.754,
+        "test_seconds": 0.0002,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_bson.py .                                                      [100%]\n\n============================== 1 passed in 10.08s ==============================\n\nDIFFWITNESS-REPORT 521558fd0251bd0729b0d6c4fd61b71f {\"collected\": [\"test/test_bson.py::TestBSON::test_basic_decode\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.038672295000197}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00019449999990683864}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.009583249999650434}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.843,
+        "test_seconds": 0.0002,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_bson.py .                                                      [100%]\n\n============================== 1 passed in 10.09s ==============================\n\nDIFFWITNESS-REPORT 7242881015d3093234ebc158c58980f5 {\"collected\": [\"test/test_bson.py::TestBSON::test_basic_decode\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.029939462999664}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0001700420002634928}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0115624579998439}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/mongodb/mongo-python-driver/pull/1951",
+    "test_id": "test/test_bson.py::TestBSON::test_basic_decode",
+    "test_sha256": "e712606a1f2430bc45a9a536326be8bf118868945122090a19b53435db9c7939",
+    "commit": "7e83c8c67f556e61ec7d7d75a544044a04c0b63d",
+    "image": "sha256:8d02f56a729e678ba7a207d573c3ce2a1bffe911761381dc169e469fb4796ee7",
+    "build_seconds": 4.1,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.7 (main, Dec  3 2024, 23:21:01) [GCC 12.2.0]",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "environment_image": "sha256:1f962ca009537cef71b36b357c4676d33093098baf5559ef18bb0546174b5b24",
+      "package_cutoff": "2024-10-21T12:24:40Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "849ed7970f45a104d35f77dec8c7ec684e596087",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "dnspython==2.7.0",
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pip==24.2",
+      "pluggy==1.5.0",
+      "pytest-asyncio==0.24.0",
+      "pytest==8.3.3"
+    ],
+    "declared_packages": [
+      "dnspython==2.7.0",
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pluggy==1.5.0",
+      "pytest-asyncio==0.24.0",
+      "pytest==8.3.3"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.689,
+        "test_seconds": 0.0004,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_bson.py .                                                      [100%]\n\n============================== 1 passed in 10.14s ==============================\n\nDIFFWITNESS-REPORT 026203c10b60dfc4a0cedfc5e6737486 {\"collected\": [\"test/test_bson.py::TestBSON::test_basic_decode\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.098367170000074}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0004331250001996523}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.01264633299979323}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.703,
+        "test_seconds": 0.0005,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_bson.py .                                                      [100%]\n\n============================== 1 passed in 10.15s ==============================\n\nDIFFWITNESS-REPORT 838699b952cbae3265931a4365478bea {\"collected\": [\"test/test_bson.py::TestBSON::test_basic_decode\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.09263525499955}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0005391250001594017}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.01893400000017209}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 10.693,
+        "test_seconds": 0.0004,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.24.0\nasyncio: mode=Mode.STRICT, default_loop_scope=session\ncollected 1 item\n\ntest/test_bson.py .                                                      [100%]\n\n============================== 1 passed in 10.14s ==============================\n\nDIFFWITNESS-REPORT 0c413700a384a0bb906ddc5ade088dba {\"collected\": [\"test/test_bson.py::TestBSON::test_basic_decode\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 10.091933379999773}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00039720799986753264}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.016132042000208457}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

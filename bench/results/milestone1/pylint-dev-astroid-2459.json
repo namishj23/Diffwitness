@@ -1,0 +1,143 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 4.6,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/pylint-dev/astroid/pull/2459",
+    "test_id": "tests/test_nodes.py::AsStringTest::test_f_strings",
+    "test_sha256": "87bdcedbdc981130191d4faaa1d28625c8c90c61810a0de13c981d5b45bf0a90",
+    "commit": "3bcf5ec78f3c5a064b5149c47ec5ca03ea9f3769",
+    "image": "sha256:9694ac85a1f2b1b3b56e96c71403cc9363796a13a328fe95d37841aa4275ec39",
+    "build_seconds": 4.3,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.4 (main, Aug  1 2024, 21:02:17) [GCC 12.2.0]",
+      "python_image": "python:3.12.4-bookworm@sha256:40eb6aea06bc8f9f1bb1f8467dd1f06f57cb7eba38a70e65e2d26effeaf737e8",
+      "environment_image": "sha256:ba38d6990820496442529911c5c76d67032d9dc8ce495cd686d36e150a1a6518",
+      "package_cutoff": "2024-08-02T13:21:54Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "3bcf5ec78f3c5a064b5149c47ec5ca03ea9f3769",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pip==24.0",
+      "pluggy==1.5.0",
+      "pytest==8.3.2",
+      "setuptools==72.1.0",
+      "wheel==0.43.0"
+    ],
+    "declared_packages": [
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pluggy==1.5.0",
+      "pytest==8.3.2"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.606,
+        "test_seconds": 0.0006,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.3.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_nodes.py .                                                    [100%]\n\n============================== 1 passed in 0.28s ===============================\n\nDIFFWITNESS-REPORT 5dd57f74bd6425f1b2d8628c66631e4b {\"collected\": [\"tests/test_nodes.py::AsStringTest::test_f_strings\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00023408400011248887}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0006079170002522005}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00014370799999596784}], \"pytest\": \"8.3.2\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.634,
+        "test_seconds": 0.0004,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.3.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_nodes.py .                                                    [100%]\n\n============================== 1 passed in 0.31s ===============================\n\nDIFFWITNESS-REPORT 37f80240a92ea2c4d65a19ea88cd2fa8 {\"collected\": [\"tests/test_nodes.py::AsStringTest::test_f_strings\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0002256660000057309}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0004075000001648732}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 5.5791999784560176e-05}], \"pytest\": \"8.3.2\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.501,
+        "test_seconds": 0.0004,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.3.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_nodes.py .                                                    [100%]\n\n============================== 1 passed in 0.22s ===============================\n\nDIFFWITNESS-REPORT e291e8fec08c9459da2f3b0fede9615b {\"collected\": [\"tests/test_nodes.py::AsStringTest::test_f_strings\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.000194500000361586}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0003783330002988805}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 4.708400001618429e-05}], \"pytest\": \"8.3.2\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/pylint-dev/astroid/pull/2459",
+    "test_id": "tests/test_nodes.py::AsStringTest::test_f_strings",
+    "test_sha256": "87bdcedbdc981130191d4faaa1d28625c8c90c61810a0de13c981d5b45bf0a90",
+    "commit": "3dbf1393de191fd10b09741badfe1b075fdadbac",
+    "image": "sha256:6bbb6eedd0a768c3475f178b3546dac39f3bb064ca9e34923ad41be7fa557cc6",
+    "build_seconds": 4.5,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.4 (main, Aug  1 2024, 21:02:17) [GCC 12.2.0]",
+      "python_image": "python:3.12.4-bookworm@sha256:40eb6aea06bc8f9f1bb1f8467dd1f06f57cb7eba38a70e65e2d26effeaf737e8",
+      "environment_image": "sha256:ba38d6990820496442529911c5c76d67032d9dc8ce495cd686d36e150a1a6518",
+      "package_cutoff": "2024-08-02T13:21:54Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "3bcf5ec78f3c5a064b5149c47ec5ca03ea9f3769",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pip==24.0",
+      "pluggy==1.5.0",
+      "pytest==8.3.2",
+      "setuptools==72.1.0",
+      "wheel==0.43.0"
+    ],
+    "declared_packages": [
+      "iniconfig==2.0.0",
+      "packaging==24.1",
+      "pluggy==1.5.0",
+      "pytest==8.3.2"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.427,
+        "test_seconds": 0.0004,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.3.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_nodes.py .                                                    [100%]\n\n============================== 1 passed in 0.18s ===============================\n\nDIFFWITNESS-REPORT da9c0b40798faf19a8cdb5e7b166e32f {\"collected\": [\"tests/test_nodes.py::AsStringTest::test_f_strings\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.000160750000304688}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0003517499999361462}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 4.52910003332363e-05}], \"pytest\": \"8.3.2\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.461,
+        "test_seconds": 0.0004,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.3.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_nodes.py .                                                    [100%]\n\n============================== 1 passed in 0.19s ===============================\n\nDIFFWITNESS-REPORT ca66df7c4addd075154c4bc7fbeef023 {\"collected\": [\"tests/test_nodes.py::AsStringTest::test_f_strings\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00017104200014728121}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00035112499972456135}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 4.52920003226609e-05}], \"pytest\": \"8.3.2\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.609,
+        "test_seconds": 0.0004,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.3.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_nodes.py .                                                    [100%]\n\n============================== 1 passed in 0.27s ===============================\n\nDIFFWITNESS-REPORT 9e8ef42274b2936f943af8676137f0c5 {\"collected\": [\"tests/test_nodes.py::AsStringTest::test_f_strings\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00021862499988856143}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0004093750003448804}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 5.0832999932026723e-05}], \"pytest\": \"8.3.2\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

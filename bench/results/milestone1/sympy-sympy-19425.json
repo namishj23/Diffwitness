@@ -1,0 +1,167 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 11.9,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/sympy/sympy/pull/19425",
+    "test_id": "sympy/printing/tests/test_latex.py::test_latex_basic",
+    "test_sha256": "0572e4462d6f87689fa965ab44b16b5258d6f64e0bda3b4ae61ef508d40c6962",
+    "commit": "2d5c901e44fe289499e747ee04bf2065719cb666",
+    "image": "sha256:072bd4b5c93ee0e8c2e9d9b16d3e5357ced742c425b7b00a2e33c73570f2970a",
+    "build_seconds": 15.9,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.8.3 (default, Jun  9 2020, 14:27:22) \n[GCC 8.3.0]",
+      "python_image": "python:3.8.3-buster@sha256:0919808810c11f09713ac50bd0c428f34a34029028f0b535020165659e39ec6a",
+      "environment_image": "sha256:54e5ced663666d7f6b2f080d1fd0fbff60f26f5729fc9c1712fea2f450758ccc",
+      "package_cutoff": "2020-06-22T00:41:12Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "2d5c901e44fe289499e747ee04bf2065719cb666",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "attrs==19.3.0",
+      "more-itertools==8.4.0",
+      "mpmath==1.1.0",
+      "packaging==20.4",
+      "pip==20.1.1",
+      "pluggy==0.13.1",
+      "py==1.8.2",
+      "pyparsing==2.4.7",
+      "pytest==5.4.3",
+      "setuptools==47.1.1",
+      "six==1.15.0",
+      "wcwidth==0.2.4",
+      "wheel==0.34.2"
+    ],
+    "declared_packages": [
+      "attrs==19.3.0",
+      "more-itertools==8.4.0",
+      "mpmath==1.1.0",
+      "packaging==20.4",
+      "pluggy==0.13.1",
+      "py==1.8.2",
+      "pyparsing==2.4.7",
+      "pytest==5.4.3",
+      "six==1.15.0",
+      "wcwidth==0.2.4"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 1.305,
+        "test_seconds": 0.0089,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/printing/tests/test_latex.py .                                     [100%]\n\n============================== 1 passed in 0.48s ===============================\n\nDIFFWITNESS-REPORT 7e1557ff8f0882b0e53df8f1f6268c09 {\"collected\": [\"sympy/printing/tests/test_latex.py::test_latex_basic\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00044274330139160156}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.008925437927246094}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 7.2479248046875e-05}], \"pytest\": \"5.4.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 1.353,
+        "test_seconds": 0.0103,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/printing/tests/test_latex.py .                                     [100%]\n\n============================== 1 passed in 0.51s ===============================\n\nDIFFWITNESS-REPORT fdd68887c30b16be42a4a6f47930e963 {\"collected\": [\"sympy/printing/tests/test_latex.py::test_latex_basic\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0005593299865722656}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.010254383087158203}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 7.128715515136719e-05}], \"pytest\": \"5.4.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 1.348,
+        "test_seconds": 0.0099,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/printing/tests/test_latex.py .                                     [100%]\n\n============================== 1 passed in 0.48s ===============================\n\nDIFFWITNESS-REPORT 963b9b3aeb7bd20ca4831e1ee3982c3d {\"collected\": [\"sympy/printing/tests/test_latex.py::test_latex_basic\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0004322528839111328}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.009869813919067383}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 7.796287536621094e-05}], \"pytest\": \"5.4.3\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/sympy/sympy/pull/19425",
+    "test_id": "sympy/printing/tests/test_latex.py::test_latex_basic",
+    "test_sha256": "0572e4462d6f87689fa965ab44b16b5258d6f64e0bda3b4ae61ef508d40c6962",
+    "commit": "3d8216faa4d8d22b407455043117aa2a24401a39",
+    "image": "sha256:96389090f190a967fb6390fb5e95546a6f6abd1421a4bff3c0d55e8e9bda25bf",
+    "build_seconds": 14.2,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.8.3 (default, Jun  9 2020, 14:27:22) \n[GCC 8.3.0]",
+      "python_image": "python:3.8.3-buster@sha256:0919808810c11f09713ac50bd0c428f34a34029028f0b535020165659e39ec6a",
+      "environment_image": "sha256:54e5ced663666d7f6b2f080d1fd0fbff60f26f5729fc9c1712fea2f450758ccc",
+      "package_cutoff": "2020-06-22T00:41:12Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "2d5c901e44fe289499e747ee04bf2065719cb666",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "attrs==19.3.0",
+      "more-itertools==8.4.0",
+      "mpmath==1.1.0",
+      "packaging==20.4",
+      "pip==20.1.1",
+      "pluggy==0.13.1",
+      "py==1.8.2",
+      "pyparsing==2.4.7",
+      "pytest==5.4.3",
+      "setuptools==47.1.1",
+      "six==1.15.0",
+      "wcwidth==0.2.4",
+      "wheel==0.34.2"
+    ],
+    "declared_packages": [
+      "attrs==19.3.0",
+      "more-itertools==8.4.0",
+      "mpmath==1.1.0",
+      "packaging==20.4",
+      "pluggy==0.13.1",
+      "py==1.8.2",
+      "pyparsing==2.4.7",
+      "pytest==5.4.3",
+      "six==1.15.0",
+      "wcwidth==0.2.4"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "fail",
+        "detail": "AssertionError: assert '0' == '0 \\\\cdot 1'\n  - 0 \\cdot 1\n  + 0",
+        "seconds": 1.36,
+        "test_seconds": 0.002,
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/printing/tests/test_latex.py F                                     [100%]\n\n=================================== FAILURES ===================================\n_______________________________ test_latex_basic _______________________________\n\n    def test_latex_basic():\n        assert latex(1 + x) == \"x + 1\"\n        assert latex(x**2) == \"x^{2}\"\n        assert latex(x**(1 + x)) == \"x^{x + 1}\"\n        assert latex(x**3 + x + 1 + x**2) == \"x^{3} + x^{2} + x + 1\"\n    \n        assert latex(2*x*y) == \"2 x y\"\n        assert latex(2*x*y, mul_symbol='dot') == r\"2 \\cdot x \\cdot y\"\n        assert latex(3*x**2*y, mul_symbol='\\\\,') == r\"3\\,x^{2}\\,y\"\n        assert latex(1.5*3**x, mul_symbol='\\\\,') == r\"1.5 \\cdot 3^{x}\"\n    \n>       assert latex(Mul(0, 1, evaluate=False)) == r'0 \\cdot 1'\nE       AssertionError: assert '0' == '0 \\\\cdot 1'\nE         - 0 \\cdot 1\nE         + 0\n\nsympy/printing/tests/test_latex.py:87: AssertionError\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/printing/tests/test_latex.py::test_latex_basic - AssertionError:...\n============================== 1 failed in 0.54s ===============================\n\nDIFFWITNESS-REPORT 08715f2fbc93024d23d8077589aae40f {\"collected\": [\"sympy/printing/tests/test_latex.py::test_latex_basic\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0004405975341796875}, {\"when\": \"call\", \"outcome\": \"failed\", \"seconds\": 0.002043008804321289, \"exception\": \"AssertionError\", \"message\": \"assert '0' == '0 \\\\\\\\cdot 1'\\n  - 0 \\\\cdot 1\\n  + 0\", \"assertion\": true}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 9.489059448242188e-05}], \"pytest\": \"5.4.3\", \"exit\": 1}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "fail",
+        "detail": "AssertionError: assert '0' == '0 \\\\cdot 1'\n  - 0 \\cdot 1\n  + 0",
+        "seconds": 1.363,
+        "test_seconds": 0.0023,
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/printing/tests/test_latex.py F                                     [100%]\n\n=================================== FAILURES ===================================\n_______________________________ test_latex_basic _______________________________\n\n    def test_latex_basic():\n        assert latex(1 + x) == \"x + 1\"\n        assert latex(x**2) == \"x^{2}\"\n        assert latex(x**(1 + x)) == \"x^{x + 1}\"\n        assert latex(x**3 + x + 1 + x**2) == \"x^{3} + x^{2} + x + 1\"\n    \n        assert latex(2*x*y) == \"2 x y\"\n        assert latex(2*x*y, mul_symbol='dot') == r\"2 \\cdot x \\cdot y\"\n        assert latex(3*x**2*y, mul_symbol='\\\\,') == r\"3\\,x^{2}\\,y\"\n        assert latex(1.5*3**x, mul_symbol='\\\\,') == r\"1.5 \\cdot 3^{x}\"\n    \n>       assert latex(Mul(0, 1, evaluate=False)) == r'0 \\cdot 1'\nE       AssertionError: assert '0' == '0 \\\\cdot 1'\nE         - 0 \\cdot 1\nE         + 0\n\nsympy/printing/tests/test_latex.py:87: AssertionError\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/printing/tests/test_latex.py::test_latex_basic - AssertionError:...\n============================== 1 failed in 0.57s ===============================\n\nDIFFWITNESS-REPORT cbc0f680f8b740cec7c8ef44461d9c7d {\"collected\": [\"sympy/printing/tests/test_latex.py::test_latex_basic\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0004718303680419922}, {\"when\": \"call\", \"outcome\": \"failed\", \"seconds\": 0.0023064613342285156, \"exception\": \"AssertionError\", \"message\": \"assert '0' == '0 \\\\\\\\cdot 1'\\n  - 0 \\\\cdot 1\\n  + 0\", \"assertion\": true}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0001380443572998047}], \"pytest\": \"5.4.3\", \"exit\": 1}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "fail",
+        "detail": "AssertionError: assert '0' == '0 \\\\cdot 1'\n  - 0 \\cdot 1\n  + 0",
+        "seconds": 1.342,
+        "test_seconds": 0.0022,
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/printing/tests/test_latex.py F                                     [100%]\n\n=================================== FAILURES ===================================\n_______________________________ test_latex_basic _______________________________\n\n    def test_latex_basic():\n        assert latex(1 + x) == \"x + 1\"\n        assert latex(x**2) == \"x^{2}\"\n        assert latex(x**(1 + x)) == \"x^{x + 1}\"\n        assert latex(x**3 + x + 1 + x**2) == \"x^{3} + x^{2} + x + 1\"\n    \n        assert latex(2*x*y) == \"2 x y\"\n        assert latex(2*x*y, mul_symbol='dot') == r\"2 \\cdot x \\cdot y\"\n        assert latex(3*x**2*y, mul_symbol='\\\\,') == r\"3\\,x^{2}\\,y\"\n        assert latex(1.5*3**x, mul_symbol='\\\\,') == r\"1.5 \\cdot 3^{x}\"\n    \n>       assert latex(Mul(0, 1, evaluate=False)) == r'0 \\cdot 1'\nE       AssertionError: assert '0' == '0 \\\\cdot 1'\nE         - 0 \\cdot 1\nE         + 0\n\nsympy/printing/tests/test_latex.py:87: AssertionError\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/printing/tests/test_latex.py::test_latex_basic - AssertionError:...\n============================== 1 failed in 0.53s ===============================\n\nDIFFWITNESS-REPORT b20c9fa70fa2dc644a9bead39605ccee {\"collected\": [\"sympy/printing/tests/test_latex.py::test_latex_basic\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0004248619079589844}, {\"when\": \"call\", \"outcome\": \"failed\", \"seconds\": 0.002187013626098633, \"exception\": \"AssertionError\", \"message\": \"assert '0' == '0 \\\\\\\\cdot 1'\\n  - 0 \\\\cdot 1\\n  + 0\", \"assertion\": true}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00011444091796875}], \"pytest\": \"5.4.3\", \"exit\": 1}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

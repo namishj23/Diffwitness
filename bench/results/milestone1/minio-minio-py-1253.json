@@ -1,0 +1,163 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 4.0,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/minio/minio-py/pull/1253",
+    "test_id": "tests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works",
+    "test_sha256": "41bdb3063c2ebd377f206dead952b8c77f4b03b39fb4f4a089886d132f0c4761",
+    "commit": "851e75217bced7d970e436cb5155c2e1a09cb1aa",
+    "image": "sha256:3eb6d16bfe2e86e335afd40eec11375978f2aec49a684e00ce4bc60e3fc90f34",
+    "build_seconds": 3.7,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.10.9 (main, Feb  4 2023, 15:13:23) [GCC 10.2.1 20210110]",
+      "python_image": "python:3.10.9-bullseye@sha256:60d76c989e429c4af605ebc17806b319a0f265d833564f3e2a61fc7a23e810e8",
+      "environment_image": "sha256:48c3d0f050c054572894474edc1103028e8f88a8fc2aa187983e2ac0540735e3",
+      "package_cutoff": "2023-01-07T08:21:05Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "851e75217bced7d970e436cb5155c2e1a09cb1aa",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "attrs==22.2.0",
+      "certifi==2022.12.7",
+      "exceptiongroup==1.1.0",
+      "iniconfig==1.1.1",
+      "packaging==22.0",
+      "pip==22.3.1",
+      "pluggy==1.0.0",
+      "pytest==7.2.0",
+      "setuptools==65.5.1",
+      "tomli==2.0.1",
+      "urllib3==1.26.13",
+      "wheel==0.38.4"
+    ],
+    "declared_packages": [
+      "attrs==22.2.0",
+      "certifi==2022.12.7",
+      "exceptiongroup==1.1.0",
+      "iniconfig==1.1.1",
+      "packaging==22.0",
+      "pluggy==1.0.0",
+      "pytest==7.2.0",
+      "tomli==2.0.1",
+      "urllib3==1.26.13"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.292,
+        "test_seconds": 0.0025,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.9, pytest-7.2.0, pluggy-1.0.0\nrootdir: /src\ncollected 1 item\n\ntests/unit/list_buckets_test.py .                                        [100%]\n\n=============================== warnings summary ===============================\ntests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\n  /usr/local/lib/python3.10/site-packages/_pytest/unraisableexception.py:78: PytestUnraisableExceptionWarning: Exception ignored in: <function Minio.__del__ at 0xffffb572bd90>\n  \n  Traceback (most recent call last):\n    File \"/src/minio/api.py\", line 155, in __del__\n      self._http.clear()\n  AttributeError: 'MockConnection' object has no attribute 'clear'\n  \n    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.08s =========================\n\nDIFFWITNESS-REPORT 7b9534512639952b23bbb1d7ca1622bd {\"collected\": [\"tests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0002449170001455059}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.002458458000091923}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 5.904099998588208e-05}], \"pytest\": \"7.2.0\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.274,
+        "test_seconds": 0.0024,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.9, pytest-7.2.0, pluggy-1.0.0\nrootdir: /src\ncollected 1 item\n\ntests/unit/list_buckets_test.py .                                        [100%]\n\n=============================== warnings summary ===============================\ntests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\n  /usr/local/lib/python3.10/site-packages/_pytest/unraisableexception.py:78: PytestUnraisableExceptionWarning: Exception ignored in: <function Minio.__del__ at 0xffffb04cfd90>\n  \n  Traceback (most recent call last):\n    File \"/src/minio/api.py\", line 155, in __del__\n      self._http.clear()\n  AttributeError: 'MockConnection' object has no attribute 'clear'\n  \n    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.07s =========================\n\nDIFFWITNESS-REPORT 0b764115965b134cdef4919be7f9f383 {\"collected\": [\"tests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00025191699978677207}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0024352499999622523}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 6.0040999869670486e-05}], \"pytest\": \"7.2.0\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.31,
+        "test_seconds": 0.0026,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.9, pytest-7.2.0, pluggy-1.0.0\nrootdir: /src\ncollected 1 item\n\ntests/unit/list_buckets_test.py .                                        [100%]\n\n=============================== warnings summary ===============================\ntests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\n  /usr/local/lib/python3.10/site-packages/_pytest/unraisableexception.py:78: PytestUnraisableExceptionWarning: Exception ignored in: <function Minio.__del__ at 0xffffab62fd90>\n  \n  Traceback (most recent call last):\n    File \"/src/minio/api.py\", line 155, in __del__\n      self._http.clear()\n  AttributeError: 'MockConnection' object has no attribute 'clear'\n  \n    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.08s =========================\n\nDIFFWITNESS-REPORT 810ae640e606ee246e45e9a7ce333992 {\"collected\": [\"tests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00026595799999995506}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0025983749997067207}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 6.216599967956427e-05}], \"pytest\": \"7.2.0\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/minio/minio-py/pull/1253",
+    "test_id": "tests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works",
+    "test_sha256": "41bdb3063c2ebd377f206dead952b8c77f4b03b39fb4f4a089886d132f0c4761",
+    "commit": "3d5f32606b6500af1c2ede7dbf217e87cbc76bc7",
+    "image": "sha256:4b19ce2b440e0756b0ecafcaa4abe96b0b0879b51be5ae3b22617915b6777fc4",
+    "build_seconds": 3.3,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.10.9 (main, Feb  4 2023, 15:13:23) [GCC 10.2.1 20210110]",
+      "python_image": "python:3.10.9-bullseye@sha256:60d76c989e429c4af605ebc17806b319a0f265d833564f3e2a61fc7a23e810e8",
+      "environment_image": "sha256:48c3d0f050c054572894474edc1103028e8f88a8fc2aa187983e2ac0540735e3",
+      "package_cutoff": "2023-01-07T08:21:05Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "851e75217bced7d970e436cb5155c2e1a09cb1aa",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "attrs==22.2.0",
+      "certifi==2022.12.7",
+      "exceptiongroup==1.1.0",
+      "iniconfig==1.1.1",
+      "packaging==22.0",
+      "pip==22.3.1",
+      "pluggy==1.0.0",
+      "pytest==7.2.0",
+      "setuptools==65.5.1",
+      "tomli==2.0.1",
+      "urllib3==1.26.13",
+      "wheel==0.38.4"
+    ],
+    "declared_packages": [
+      "attrs==22.2.0",
+      "certifi==2022.12.7",
+      "exceptiongroup==1.1.0",
+      "iniconfig==1.1.1",
+      "packaging==22.0",
+      "pluggy==1.0.0",
+      "pytest==7.2.0",
+      "tomli==2.0.1",
+      "urllib3==1.26.13"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.364,
+        "test_seconds": 0.0031,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.9, pytest-7.2.0, pluggy-1.0.0\nrootdir: /src\ncollected 1 item\n\ntests/unit/list_buckets_test.py .                                        [100%]\n\n=============================== warnings summary ===============================\ntests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\n  /usr/local/lib/python3.10/site-packages/_pytest/unraisableexception.py:78: PytestUnraisableExceptionWarning: Exception ignored in: <function Minio.__del__ at 0xffff85df7d90>\n  \n  Traceback (most recent call last):\n    File \"/src/minio/api.py\", line 155, in __del__\n      self._http.clear()\n  AttributeError: 'MockConnection' object has no attribute 'clear'\n  \n    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.10s =========================\n\nDIFFWITNESS-REPORT c7ac54c7cac8ff8b5f056c0b19afa60a {\"collected\": [\"tests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00043029199969168985}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0031132499998420826}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 9.687500005384209e-05}], \"pytest\": \"7.2.0\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.343,
+        "test_seconds": 0.0027,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.9, pytest-7.2.0, pluggy-1.0.0\nrootdir: /src\ncollected 1 item\n\ntests/unit/list_buckets_test.py .                                        [100%]\n\n=============================== warnings summary ===============================\ntests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\n  /usr/local/lib/python3.10/site-packages/_pytest/unraisableexception.py:78: PytestUnraisableExceptionWarning: Exception ignored in: <function Minio.__del__ at 0xffffb3647d90>\n  \n  Traceback (most recent call last):\n    File \"/src/minio/api.py\", line 155, in __del__\n      self._http.clear()\n  AttributeError: 'MockConnection' object has no attribute 'clear'\n  \n    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.09s =========================\n\nDIFFWITNESS-REPORT 4983dc7eacfcf7a0c4b448f2490a7f76 {\"collected\": [\"tests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.000296959000024799}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.002743457999713428}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 7.041599974400015e-05}], \"pytest\": \"7.2.0\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.337,
+        "test_seconds": 0.0025,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.9, pytest-7.2.0, pluggy-1.0.0\nrootdir: /src\ncollected 1 item\n\ntests/unit/list_buckets_test.py .                                        [100%]\n\n=============================== warnings summary ===============================\ntests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\n  /usr/local/lib/python3.10/site-packages/_pytest/unraisableexception.py:78: PytestUnraisableExceptionWarning: Exception ignored in: <function Minio.__del__ at 0xffffacb37d90>\n  \n  Traceback (most recent call last):\n    File \"/src/minio/api.py\", line 155, in __del__\n      self._http.clear()\n  AttributeError: 'MockConnection' object has no attribute 'clear'\n  \n    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.10s =========================\n\nDIFFWITNESS-REPORT a08211f279c6cfd68a25bed9adfcfd00 {\"collected\": [\"tests/unit/list_buckets_test.py::ListBucketsTest::test_list_buckets_works\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0002519999998185085}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.002493625000170141}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 6.187500002852175e-05}], \"pytest\": \"7.2.0\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

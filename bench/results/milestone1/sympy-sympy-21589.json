@@ -1,0 +1,163 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 12.0,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/sympy/sympy/pull/21589",
+    "test_id": "sympy/series/tests/test_limits.py::test_basic1",
+    "test_sha256": "92321b2c415d99361977e474c6dc1e9030f85d3a84d8a93b74867fc77421e4af",
+    "commit": "cc67e93c1e05a46fb3d5c4f445086aa89dc09353",
+    "image": "sha256:faf35ebc1b523617d6aecf88749225f718ff002ba93ba598540cc74b8551bbb9",
+    "build_seconds": 9.3,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.8.11 (default, Aug 17 2021, 12:45:58) \n[GCC 8.3.0]",
+      "python_image": "python:3.8.11-buster@sha256:2a289cf6a2180556707fd5be4f2dbf86464e10f27af54f3d0fa4a1001f6898d0",
+      "environment_image": "sha256:fafd413007331f3b52701c0329984ab05be4eddd75dd5d8f38cae1b61b66ba46",
+      "package_cutoff": "2021-07-05T16:44:59Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "cc67e93c1e05a46fb3d5c4f445086aa89dc09353",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "attrs==21.2.0",
+      "iniconfig==1.1.1",
+      "mpmath==1.2.1",
+      "packaging==21.0",
+      "pip==21.2.4",
+      "pluggy==0.13.1",
+      "py==1.10.0",
+      "pyparsing==2.4.7",
+      "pytest==6.2.4",
+      "setuptools==57.4.0",
+      "toml==0.10.2",
+      "wheel==0.37.0"
+    ],
+    "declared_packages": [
+      "attrs==21.2.0",
+      "iniconfig==1.1.1",
+      "mpmath==1.2.1",
+      "packaging==21.0",
+      "pluggy==0.13.1",
+      "py==1.10.0",
+      "pyparsing==2.4.7",
+      "pytest==6.2.4",
+      "toml==0.10.2"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 1.484,
+        "test_seconds": 0.3655,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.11, pytest-6.2.4, py-1.10.0, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, configfile: pytest.ini\ncollected 1 item\n\nsympy/series/tests/test_limits.py .                                      [100%]\n\n=============================== warnings summary ===============================\n../usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233\n  /usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233: PytestConfigWarning: Unknown config option: doctestplus\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n========================= 1 passed, 1 warning in 0.57s =========================\n\nDIFFWITNESS-REPORT 7ae32dc9ab87dd31e5a51fbfb7a05010 {\"collected\": [\"sympy/series/tests/test_limits.py::test_basic1\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.000326625000070635}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.3655282500003523}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00016633299992463435}], \"pytest\": \"6.2.4\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 1.753,
+        "test_seconds": 0.4604,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.11, pytest-6.2.4, py-1.10.0, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, configfile: pytest.ini\ncollected 1 item\n\nsympy/series/tests/test_limits.py .                                      [100%]\n\n=============================== warnings summary ===============================\n../usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233\n  /usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233: PytestConfigWarning: Unknown config option: doctestplus\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n========================= 1 passed, 1 warning in 0.69s =========================\n\nDIFFWITNESS-REPORT c7e04a790ae5822860a8e9454f2e9d66 {\"collected\": [\"sympy/series/tests/test_limits.py::test_basic1\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0003938340000786411}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.4604407500000889}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.000131457999941631}], \"pytest\": \"6.2.4\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 1.517,
+        "test_seconds": 0.3618,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.11, pytest-6.2.4, py-1.10.0, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, configfile: pytest.ini\ncollected 1 item\n\nsympy/series/tests/test_limits.py .                                      [100%]\n\n=============================== warnings summary ===============================\n../usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233\n  /usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233: PytestConfigWarning: Unknown config option: doctestplus\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n========================= 1 passed, 1 warning in 0.56s =========================\n\nDIFFWITNESS-REPORT 7802721291c74c79a0c8043be82a41a8 {\"collected\": [\"sympy/series/tests/test_limits.py::test_basic1\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00034525000000940054}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.3618274579998797}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00014375000000654836}], \"pytest\": \"6.2.4\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/sympy/sympy/pull/21589",
+    "test_id": "sympy/series/tests/test_limits.py::test_basic1",
+    "test_sha256": "92321b2c415d99361977e474c6dc1e9030f85d3a84d8a93b74867fc77421e4af",
+    "commit": "4b9c8f8a31896c88c2d6943a6aae45329933b0f4",
+    "image": "sha256:8f05ef61938d13fbd519362322e1085280dd1d02e36a69e4d707743a0a690815",
+    "build_seconds": 14.9,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.8.11 (default, Aug 17 2021, 12:45:58) \n[GCC 8.3.0]",
+      "python_image": "python:3.8.11-buster@sha256:2a289cf6a2180556707fd5be4f2dbf86464e10f27af54f3d0fa4a1001f6898d0",
+      "environment_image": "sha256:fafd413007331f3b52701c0329984ab05be4eddd75dd5d8f38cae1b61b66ba46",
+      "package_cutoff": "2021-07-05T16:44:59Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "cc67e93c1e05a46fb3d5c4f445086aa89dc09353",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "attrs==21.2.0",
+      "iniconfig==1.1.1",
+      "mpmath==1.2.1",
+      "packaging==21.0",
+      "pip==21.2.4",
+      "pluggy==0.13.1",
+      "py==1.10.0",
+      "pyparsing==2.4.7",
+      "pytest==6.2.4",
+      "setuptools==57.4.0",
+      "toml==0.10.2",
+      "wheel==0.37.0"
+    ],
+    "declared_packages": [
+      "attrs==21.2.0",
+      "iniconfig==1.1.1",
+      "mpmath==1.2.1",
+      "packaging==21.0",
+      "pluggy==0.13.1",
+      "py==1.10.0",
+      "pyparsing==2.4.7",
+      "pytest==6.2.4",
+      "toml==0.10.2"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "fail",
+        "detail": "AssertionError: assert -oo*(-1)**(1 - pi) == (oo * sign((-1)**(-pi)))\n +  where -oo*(-1)**(1 - pi) = limit((x ** -pi), x, 0, dir='-')\n +  and   sign((-1)**(-pi)) = sign((-1 ** -pi))",
+        "seconds": 1.444,
+        "test_seconds": 0.1915,
+        "exit_code": 1,
+        "stdout": "[...]oo) == 0\n        assert limit(exp(x), x, oo) is oo\n        assert limit(-exp(x), x, oo) is -oo\n        assert limit(exp(x)/x, x, oo) is oo\n        assert limit(1/x - exp(-x), x, oo) == 0\n        assert limit(x + 1/x, x, oo) is oo\n        assert limit(x - x**2, x, oo) is -oo\n        assert limit((1 + x)**(1 + sqrt(2)), x, 0) == 1\n        assert limit((1 + x)**oo, x, 0) == Limit((x + 1)**oo, x, 0)\n        assert limit((1 + x)**oo, x, 0, dir='-') == Limit((x + 1)**oo, x, 0, dir='-')\n        assert limit((1 + x + y)**oo, x, 0, dir='-') == Limit((x + y + 1)**oo, x, 0, dir='-')\n        assert limit(y/x/log(x), x, 0) == -oo*sign(y)\n        assert limit(cos(x + y)/x, x, 0) == sign(cos(y))*oo\n        assert limit(gamma(1/x + 3), x, oo) == 2\n        assert limit(S.NaN, x, -oo) is S.NaN\n        assert limit(Order(2)*x, x, S.NaN) is S.NaN\n        assert limit(1/(x - 1), x, 1, dir=\"+\") is oo\n        assert limit(1/(x - 1), x, 1, dir=\"-\") is -oo\n        assert limit(1/(5 - x)**3, x, 5, dir=\"+\") is -oo\n        assert limit(1/(5 - x)**3, x, 5, dir=\"-\") is oo\n        assert limit(1/sin(x), x, pi, dir=\"+\") is -oo\n        assert limit(1/sin(x), x, pi, dir=\"-\") is oo\n        assert limit(1/cos(x), x, pi/2, dir=\"+\") is -oo\n        assert limit(1/cos(x), x, pi/2, dir=\"-\") is oo\n        assert limit(1/tan(x**3), x, (2*pi)**Rational(1, 3), dir=\"+\") is oo\n        assert limit(1/tan(x**3), x, (2*pi)**Rational(1, 3), dir=\"-\") is -oo\n        assert limit(1/cot(x)**3, x, (pi*Rational(3, 2)), dir=\"+\") is -oo\n        assert limit(1/cot(x)**3, x, (pi*Rational(3, 2)), dir=\"-\") is oo\n    \n        # test bi-directional limits\n        assert limit(sin(x)/x, x, 0, dir=\"+-\") == 1\n        assert limit(x**2, x, 0, dir=\"+-\") == 0\n        assert limit(1/x**2, x, 0, dir=\"+-\") is oo\n    \n        # test failing bi-directional limits\n        assert limit(1/x, x, 0, dir=\"+-\") is zoo\n        # approaching 0\n        # from dir=\"+\"\n        assert limit(1 + 1/x, x, 0) is oo\n        # from dir='-'\n        # Add\n        assert limit(1 + 1/x, x, 0, dir='-') is -oo\n        # Pow\n        assert limit(x**(-2), x, 0, dir='-') is oo\n        assert limit(x**(-3), x, 0, dir='-') is -oo\n        assert limit(1/sqrt(x), x, 0, dir='-') == (-oo)*I\n        assert limit(x**2, x, 0, dir='-') == 0\n        assert limit(sqrt(x), x, 0, dir='-') == 0\n>       assert limit(x**-pi, x, 0, dir='-') == oo*sign((-1)**(-pi))\nE       AssertionError: assert -oo*(-1)**(1 - pi) == (oo * sign((-1)**(-pi)))\nE        +  where -oo*(-1)**(1 - pi) = limit((x ** -pi), x, 0, dir='-')\nE        +  and   sign((-1)**(-pi)) = sign((-1 ** -pi))\n\nsympy/series/tests/test_limits.py:77: AssertionError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233\n  /usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233: PytestConfigWarning: Unknown config option: doctestplus\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/series/tests/test_limits.py::test_basic1 - AssertionError: asser...\n========================= 1 failed, 1 warning in 0.43s =========================\n\nDIFFWITNESS-REPORT 9afea375faa8b9987a86ff2485955142 {\"collected\": [\"sympy/series/tests/test_limits.py::test_basic1\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0003169589999743039}, {\"when\": \"call\", \"outcome\": \"failed\", \"seconds\": 0.19150604200012822, \"exception\": \"AssertionError\", \"message\": \"assert -oo*(-1)**(1 - pi) == (oo * sign((-1)**(-pi)))\\n +  where -oo*(-1)**(1 - pi) = limit((x ** -pi), x, 0, dir='-')\\n +  and   sign((-1)**(-pi)) = sign((-1 ** -pi))\", \"assertion\": true}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00013445800004774355}], \"pytest\": \"6.2.4\", \"exit\": 1}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "fail",
+        "detail": "AssertionError: assert -oo*(-1)**(1 - pi) == (oo * sign((-1)**(-pi)))\n +  where -oo*(-1)**(1 - pi) = limit((x ** -pi), x, 0, dir='-')\n +  and   sign((-1)**(-pi)) = sign((-1 ** -pi))",
+        "seconds": 1.297,
+        "test_seconds": 0.1949,
+        "exit_code": 1,
+        "stdout": "[...]o) == 0\n        assert limit(exp(x), x, oo) is oo\n        assert limit(-exp(x), x, oo) is -oo\n        assert limit(exp(x)/x, x, oo) is oo\n        assert limit(1/x - exp(-x), x, oo) == 0\n        assert limit(x + 1/x, x, oo) is oo\n        assert limit(x - x**2, x, oo) is -oo\n        assert limit((1 + x)**(1 + sqrt(2)), x, 0) == 1\n        assert limit((1 + x)**oo, x, 0) == Limit((x + 1)**oo, x, 0)\n        assert limit((1 + x)**oo, x, 0, dir='-') == Limit((x + 1)**oo, x, 0, dir='-')\n        assert limit((1 + x + y)**oo, x, 0, dir='-') == Limit((x + y + 1)**oo, x, 0, dir='-')\n        assert limit(y/x/log(x), x, 0) == -oo*sign(y)\n        assert limit(cos(x + y)/x, x, 0) == sign(cos(y))*oo\n        assert limit(gamma(1/x + 3), x, oo) == 2\n        assert limit(S.NaN, x, -oo) is S.NaN\n        assert limit(Order(2)*x, x, S.NaN) is S.NaN\n        assert limit(1/(x - 1), x, 1, dir=\"+\") is oo\n        assert limit(1/(x - 1), x, 1, dir=\"-\") is -oo\n        assert limit(1/(5 - x)**3, x, 5, dir=\"+\") is -oo\n        assert limit(1/(5 - x)**3, x, 5, dir=\"-\") is oo\n        assert limit(1/sin(x), x, pi, dir=\"+\") is -oo\n        assert limit(1/sin(x), x, pi, dir=\"-\") is oo\n        assert limit(1/cos(x), x, pi/2, dir=\"+\") is -oo\n        assert limit(1/cos(x), x, pi/2, dir=\"-\") is oo\n        assert limit(1/tan(x**3), x, (2*pi)**Rational(1, 3), dir=\"+\") is oo\n        assert limit(1/tan(x**3), x, (2*pi)**Rational(1, 3), dir=\"-\") is -oo\n        assert limit(1/cot(x)**3, x, (pi*Rational(3, 2)), dir=\"+\") is -oo\n        assert limit(1/cot(x)**3, x, (pi*Rational(3, 2)), dir=\"-\") is oo\n    \n        # test bi-directional limits\n        assert limit(sin(x)/x, x, 0, dir=\"+-\") == 1\n        assert limit(x**2, x, 0, dir=\"+-\") == 0\n        assert limit(1/x**2, x, 0, dir=\"+-\") is oo\n    \n        # test failing bi-directional limits\n        assert limit(1/x, x, 0, dir=\"+-\") is zoo\n        # approaching 0\n        # from dir=\"+\"\n        assert limit(1 + 1/x, x, 0) is oo\n        # from dir='-'\n        # Add\n        assert limit(1 + 1/x, x, 0, dir='-') is -oo\n        # Pow\n        assert limit(x**(-2), x, 0, dir='-') is oo\n        assert limit(x**(-3), x, 0, dir='-') is -oo\n        assert limit(1/sqrt(x), x, 0, dir='-') == (-oo)*I\n        assert limit(x**2, x, 0, dir='-') == 0\n        assert limit(sqrt(x), x, 0, dir='-') == 0\n>       assert limit(x**-pi, x, 0, dir='-') == oo*sign((-1)**(-pi))\nE       AssertionError: assert -oo*(-1)**(1 - pi) == (oo * sign((-1)**(-pi)))\nE        +  where -oo*(-1)**(1 - pi) = limit((x ** -pi), x, 0, dir='-')\nE        +  and   sign((-1)**(-pi)) = sign((-1 ** -pi))\n\nsympy/series/tests/test_limits.py:77: AssertionError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233\n  /usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233: PytestConfigWarning: Unknown config option: doctestplus\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/series/tests/test_limits.py::test_basic1 - AssertionError: asser...\n========================= 1 failed, 1 warning in 0.43s =========================\n\nDIFFWITNESS-REPORT 003a9ebb11db4e33f32666ca8b6b655d {\"collected\": [\"sympy/series/tests/test_limits.py::test_basic1\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00035545800028558006}, {\"when\": \"call\", \"outcome\": \"failed\", \"seconds\": 0.19492541699992216, \"exception\": \"AssertionError\", \"message\": \"assert -oo*(-1)**(1 - pi) == (oo * sign((-1)**(-pi)))\\n +  where -oo*(-1)**(1 - pi) = limit((x ** -pi), x, 0, dir='-')\\n +  and   sign((-1)**(-pi)) = sign((-1 ** -pi))\", \"assertion\": true}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00015270899984898278}], \"pytest\": \"6.2.4\", \"exit\": 1}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "fail",
+        "detail": "AssertionError: assert -oo*(-1)**(1 - pi) == (oo * sign((-1)**(-pi)))\n +  where -oo*(-1)**(1 - pi) = limit((x ** -pi), x, 0, dir='-')\n +  and   sign((-1)**(-pi)) = sign((-1 ** -pi))",
+        "seconds": 1.191,
+        "test_seconds": 0.1826,
+        "exit_code": 1,
+        "stdout": "[...]o) == 0\n        assert limit(exp(x), x, oo) is oo\n        assert limit(-exp(x), x, oo) is -oo\n        assert limit(exp(x)/x, x, oo) is oo\n        assert limit(1/x - exp(-x), x, oo) == 0\n        assert limit(x + 1/x, x, oo) is oo\n        assert limit(x - x**2, x, oo) is -oo\n        assert limit((1 + x)**(1 + sqrt(2)), x, 0) == 1\n        assert limit((1 + x)**oo, x, 0) == Limit((x + 1)**oo, x, 0)\n        assert limit((1 + x)**oo, x, 0, dir='-') == Limit((x + 1)**oo, x, 0, dir='-')\n        assert limit((1 + x + y)**oo, x, 0, dir='-') == Limit((x + y + 1)**oo, x, 0, dir='-')\n        assert limit(y/x/log(x), x, 0) == -oo*sign(y)\n        assert limit(cos(x + y)/x, x, 0) == sign(cos(y))*oo\n        assert limit(gamma(1/x + 3), x, oo) == 2\n        assert limit(S.NaN, x, -oo) is S.NaN\n        assert limit(Order(2)*x, x, S.NaN) is S.NaN\n        assert limit(1/(x - 1), x, 1, dir=\"+\") is oo\n        assert limit(1/(x - 1), x, 1, dir=\"-\") is -oo\n        assert limit(1/(5 - x)**3, x, 5, dir=\"+\") is -oo\n        assert limit(1/(5 - x)**3, x, 5, dir=\"-\") is oo\n        assert limit(1/sin(x), x, pi, dir=\"+\") is -oo\n        assert limit(1/sin(x), x, pi, dir=\"-\") is oo\n        assert limit(1/cos(x), x, pi/2, dir=\"+\") is -oo\n        assert limit(1/cos(x), x, pi/2, dir=\"-\") is oo\n        assert limit(1/tan(x**3), x, (2*pi)**Rational(1, 3), dir=\"+\") is oo\n        assert limit(1/tan(x**3), x, (2*pi)**Rational(1, 3), dir=\"-\") is -oo\n        assert limit(1/cot(x)**3, x, (pi*Rational(3, 2)), dir=\"+\") is -oo\n        assert limit(1/cot(x)**3, x, (pi*Rational(3, 2)), dir=\"-\") is oo\n    \n        # test bi-directional limits\n        assert limit(sin(x)/x, x, 0, dir=\"+-\") == 1\n        assert limit(x**2, x, 0, dir=\"+-\") == 0\n        assert limit(1/x**2, x, 0, dir=\"+-\") is oo\n    \n        # test failing bi-directional limits\n        assert limit(1/x, x, 0, dir=\"+-\") is zoo\n        # approaching 0\n        # from dir=\"+\"\n        assert limit(1 + 1/x, x, 0) is oo\n        # from dir='-'\n        # Add\n        assert limit(1 + 1/x, x, 0, dir='-') is -oo\n        # Pow\n        assert limit(x**(-2), x, 0, dir='-') is oo\n        assert limit(x**(-3), x, 0, dir='-') is -oo\n        assert limit(1/sqrt(x), x, 0, dir='-') == (-oo)*I\n        assert limit(x**2, x, 0, dir='-') == 0\n        assert limit(sqrt(x), x, 0, dir='-') == 0\n>       assert limit(x**-pi, x, 0, dir='-') == oo*sign((-1)**(-pi))\nE       AssertionError: assert -oo*(-1)**(1 - pi) == (oo * sign((-1)**(-pi)))\nE        +  where -oo*(-1)**(1 - pi) = limit((x ** -pi), x, 0, dir='-')\nE        +  and   sign((-1)**(-pi)) = sign((-1 ** -pi))\n\nsympy/series/tests/test_limits.py:77: AssertionError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233\n  /usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1233: PytestConfigWarning: Unknown config option: doctestplus\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/series/tests/test_limits.py::test_basic1 - AssertionError: asser...\n========================= 1 failed, 1 warning in 0.39s =========================\n\nDIFFWITNESS-REPORT 5120971ebf07921893df13a0268f3287 {\"collected\": [\"sympy/series/tests/test_limits.py::test_basic1\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00028991599992878037}, {\"when\": \"call\", \"outcome\": \"failed\", \"seconds\": 0.18259104200024012, \"exception\": \"AssertionError\", \"message\": \"assert -oo*(-1)**(1 - pi) == (oo * sign((-1)**(-pi)))\\n +  where -oo*(-1)**(1 - pi) = limit((x ** -pi), x, 0, dir='-')\\n +  and   sign((-1)**(-pi)) = sign((-1 ** -pi))\", \"assertion\": true}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00012291599978198064}], \"pytest\": \"6.2.4\", \"exit\": 1}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}
