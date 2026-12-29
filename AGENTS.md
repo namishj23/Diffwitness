@@ -82,6 +82,8 @@ and Codex.
   network access but no secrets.
 - Never mount the Docker socket, the user's home folder or their GitHub login into a
   container.
+- Docker may access this project folder and nothing else on the user's Mac (user's rule,
+  2026-12-30; DECISIONS.md D25). Run containers through `sandbox/`, which enforces this.
 
 ## Data and licences (v2 p.3)
 

@@ -60,6 +60,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
   - Nothing has been built or run in Docker.
 - Later update (2026-12-29): checked by Claude Code. `command -v docker` still finds no
   Docker, and Docker.app and OrbStack.app are absent.
+- Later update (2026-12-30): Docker Desktop is installed (D25). The pinned Python 3.12 image
+  runs on arm64. No benchmark project has been built yet, so this stays unverified.
 
 ## D5. RegBench-Py contains 77 positive and 77 negative JSON records
 
@@ -321,11 +323,54 @@ A 200 response only shows that the page exists. It does not verify the claim.
   the tool can never read an answer". This also avoids choosing the package name (D1).
 - The code uses only Python's standard library and runs on the system Python 3.9.6. The tests
   use `unittest`. No packages were installed, and uv is not installed.
+- Later update (2026-12-30): uv 0.14.0 is now installed through Homebrew, and Homebrew's
+  Python 3.12.16 is available.
+
+## D24. How untrusted code is contained
+
+- Date: 2026-12-30
+- Source: Roadmap v2 p.3 (safety rules) and p.4 (session 2). Built by Claude Code in
+  `sandbox/`, a neutral name because the package name is undecided.
+- **Isolation:** no network, user 65532, no Linux capabilities, no new privileges, a read-only
+  file system and a private read-only `/work` with the caller's files. `/tmp` is the only
+  writable place. Docker leaves `/dev/shm` and `/dev/mqueue` writable even with `--read-only`,
+  so both are closed explicitly.
+- **Default limits:** 60 s, 1 GiB memory, 1 CPU, 128 processes, 1 MiB of output, 256 MiB in
+  `/tmp`. Callers can change them within fixed bounds but cannot switch one off.
+- **Secrets:** docker commands run with an empty Docker configuration and four environment
+  variables. Callers pass file contents, never host paths. Only a local Docker socket is used.
+- **Images:** built in a separate step with network access and no secrets. The runner never
+  pulls an image and refuses one that declares volumes.
+- **Results:** a run ends as exited (with its code), timeout, output limit or out of memory. A
+  failure of the sandbox itself is an error, never a result. Verdicts stay with the user's
+  HAND rules (session 6).
+- **Known limits:**
+  - Containers share the kernel of Docker's Linux virtual machine. This does not claim to stop
+    an attack on that kernel.
+  - The build step has a time limit but no CPU or memory limit of its own.
+  - If the runner is itself killed, its container is not removed. A busy loop still ends by a
+    CPU-time limit; a sleeping container would remain until removed.
+  - Closing `/dev/shm` stops Python's multiprocessing locks from working, so some projects'
+    tests may fail for that reason. Sessions 3 to 7 will show whether it matters.
+
+## D25. Docker Desktop, limited to the project folder
+
+- Date: 2026-12-30
+- Source: the user's instructions. They authorised Docker Desktop, then ruled that Docker may
+  access the DiffWitness folder and nothing else.
+- Docker Desktop 4.103.0 (engine 29.10.2) was installed from docker.com, with its checksum,
+  signature and notarization checked.
+- **In Docker's settings:** the user limited file sharing to this folder. Claude Code then
+  checked that existing folders elsewhere are refused (`/Users/Shared`, `~/Public`,
+  `~/Desktop`, `/Volumes`, `/private/var/folders`) and that this one works.
+- **In the code:** `sandbox/client.py` stages files only in the git-ignored `.sandbox/` folder.
+- **Remaining gap:** macOS grants the Docker app access to the whole Desktop folder. It has no
+  per-folder choice. The limit above applies to what containers can be given.
 
 ## Open questions (as of 2026-12-30)
 
 1. **Python package name:** undecided, pending the user's approval (D1, D16, D23).
-2. **Docker runtime:** not installed as of 2026-12-30 (D4). Session 2 needs it.
+2. **Docker's macOS permission:** covers the whole Desktop folder (D25).
 3. **ARM compatibility:** unmeasured (D4).
 4. **ORION reuse terms:** the authors' reply is pending. Its status is not known to Claude
    Code (D17).
@@ -334,8 +379,7 @@ A 200 response only shows that the page exists. It does not verify the claim.
 6. **Roadmap PDFs:** both are untracked in the project directory. Whether to commit them is
    the user's decision.
 7. **Repository count:** the paper says 65 repositories; the records give 62 (D22).
-8. **Python and uv versions:** the project has no pinned Python version, and uv is not
-   installed. Session 3 needs uv (v2 p.4).
+8. **Python version:** the project has no pinned Python version.
 
-Resolved on 2026-12-30: the ORION download location (D20), the HAND sampling rules (D19), and
+Resolved on 2026-12-30: the Docker runtime (D25), uv (D23), the ORION download location (D20), the HAND sampling rules (D19), and
 whether an exact 20/20 split exists (it does; D19).

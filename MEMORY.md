@@ -3,6 +3,38 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
+## 2026-12-30: Milestone 1, session 2: sandbox
+
+Branch `milestone-1/session-2-sandbox`, from `main` at `2494c14`. Run by Claude Code on Opus
+5.6. Docker Desktop 4.103.0 and uv 0.14.0 were installed just before it, at the user's request.
+
+**What it did**
+- Wrote the container runner and the separate image build step in `sandbox/` (DECISIONS.md
+  D24).
+- Wrote the four hostile scripts Gate 1 needs, and four more. All four required ones are
+  contained (PLAN.md).
+- Wrote 28 tests. Weakened 11 protections one at a time; the tests caught each one.
+- Limited Docker to this folder: the user changed Docker's settings, and the code stages files
+  only in `.sandbox/` (D25).
+
+**Issues hit**
+- Docker's read-only mode still leaves `/dev/shm` and `/dev/mqueue` writable. Both are closed.
+- Stopping an output flood hung for 60 s, because Docker blocks when its output is not read.
+  Fixed by disconnecting before killing the container.
+- A combined brief for sessions 3 to 5 was stopped earlier: Docker, uv and this sandbox did not
+  exist yet.
+- macOS first denied Docker the Desktop folder. The user asked for the prompt again and access
+  then worked.
+
+**What changed**
+- Added `sandbox/`, `tests/hostile/`, `tests/test_sandbox_unit.py` and
+  `tests/test_sandbox_docker.py`. `.gitignore` excludes `/.sandbox/`.
+- AGENTS.md (Docker access rule), DECISIONS.md (D24, D25), PLAN.md and this file.
+
+**What is done**
+- Session 2 is done; its PR needs review and merge. Gate 1 is not passed.
+- No benchmark project has been built or run.
+
 ## 2026-12-30: Milestone 1, session 1: split and sample
 
 Branch `milestone-1/session-1-split-sample`, from `main` at `b650d3b`. Run by Claude Code on
@@ -136,8 +168,8 @@ names Sonnet 5.6, high for milestone 1 work.
 
 ## Unresolved questions
 
-1. **Docker runtime:** none is installed (checked 2026-12-30). Session 2 needs it, and which
-   runtime to use is the user's choice.
+1. **Docker's macOS permission:** it covers the whole Desktop folder, because macOS has no
+   per-folder choice. Containers are limited to this folder (DECISIONS.md D25).
 2. **ARM compatibility:** whether benchmark projects build in Docker on arm64 is unmeasured.
 3. **Commit validation:** only 2 of 154 records have had their before and after commit IDs
    checked against GitHub metadata (DECISIONS.md D6). None of the 20 sampled PRs has been
@@ -148,12 +180,12 @@ names Sonnet 5.6, high for milestone 1 work.
 5. **Package name:** undecided. Benchmark code went into `bench/` so no name was needed yet.
 6. **Name availability:** Roadmap v2 reports "DiffWitness" free on PyPI and npm on 28
    December. GitHub was not checked.
-7. **Python and uv:** only the system Python 3.9.6 is available, no version is pinned, and uv
-   is not installed. Session 3 needs uv.
+7. **Python version:** none is pinned for the project. Python 3.9.6 and 3.12.16 and uv 0.14.0
+   are available.
 8. **Repository count:** the ORION paper says 65 repositories; the records give 62.
 9. **Roadmap PDFs:** untracked in the project folder. Whether to commit them is the user's
    decision.
 
-Resolved: the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
+Resolved: the Docker runtime and uv (installed 2026-12-30), the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
 location (2026-12-30, `external/ORION/`), how the bootstrap files reach `main` (PR #1, merged
 2026-12-29), and the earlier spot check (2026-12-27, DECISIONS.md D6).
