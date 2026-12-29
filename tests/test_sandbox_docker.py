@@ -12,13 +12,15 @@ from unittest import mock
 
 from sandbox.build import BASE_TAG, build_base_image, build_image
 from sandbox.client import STAGING_ROOT, DockerClient, SandboxError
-from sandbox.runner import SANDBOX_LABEL, Limits, Outcome, SandboxResult, run_in_sandbox
+from sandbox.runner import Limits, Outcome, SandboxResult, run_in_sandbox
 
 HOSTILE = Path(__file__).resolve().parent / "hostile"
 CANARY = f"canary-{uuid.uuid4().hex}"
 SECRET_VARIABLES = {
     "GITHUB_TOKEN": CANARY, "ORION_LLM_API_KEY": CANARY, "HTTP_PROXY": f"http://{CANARY}",
 }
+# Its own label, so containers from other suites running at the same time are not counted.
+LABEL = f"diffwitness.test={uuid.uuid4().hex}"
 IMAGE_VARIABLES = {"PATH", "LANG", "GPG_KEY", "PYTHON_VERSION", "PYTHON_SHA256"}
 SANDBOX_VARIABLES = {"HOME", "TMPDIR", "PYTHONDONTWRITEBYTECODE", "HOSTNAME"}
 
@@ -34,7 +36,7 @@ def docker_running() -> bool:
 
 def leftovers() -> str:
     with DockerClient() as client:
-        done = client.run("ps", "--all", "--quiet", "--filter", f"label={SANDBOX_LABEL}")
+        done = client.run("ps", "--all", "--quiet", "--filter", f"label={LABEL}")
     return done.stdout.decode().strip()
 
 
@@ -43,6 +45,12 @@ class SandboxDockerTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         build_base_image()
+        cls.label = mock.patch("sandbox.runner.SANDBOX_LABEL", LABEL)
+        cls.label.start()
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.label.stop()
 
     def hostile(self, script: str, **limits: float) -> SandboxResult:
         source = (HOSTILE / script).read_bytes()
@@ -105,6 +113,12 @@ class SandboxDockerTest(unittest.TestCase):
         result = self.hostile("fork_bomb.py", processes=32)
         self.assertEqual(result.outcome, Outcome.EXITED)
         self.assertTrue(0 < int(result.stdout) < 32, result.stdout)
+
+    def test_open_files_limit(self) -> None:
+        script = ("import os\nn = 0\ntry:\n    while n < 5000: os.dup(1); n += 1\n"
+                  "except OSError as error: print(n < 64, error.strerror)")
+        result = run_in_sandbox(BASE_TAG, ["python", "-c", script], limits=Limits(open_files=64))
+        self.assertEqual(result.stdout, b"True Too many open files\n")
 
     def test_memory_limit(self) -> None:
         result = self.hostile("use_memory.py", memory_mib=64)
