@@ -16,6 +16,7 @@ Verification labels:
 - **Checked by Claude Code:** a check Claude Code ran itself, with its date and command.
 
 Claude Code checked every source URL below, and each returned HTTP 200 (`curl -L`):
+- the ORION paper's HTML page in D21 (https://arxiv.org/html/2610.35223), on 2026-12-30;
 - the ORION commit link in D15, on 2026-12-29;
 - the two pull request links in D6, on 2026-12-27;
 - all others, on 2026-12-26.
@@ -74,6 +75,9 @@ A 200 response only shows that the page exists. It does not verify the claim.
   - The paper itself was not read during bootstrap.
 - Later update (2026-12-29): Roadmap v2 reports a 28 December check with the same counts
   (D15).
+- Later update (2026-12-30): checked by Claude Code. At commit `2460eba`, the ORION download
+  holds 154 JSON records: 77 in `dataset/positive_pr` and 77 in `dataset/negative_pr`
+  (`find external/ORION/dataset -name '*.json'`, and `bench.regbench.load_prs`).
 
 ## D6. Only two example records were checked against GitHub
 
@@ -138,6 +142,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
   - A seeded script makes it. Claude Code writes the script to follow the user's HAND
     sampling rules, and the split file is committed (v2 p.4).
   - The sampling rules are not yet written.
+- Later update (2026-12-30): the user's rules are written and the split is made (D19). Claude
+  Code counted 62 repositories, 2 of them with both labels, which matches v2's figure.
 
 ## D12. The 20-PR sample for milestone 1 comes from the tuning split
 
@@ -149,6 +155,7 @@ A 200 response only shows that the page exists. It does not verify the claim.
   split. v2 p.2 explains why that was changed: the 20 could have included final-test PRs,
   which would spoil the final score.
 - **Status:** no PRs have been selected.
+- Later update (2026-12-30): the 20 PRs are selected from tuning (D19).
 
 ## D13. Revised time estimates: 122 hours
 
@@ -199,6 +206,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
 - **Verification:** roadmap-reported.
   - Claude Code has not re-counted the records or fetched any PR commits.
   - Claude Code checked only that the commit page above resolves (HTTP 200, 2026-12-29).
+  - Later update (2026-12-30): Claude Code re-counted the records (D5). It has still not
+    fetched any PR commits.
 - **Relation to earlier records:**
   - The counts match D5.
   - v2 reports that both versions of every PR can be fetched. It does not say whether each
@@ -230,6 +239,9 @@ A 200 response only shows that the page exists. It does not verify the claim.
   - "Outside the repository" conflicts with the AGENTS.md rule that all project work stays
     inside the project directory, because that directory is the repository.
   - The user decides. It must be settled before milestone 1, session 1 downloads ORION.
+- Later update (2026-12-30): the user decided the location (D20). Claude Code checked the
+  licence claim on 2026-12-29: the tree at `2460eba` has no file named like a licence,
+  copying or notice file, and GitHub's API reports no licence for the repository.
 
 ## D18. HAND parts are working code written by the user
 
@@ -244,19 +256,86 @@ A 200 response only shows that the page exists. It does not verify the claim.
   - scorer: milestone 2;
   - stop conditions: milestone 3.
 
-## Open questions (as of 2026-12-29)
+## D19. The HAND sampling rules and the seed-42 split
 
-1. **ORION download location:** not decided (D17).
-2. **HAND sampling rules:** not written. They must answer v2's four questions (PLAN.md).
-3. **Exact 20/20 tuning split:** whether keeping whole projects on one side still allows
-   exactly 20 regression and 20 clean PRs in tuning depends on how the PRs are spread
-   across projects. Claude Code has not checked this.
-4. **Python package name:** undecided, pending the user's approval (D1, D16).
-5. **Docker runtime:** not installed as of 2026-12-29 (D4).
-6. **ARM compatibility:** unmeasured (D4).
-7. **ORION reuse terms:** the authors' reply is pending. Its status is not known to Claude
+- Date: 2026-12-30
+- Source: the user's approved sampling rules in the milestone 1, session 1 brief. They are
+  copied unchanged into `bench/SAMPLING.md`, with the implementation choices the rules
+  delegate (generator, input order, search, tie rule, draw).
+- **Generator:** Python `random.Random(42)`, using only `random()`. Python guarantees that
+  method's sequence across versions; it does not guarantee `shuffle()` or `sample()`.
+- **Split:** repositories sorted by lower-cased GitHub full name, then ID, then shuffled with
+  seed 42. In that order, each repository is taken unless taking it would make exactly 20
+  regression and 20 clean unreachable. Ties go to the repository earlier in the seeded order.
+- **Sample:** a separate `random.Random(42)`. The tuning PRs are sorted by repository and PR
+  number. 10 regression PRs are drawn first, then 10 clean, without replacement.
+- **Result, measured 2026-12-30:**
+  - tuning: 20 regression + 20 clean = 40 PRs in 21 repositories;
+  - final test: 57 regression + 57 clean = 114 PRs in 41 repositories;
+  - no repository on both sides;
+  - sample: 10 regression + 10 clean from 16 repositories.
+- **Files:** `bench/data/split.json` (evaluation only; holds labels) and
+  `bench/data/repositories.json`.
+- **Reproducibility:** `python3 -m bench split --check` regenerates the split and compares it
+  byte for byte. The tests do the same.
+
+## D20. The ORION download lives in external/ORION/, git-ignored, pinned to 2460eba
+
+- Date: 2026-12-30
+- Source: the user's decision in the session 1 brief. This resolves the open question in D17.
+- `external/ORION/` is a git clone of https://github.com/wenwen-666/ORION, checked out at
+  `2460ebaa5caf5c9373d34f989b998700d6a145aa`. On 2026-12-30 that commit was also the tip of
+  ORION's `main`.
+- `.gitignore` excludes `/external/ORION/`. No ORION file is committed. Only PR links, labels
+  and our own split are committed (v2 p.3).
+- The split code refuses to run unless the folder is its own clean checkout at that commit.
+
+## D21. ORION's positive folder holds the regressions
+
+- Date: 2026-12-30
+- Checked by Claude Code against the authors' own documents:
+  - The ORION paper (arXiv 2610.35223v1, HTML version) defines "Positive samples
+    (regression-introducing PRs)" and "Negative samples (clean PRs)". It says RegBench-Py has
+    77 regression and 77 clean PRs.
+  - The ORION README stores the records in `dataset/positive_pr/` and `dataset/negative_pr/`.
+  - ORION's `config.py` maps the types "positive" and "negative" to those folders.
+- Records carry no label field, so the folder is the label: `positive_pr` = regression,
+  `negative_pr` = clean.
+
+## D22. A repository is identified by GitHub's numeric ID
+
+- Date: 2026-12-30
+- Source: sampling rule 1. Checked by Claude Code with `gh api repos/{owner}/{repo}`.
+- The ID stays the same across renames and transfers. For example, `encode/uvicorn` and
+  `Kludex/uvicorn` both returned 92946971. Forks have their own IDs.
+- The 62 `owner/repo` names in the PR URLs resolve to 62 distinct IDs. None of the URLs uses an
+  old name; 7 differ from GitHub's name only in letter case. ORION's folder names do use some
+  old names (for example `encode-uvicorn`), so folders are not used to identify repositories.
+- **Unexplained difference:** the ORION paper says the 154 PRs span "65 unique
+  repositories". The records give 62, as does v2. Claude Code has not found the cause.
+
+## D23. Benchmark code lives in bench/, written against the standard library
+
+- Date: 2026-12-30
+- Source: spec p.8 puts the RegBench-Py loader and scorer in `bench/`, outside the tool, "so
+  the tool can never read an answer". This also avoids choosing the package name (D1).
+- The code uses only Python's standard library and runs on the system Python 3.9.6. The tests
+  use `unittest`. No packages were installed, and uv is not installed.
+
+## Open questions (as of 2026-12-30)
+
+1. **Python package name:** undecided, pending the user's approval (D1, D16, D23).
+2. **Docker runtime:** not installed as of 2026-12-30 (D4). Session 2 needs it.
+3. **ARM compatibility:** unmeasured (D4).
+4. **ORION reuse terms:** the authors' reply is pending. Its status is not known to Claude
    Code (D17).
-8. **Metadata check:** matching commit IDs to GitHub metadata for 152 of 154 PRs is not
-   recorded (D6, D15).
-9. **Roadmap PDFs:** both are untracked in the project directory. Whether to commit them is
+5. **Metadata check:** matching commit IDs to GitHub metadata is still recorded for 2 of 154
+   PRs only (D6, D15). None of the 20 sampled PRs has been fetched yet.
+6. **Roadmap PDFs:** both are untracked in the project directory. Whether to commit them is
    the user's decision.
+7. **Repository count:** the paper says 65 repositories; the records give 62 (D22).
+8. **Python and uv versions:** the project has no pinned Python version, and uv is not
+   installed. Session 3 needs uv (v2 p.4).
+
+Resolved on 2026-12-30: the ORION download location (D20), the HAND sampling rules (D19), and
+whether an exact 20/20 split exists (it does; D19).

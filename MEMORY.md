@@ -3,6 +3,69 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
+## 2026-12-30: Milestone 1, session 1: split and sample
+
+Branch `milestone-1/session-1-split-sample`, from `main` at `b650d3b`. Run by Claude Code on
+Opus 5.5; v2 names Sonnet 5.6, high for this session.
+
+**What it did**
+- Confirmed PR #1 was merged into `main` (2026-12-29), then branched from the updated `main`.
+- Reviewed the user's approved HAND sampling rules. Found no ambiguity that blocked the work,
+  and copied the rules unchanged into `bench/SAMPLING.md`.
+- Verified the label mapping in the ORION paper, README and `config.py`: `positive_pr` =
+  regression, `negative_pr` = clean (DECISIONS.md D21).
+- Downloaded ORION to `external/ORION/` (git-ignored), pinned at `2460eba`. Counted 154
+  records, 77 + 77 (D5, D20).
+- Resolved the 62 repositories to GitHub IDs and froze them in `bench/data/repositories.json`
+  (D22).
+- Wrote the seeded split and sample code (`bench/`), ran it, and wrote
+  `bench/data/split.json`.
+- Measured: tuning 20 + 20 = 40 PRs in 21 repositories; final test 57 + 57 = 114 PRs in 41
+  repositories; no repository on both sides; sample 10 + 10 from 16 repositories (PLAN.md).
+- Wrote 69 tests. All pass. Checked in separate runs that breaking the search, the shuffle or
+  the separate draw stream makes the relevant tests fail.
+
+**Issues hit**
+- One test's worked example was wrong (a plain greedy pass also solved it). Replaced it before
+  the first run.
+- `verify_checkout` would have accepted a folder nested inside another git repository. Fixed
+  by requiring the folder to be the top level of its own checkout.
+- The identity file first stored the date as plain `resolved_on`, which was the UTC date
+  (2026-12-29) while it was already 2026-12-30 in India. Renamed the field `resolved_on_utc`.
+- A first mutation check reused one Python process, so a broken function leaked into the
+  "restored" run. Repeated it with one process per case.
+- The paper says 65 repositories; the records give 62. Not explained (D22).
+
+**What changed**
+- Added: `bench/` (code, `SAMPLING.md`, `data/split.json`, `data/repositories.json`) and
+  `tests/`.
+- `.gitignore`: excludes `/external/ORION/`.
+- AGENTS.md (ORION location, `bench/` boundary), DECISIONS.md (D19–D23, dated updates, open
+  questions), PLAN.md (session 1 status and results) and this file.
+
+**What is done**
+- Session 1's done conditions are met (PLAN.md). The session PR still needs review and merge.
+- Gate 1 is not passed: nothing has been built. Docker is not installed, so session 2 cannot
+  start yet.
+
+## 2026-12-29: Roadmap v2 alignment and bootstrap PR (not a milestone session)
+
+Branch `bootstrap/planning-docs`. Run by Claude Code on Opus 5.5.
+
+**What it did**
+- Aligned AGENTS.md, PLAN.md and DECISIONS.md with Roadmap v2 (commit `a21a595`).
+- Pushed the branch and opened PR #1. The user merged it on 2026-12-29 (merge commit
+  `b650d3b`).
+
+**Issues hit**
+- That task's brief kept MEMORY.md out of scope, so this entry was written on 2026-12-30.
+
+**What changed**
+- AGENTS.md, PLAN.md and DECISIONS.md.
+
+**What is done**
+- The planning documents on `main` follow Roadmap v2.
+
 ## 2026-12-27: Final bootstrap corrections (not a milestone session)
 
 Branch `bootstrap/planning-docs`, on top of `9447e69`. Committed locally at the user's
@@ -73,24 +136,24 @@ names Sonnet 5.6, high for milestone 1 work.
 
 ## Unresolved questions
 
-1. **HAND sampling plan:** the user still needs to write it. Session 1 cannot select the
-   20 PRs until the user writes it and Claude Code reviews it.
-2. **Docker runtime:** none is installed, and which one to use is the user's choice. It is
-   needed before Docker work starts.
-3. **ARM compatibility:** whether benchmark projects build in Docker on arm64 is unmeasured.
-4. **RegBench-Py commit validation:** the record counts are verified by the planner
-   (77 positive, 77 negative; DECISIONS.md D5). Full-dataset commit validation is not done.
-   Only 2 of 154 records had their before and after commit IDs checked against GitHub
-   metadata (D6). The other 152 are unchecked. Session 1 inspects the records.
-5. **Earlier spot check:** resolved 2026-12-27. The two checked records are
-   pylint-dev/astroid#2459 and ManimCommunity/manim#3520 (D6). Their labels and commit IDs
-   are not recorded in this repository.
-6. **Licences:** ORION's licence is unverified. The Testora (MIT) and AIDev (CC BY 4.0)
-   claims were not re-checked during bootstrap.
-7. **Package name:** the spec's layout uses `undeclared/`. The package directory name under
-   the DiffWitness name is undecided.
-8. **Name availability:** whether "DiffWitness" is free on PyPI and GitHub has not been
-   checked. The spec asks for this check before a name is used.
-9. **Bootstrap branch:** the bootstrap files are committed locally on
-   `bootstrap/planning-docs`, but the branch is not pushed and has no PR. How they reach
-   `main`, and which branch session 1 starts from, is the user's decision.
+1. **Docker runtime:** none is installed (checked 2026-12-30). Session 2 needs it, and which
+   runtime to use is the user's choice.
+2. **ARM compatibility:** whether benchmark projects build in Docker on arm64 is unmeasured.
+3. **Commit validation:** only 2 of 154 records have had their before and after commit IDs
+   checked against GitHub metadata (DECISIONS.md D6). None of the 20 sampled PRs has been
+   fetched yet.
+4. **Licences:** ORION has no licence file (checked 2026-12-29); the authors' reply on reuse
+   is not known to Claude Code. The Testora (MIT) and AIDev (CC BY 4.0) claims were not
+   re-checked.
+5. **Package name:** undecided. Benchmark code went into `bench/` so no name was needed yet.
+6. **Name availability:** Roadmap v2 reports "DiffWitness" free on PyPI and npm on 28
+   December. GitHub was not checked.
+7. **Python and uv:** only the system Python 3.9.6 is available, no version is pinned, and uv
+   is not installed. Session 3 needs uv.
+8. **Repository count:** the ORION paper says 65 repositories; the records give 62.
+9. **Roadmap PDFs:** untracked in the project folder. Whether to commit them is the user's
+   decision.
+
+Resolved: the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
+location (2026-12-30, `external/ORION/`), how the bootstrap files reach `main` (PR #1, merged
+2026-12-29), and the earlier spot check (2026-12-27, DECISIONS.md D6).

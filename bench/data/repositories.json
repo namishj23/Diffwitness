@@ -1,0 +1,317 @@
+{
+  "format": "diffwitness-repository-identities/1",
+  "source": "GitHub REST API GET /repos/{owner}/{repo} via the GitHub CLI; it follows renames and transfers",
+  "resolved_on_utc": "2026-12-29",
+  "repositories": [
+    {
+      "url_repository": "agronholm/anyio",
+      "github_id": 145337588,
+      "full_name": "agronholm/anyio"
+    },
+    {
+      "url_repository": "aio-libs/aiohttp",
+      "github_id": 13258039,
+      "full_name": "aio-libs/aiohttp"
+    },
+    {
+      "url_repository": "aio-libs/yarl",
+      "github_id": 64756820,
+      "full_name": "aio-libs/yarl"
+    },
+    {
+      "url_repository": "basnijholt/adaptive-lighting",
+      "github_id": 290261325,
+      "full_name": "basnijholt/adaptive-lighting"
+    },
+    {
+      "url_repository": "bbolli/tumblr-utils",
+      "github_id": 3674903,
+      "full_name": "bbolli/tumblr-utils"
+    },
+    {
+      "url_repository": "celery/celery",
+      "github_id": 184460,
+      "full_name": "celery/celery"
+    },
+    {
+      "url_repository": "celery/kombu",
+      "github_id": 735498,
+      "full_name": "celery/kombu"
+    },
+    {
+      "url_repository": "cookiecutter/cookiecutter",
+      "github_id": 11407242,
+      "full_name": "cookiecutter/cookiecutter"
+    },
+    {
+      "url_repository": "coveragepy/coveragepy",
+      "github_id": 138421996,
+      "full_name": "coveragepy/coveragepy"
+    },
+    {
+      "url_repository": "dask/dask",
+      "github_id": 28782747,
+      "full_name": "dask/dask"
+    },
+    {
+      "url_repository": "dask/distributed",
+      "github_id": 42408083,
+      "full_name": "dask/distributed"
+    },
+    {
+      "url_repository": "datalad/datalad",
+      "github_id": 14052034,
+      "full_name": "datalad/datalad"
+    },
+    {
+      "url_repository": "elastic/apm-agent-python",
+      "github_id": 97101009,
+      "full_name": "elastic/apm-agent-python"
+    },
+    {
+      "url_repository": "fastapi-users/fastapi-users",
+      "github_id": 213025388,
+      "full_name": "fastapi-users/fastapi-users"
+    },
+    {
+      "url_repository": "fastapi/fastapi",
+      "github_id": 160919119,
+      "full_name": "fastapi/fastapi"
+    },
+    {
+      "url_repository": "fsspec/filesystem_spec",
+      "github_id": 130727736,
+      "full_name": "fsspec/filesystem_spec"
+    },
+    {
+      "url_repository": "gitguardian/ggshield",
+      "github_id": 257326204,
+      "full_name": "GitGuardian/ggshield"
+    },
+    {
+      "url_repository": "hangoutsbot/hangoutsbot",
+      "github_id": 29511948,
+      "full_name": "hangoutsbot/hangoutsbot"
+    },
+    {
+      "url_repository": "huggingface/datasets",
+      "github_id": 250213286,
+      "full_name": "huggingface/datasets"
+    },
+    {
+      "url_repository": "keras-team/keras",
+      "github_id": 33015583,
+      "full_name": "keras-team/keras"
+    },
+    {
+      "url_repository": "kludex/starlette",
+      "github_id": 138597372,
+      "full_name": "Kludex/starlette"
+    },
+    {
+      "url_repository": "kludex/uvicorn",
+      "github_id": 92946971,
+      "full_name": "Kludex/uvicorn"
+    },
+    {
+      "url_repository": "krkn-chaos/krkn",
+      "github_id": 257085677,
+      "full_name": "krkn-chaos/krkn"
+    },
+    {
+      "url_repository": "manimcommunity/manim",
+      "github_id": 265122478,
+      "full_name": "ManimCommunity/manim"
+    },
+    {
+      "url_repository": "marshmallow-code/apispec",
+      "github_id": 25413181,
+      "full_name": "marshmallow-code/apispec"
+    },
+    {
+      "url_repository": "marshmallow-code/marshmallow",
+      "github_id": 14284859,
+      "full_name": "marshmallow-code/marshmallow"
+    },
+    {
+      "url_repository": "meltano/sdk",
+      "github_id": 379008980,
+      "full_name": "meltano/sdk"
+    },
+    {
+      "url_repository": "microsoft/graphrag",
+      "github_id": 778431525,
+      "full_name": "microsoft/graphrag"
+    },
+    {
+      "url_repository": "mikf/gallery-dl",
+      "github_id": 25129800,
+      "full_name": "mikf/gallery-dl"
+    },
+    {
+      "url_repository": "minio/minio-py",
+      "github_id": 37571213,
+      "full_name": "minio/minio-py"
+    },
+    {
+      "url_repository": "mongodb/mongo-python-driver",
+      "github_id": 108051,
+      "full_name": "mongodb/mongo-python-driver"
+    },
+    {
+      "url_repository": "mozillasecurity/grizzly",
+      "github_id": 62264160,
+      "full_name": "MozillaSecurity/grizzly"
+    },
+    {
+      "url_repository": "networkx/networkx",
+      "github_id": 890377,
+      "full_name": "networkx/networkx"
+    },
+    {
+      "url_repository": "opendatateam/udata",
+      "github_id": 19141754,
+      "full_name": "opendatateam/udata"
+    },
+    {
+      "url_repository": "opshin/opshin",
+      "github_id": 585205482,
+      "full_name": "OpShin/opshin"
+    },
+    {
+      "url_repository": "pandas-dev/pandas",
+      "github_id": 858127,
+      "full_name": "pandas-dev/pandas"
+    },
+    {
+      "url_repository": "pex-tool/pex",
+      "github_id": 22072746,
+      "full_name": "pex-tool/pex"
+    },
+    {
+      "url_repository": "pipecat-ai/pipecat",
+      "github_id": 736272311,
+      "full_name": "pipecat-ai/pipecat"
+    },
+    {
+      "url_repository": "pola-rs/polars",
+      "github_id": 263727855,
+      "full_name": "pola-rs/polars"
+    },
+    {
+      "url_repository": "py-pdf/fpdf2",
+      "github_id": 85089642,
+      "full_name": "py-pdf/fpdf2"
+    },
+    {
+      "url_repository": "pydata/xarray",
+      "github_id": 13221727,
+      "full_name": "pydata/xarray"
+    },
+    {
+      "url_repository": "pylint-dev/astroid",
+      "github_id": 47649855,
+      "full_name": "pylint-dev/astroid"
+    },
+    {
+      "url_repository": "pylint-dev/pylint",
+      "github_id": 47671127,
+      "full_name": "pylint-dev/pylint"
+    },
+    {
+      "url_repository": "pymeasure/pymeasure",
+      "github_id": 18864038,
+      "full_name": "pymeasure/pymeasure"
+    },
+    {
+      "url_repository": "pypa/pipenv",
+      "github_id": 79510167,
+      "full_name": "pypa/pipenv"
+    },
+    {
+      "url_repository": "pypa/setuptools-scm",
+      "github_id": 38386331,
+      "full_name": "pypa/setuptools-scm"
+    },
+    {
+      "url_repository": "pytest-dev/pytest",
+      "github_id": 37489525,
+      "full_name": "pytest-dev/pytest"
+    },
+    {
+      "url_repository": "pytest-dev/pytest-xdist",
+      "github_id": 41756998,
+      "full_name": "pytest-dev/pytest-xdist"
+    },
+    {
+      "url_repository": "python-telegram-bot/python-telegram-bot",
+      "github_id": 38696925,
+      "full_name": "python-telegram-bot/python-telegram-bot"
+    },
+    {
+      "url_repository": "rdflib/rdflib",
+      "github_id": 3342046,
+      "full_name": "RDFLib/rdflib"
+    },
+    {
+      "url_repository": "reflex-dev/reflex",
+      "github_id": 557075997,
+      "full_name": "reflex-dev/reflex"
+    },
+    {
+      "url_repository": "saltstack/salt",
+      "github_id": 1390248,
+      "full_name": "saltstack/salt"
+    },
+    {
+      "url_repository": "scikit-learn/scikit-learn",
+      "github_id": 843222,
+      "full_name": "scikit-learn/scikit-learn"
+    },
+    {
+      "url_repository": "scrapy/scrapy",
+      "github_id": 529502,
+      "full_name": "scrapy/scrapy"
+    },
+    {
+      "url_repository": "sherlock-project/sherlock",
+      "github_id": 162998479,
+      "full_name": "sherlock-project/sherlock"
+    },
+    {
+      "url_repository": "sympy/sympy",
+      "github_id": 640534,
+      "full_name": "sympy/sympy"
+    },
+    {
+      "url_repository": "tortoise/tortoise-orm",
+      "github_id": 127320882,
+      "full_name": "tortoise/tortoise-orm"
+    },
+    {
+      "url_repository": "treeverse/dvc",
+      "github_id": 83878269,
+      "full_name": "treeverse/dvc"
+    },
+    {
+      "url_repository": "typeddjango/django-stubs",
+      "github_id": 142779680,
+      "full_name": "typeddjango/django-stubs"
+    },
+    {
+      "url_repository": "urwid/urwid",
+      "github_id": 535712,
+      "full_name": "urwid/urwid"
+    },
+    {
+      "url_repository": "yt-dlp/yt-dlp",
+      "github_id": 307260205,
+      "full_name": "yt-dlp/yt-dlp"
+    },
+    {
+      "url_repository": "ytdl-org/youtube-dl",
+      "github_id": 1039520,
+      "full_name": "ytdl-org/youtube-dl"
+    }
+  ]
+}
