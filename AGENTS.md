@@ -87,8 +87,11 @@ and Codex.
 
 - Roadmap v2 reports that the ORION repository had no licence file on 28 December 2026
   (DECISIONS.md D17).
-- Keep ORION as a separate download outside the repository. Commit only PR links and the
-  project's own split file.
+- Keep ORION as a separate download in `external/ORION/`, which git ignores, checked out at
+  commit `2460eba` (DECISIONS.md D20). Never commit ORION's files. Commit only PR links and
+  the project's own split file.
+- Benchmark code, labels and the split live in `bench/` (spec p.8). The reviewer must never
+  import `bench` or read its files.
 - The user emails the ORION authors to ask what reuse they allow (v2 p.10).
 
 ## Budget (v2 p.3, p.8–9)
@@ -137,13 +140,3 @@ and Codex.
 
 - Keep all project work inside this repository's directory. That includes files, scripts,
   reports and temporary assets.
-
-## Open question: where the ORION download should live
-
-Roadmap v2 says to keep ORION as a separate download outside the repository (v2 p.3). The
-boundary rule above keeps all project work inside the project directory, and that directory
-is the repository. The user has not yet decided where the download goes. Options include:
-- a folder inside the project directory that git ignores;
-- a location outside the project directory, approved by the user.
-
-This must be settled before milestone 1, session 1 downloads ORION (DECISIONS.md D17).
