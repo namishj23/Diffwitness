@@ -6,9 +6,11 @@ Source: Roadmap v2 (28 December 2026). It takes precedence over the 26 December 
 Status on 2026-12-30:
 - The planning documents are aligned with Roadmap v2 and merged into `main` (PR #1,
   2026-12-29).
-- Milestone 1 is in progress. Session 1 (split and sample) is done and awaiting review and
-  merge. Sessions 2 to 8 are pending, and Gate 1 has not passed.
-- The only code is the benchmark split in `bench/`. There is no reviewer code yet.
+- Milestone 1 is in progress. Session 1 (split and sample) is merged (PR #2). Session 2
+  (sandbox) is done and awaiting review and merge. Sessions 3 to 8 are pending, and Gate 1
+  has not passed.
+- The code so far is the benchmark split in `bench/` and the container runner in `sandbox/`.
+  There is no reviewer code yet.
 
 ## Milestones (summary)
 
@@ -18,7 +20,7 @@ the one before it passes its gate (v2 p.1).
 
 | # | Milestone | Hours | Gate to pass (v2 p.1 summary) | Claude Code model and effort | Status |
 |---|-----------|-------|-------------------------------|------------------------------|--------|
-| 1 | Two-version runner | 16 | 14 of 20 PRs build on both versions, one known regression reproduced, sandbox tests pass | per session, see below | in progress: session 1 done |
+| 1 | Two-version runner | 16 | 14 of 20 PRs build on both versions, one known regression reproduced, sandbox tests pass | per session, see below | in progress: sessions 1 and 2 done |
 | 2 | Scorer and baseline | 18 | Baseline scored on the tuning PRs with cost logged; buildable final-test PRs counted | Opus 5.6, high | not started |
 | 3 | Test-writing agent | 26 | 60% of tuning PRs get a test that runs and reaches a changed line | Opus 5.6, high | not started |
 | 4 | Filters and declared check | 18 | Precision 0.65 and recall 0.40 on the tuning PRs | Opus 5.6, high | not started |
@@ -34,14 +36,14 @@ Milestones 2 to 7 stay at this summary level until they are planned.
 - **Goal:** run one test against two versions of a project, safely, and show that enough of
   the benchmark builds on the user's Mac (v2 p.4).
 - **Estimate:** 16 hours, as 8 sessions of about 2 hours. This estimate is unverified.
-- **Status:** **in progress.** Session 1 is done; sessions 2 to 8 are pending.
+- **Status:** **in progress.** Sessions 1 and 2 are done; sessions 3 to 8 are pending.
 
 ### Sessions
 
 | # | Session | Work (v2 p.4) | Claude Code model and effort | Status |
 |---|---------|---------------|------------------------------|--------|
-| 1 | Split and sample **HAND** | The user writes the sampling rules. Claude Code writes a seeded script that follows them. It puts 20 regression and 20 clean PRs in tuning and 114 in the final test, keeping each project on one side. The script then draws 10 and 10 from tuning for this gate. Commit the split file. | Sonnet 5.6, high | done 2026-12-30, awaiting merge (ran on Opus 5.5) |
-| 2 | Sandbox | Build the container runner with the safety rules (AGENTS.md). Prove them with hostile scripts that read environment variables, open a connection, loop forever and flood the output. | Opus 5.6, high | pending |
+| 1 | Split and sample **HAND** | The user writes the sampling rules. Claude Code writes a seeded script that follows them. It puts 20 regression and 20 clean PRs in tuning and 114 in the final test, keeping each project on one side. The script then draws 10 and 10 from tuning for this gate. Commit the split file. | Sonnet 5.6, high | done, merged in PR #2 (ran on Opus 5.5) |
+| 2 | Sandbox | Build the container runner with the safety rules (AGENTS.md). Prove them with hostile scripts that read environment variables, open a connection, loop forever and flood the output. | Opus 5.6, high | done 2026-12-30, awaiting merge |
 | 3 | Old version | Build one tuning PR at its before commit and run one test. Install packages as they were on the PR's merge date, using uv with `--exclude-newer`. | Sonnet 5.6, high | pending |
 | 4 | New version | Do the same at the after commit, with the same Python and the same package versions. If the PR changes its own dependencies, record that. | Sonnet 5.6, high | pending |
 | 5 | Results | Run each test three times per version. Record pass, fail, error or timeout, and save the output. | Sonnet 5.6, high | pending |
@@ -113,9 +115,28 @@ Split by `python3 -m bench split` with seed 42, from ORION commit `2460eba`
 | 19 | clean | https://github.com/tortoise/tortoise-orm/pull/1756 |
 | 20 | clean | https://github.com/microsoft/graphrag/pull/783 |
 
+### Session 2 results (measured 2026-12-30)
+
+`sandbox/runner.py` runs one command in a locked-down container; `sandbox/build.py` builds
+images in a separate step with network access and no secrets (DECISIONS.md D24).
+
+| Hostile script | What it tried | Result |
+|----------------|---------------|--------|
+| `read_environment.py` | every process's environment, credential files, host paths | found no secret and no host path |
+| `open_connection.py` | internet over TCP and UDP, DNS, the Docker host, a metadata address | all 5 attempts blocked |
+| `loop_forever.py` | ignored stop signals, started detached children, looped | stopped at the 3 s limit used in the test |
+| `flood_output.py` | wrote to both streams without end | stopped at the 100,000-byte limit used in the test |
+
+- The tests also cover memory, number of processes, the size of `/tmp`, `/tmp` being the only
+  writable place, and a script that closes its output to look finished.
+- 28 sandbox tests: 13 without Docker and 15 with it. With session 1's 69, the full suite has
+  97 tests, all passing.
+- Weakening 11 protections one at a time made the matching test fail every time.
+- No benchmark project has been built or run yet.
+
 ### Gate 1
 
-Status: **not passed**. Nothing has been measured yet.
+Status: **not passed**. One of the four conditions has been measured (session 2).
 
 The four conditions, exactly as v2 p.4 states them:
 
@@ -123,7 +144,7 @@ The four conditions, exactly as v2 p.4 states them:
 |-----------|----------|----------|
 | At least 14 of 20 PRs build on both versions. | not measured | none |
 | One known regression is reproduced by a test. | not measured | none |
-| All four hostile scripts are contained. | not measured | none |
+| All four hostile scripts are contained. | 4 of 4 on 2026-12-30; run again at the gate | session 2 results; `tests/test_sandbox_docker.py` |
 | The build time per PR is recorded. | not recorded | none |
 
 Also at the gate: run the full test suite and record the counts (v2 p.3 session rules; p.4
@@ -148,8 +169,8 @@ one test run is not enough (v2 p.4).
 1. Update PLAN.md to match Roadmap v2. *Done.*
 2. Push the bootstrap branch, open its pull request and merge it. *Done: PR #1, merged
    2026-12-29.*
-3. Install Docker and confirm that a small test container runs. *Not done: no Docker runtime
-   was found on 2026-12-30. Session 2 needs it.*
+3. Install Docker and confirm that a small test container runs. *Done 2026-12-30:
+   Docker Desktop 4.103.0; hello-world ran.*
 4. Email the ORION authors about the licence. Work can continue while waiting. *Status not
    known to Claude Code.*
 5. Write the sampling rules in the user's own words. *Done 2026-12-30.*
@@ -170,4 +191,5 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 | 2026-12-26 | Repository bootstrap (not a milestone session) | `bootstrap/planning-docs` | none: the bootstrap brief forbids push and PR | Planning documents created. See MEMORY.md. |
 | 2026-12-27 | Bootstrap corrections (not a milestone session) | `bootstrap/planning-docs` | none | DECISIONS.md D5 and D6 updated; committed locally as `a8dac04`. |
 | 2026-12-29 | Align planning documents with Roadmap v2 (not a milestone session) | `bootstrap/planning-docs` | #1, merged 2026-12-29 | AGENTS.md, PLAN.md and DECISIONS.md updated for review. MEMORY.md and CLAUDE.md were out of scope. |
-| 2026-12-30 | Milestone 1, session 1: split and sample | `milestone-1/session-1-split-sample` | opened at the end of the session | Split and 20-PR sample made with seed 42; 69 tests pass. See the session 1 results above. |
+| 2026-12-30 | Milestone 1, session 1: split and sample | `milestone-1/session-1-split-sample` | #2, merged 2026-12-29 (UTC) | Split and 20-PR sample made with seed 42; 69 tests pass. See the session 1 results above. |
+| 2026-12-30 | Milestone 1, session 2: sandbox | `milestone-1/session-2-sandbox` | opened at the end of the session | Container runner and image build step; 4 of 4 hostile scripts contained; 97 tests pass. |

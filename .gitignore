@@ -225,3 +225,6 @@ __marimo__/
 # DiffWitness: third-party benchmark download (ORION, no licence file).
 # Kept outside version control; only PR links and our own split are committed.
 /external/ORION/
+
+# DiffWitness: private staging folders for sandbox runs, deleted after each run.
+/.sandbox/
