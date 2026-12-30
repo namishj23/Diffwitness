@@ -9,6 +9,7 @@ from typing import Any, Dict, List
 
 from sandbox.results import (
     AFTER, BEFORE, OUTPUT_TAIL, PairedRecord, RecordError, Status, TestRun, VersionRecord, read_run,
+    reclassify,
 )
 from sandbox.runner import Outcome, SandboxResult
 
@@ -157,6 +158,20 @@ class PairingTest(unittest.TestCase):
         self.assertEqual(PairedRecord(version(BEFORE), after, 0.0).differences(), {
             "conditions": ["python: 3.9 -> 3.10"],
             "installed_packages": ["- x==1", "+ x==2"], "declared_packages": ["+ y==1"]})
+
+    def test_reclassify_needs_complete_evidence(self) -> None:
+        good = read_run(1, exited(report(GOOD)), TOKEN)
+        long_output = read_run(1, exited(b"x" * 9000 + report(GOOD)), TOKEN)
+        lost = read_run(1, exited(report(GOOD) + b"x" * 9000), TOKEN)
+        silent = read_run(1, exited(b"crashed\n", 1), TOKEN)
+        forged = read_run(1, exited(report(GOOD) + report(GOOD, token="other")), TOKEN)
+        stopped = read_run(1, SandboxResult(Outcome.TIMEOUT, None, b"", b"", 60.0), TOKEN)
+        for run, enough in ((good, True), (long_output, True), (silent, True), (lost, False),
+                            (forged, False), (stopped, False)):
+            runs = [dataclasses.replace(run, number=n) for n in (1, 2, 3)]
+            pair = PairedRecord(version(BEFORE, runs=runs), version(AFTER, runs=runs), 0.0)
+            with self.subTest(run.detail or run.stdout[:20]):
+                self.assertEqual(reclassify(pair), pair if enough else None)
 
     def test_malformed_files_are_refused(self) -> None:
         good = json.loads(PairedRecord(version(BEFORE), version(AFTER), 0.0).to_json())

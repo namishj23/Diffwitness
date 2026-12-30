@@ -3,6 +3,32 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
+## 2026-12-30: Corrections to PR #5 (not a milestone session)
+
+Branch `milestone-1/result-reuse-corrections`, from `main` at `cabf512`. Run by Claude Code on Opus
+5.6. PR #5 was already merged, so the corrections are in a new PR.
+
+**What it did**
+- Tied saved results to the classification rules that produced them (DECISIONS.md D30).
+- Classified the 18 finished results again from their saved output. Nothing was built or run, and
+  no outcome or time changed.
+- Moved the folders that tests create into the project's `.sandbox/` folder.
+- Looked for the user's HAND verdict function again. It does not exist yet.
+
+**Issues hit**
+- Before the fix, all 20 saved results were reused even with completely different rules.
+- Four test files created folders in the system's temporary folder. `test_evaluate.py` and
+  `test_pairs.py` were in PR #5; `test_cli.py` and `test_regbench.py` had the same fault from
+  session 1.
+- The container's isolation settings are still not fingerprinted (D30, known gap).
+
+**What changed**
+- `sandbox/results.py`, `bench/evaluate.py`, `tests/fixtures.py`, five test files,
+  `evaluation.json` (18 added attempts) and the planning documents.
+
+**What is done**
+- 139 tests pass. Session 6 waits for the user's verdict function and tests. Gate 1 is not passed.
+
 ## 2026-12-30: Milestone 1, sessions 6 to 8: evaluation, regression and gate evidence
 
 Branch `milestone-1/sessions-6-8-gate`, from `main` at `edebcf7`. Run by Claude Code on Opus 5.6.

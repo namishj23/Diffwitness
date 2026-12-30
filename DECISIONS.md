@@ -428,8 +428,22 @@ A 200 response only shows that the page exists. It does not verify the claim.
   fix commit for the known regression.
 - **Resume:** a PR is skipped only if its last attempt used exactly the same recipe, commits,
   build files, harness and limits, and its saved record is unchanged. Earlier attempts are kept.
+  Later update (2026-12-30): the classification rules now count too (D30).
 - **Failures** stay in the results with a named cause. No PR is replaced, and no package is
   swapped for a version published after the merge date.
+
+## D30. Saved results are tied to the classification rules that produced them
+
+- Date: 2026-12-30. Source: the user's review of PR #5.
+- **Problem:** a saved result was reused even if the rules that turn output into pass, fail, error or
+  timeout had changed since. Replacing the rules completely still reused all 20.
+- **Now:** each finished attempt records a fingerprint of those rules. If only the rules changed, the
+  saved output is classified again and added as a new attempt; the old one stays. The PR is built and
+  run again only if its saved output is not enough.
+- Build failures do not depend on the rules, because they have no test output.
+- **Known gap:** the container's isolation settings in `sandbox/runner.py` are not part of any
+  fingerprint. That file last changed in PR #4, before every saved result, so no current result is
+  affected. After a change there, the saved results should be run again.
 
 ## Open questions (as of 2026-12-30)
 
