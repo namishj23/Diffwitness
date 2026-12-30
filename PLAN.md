@@ -6,8 +6,8 @@ Source: Roadmap v2 (28 December 2026). It takes precedence over the 26 December 
 Status on 2026-12-30:
 - The planning documents are aligned with Roadmap v2 and merged into `main` (PR #1,
   2026-12-29).
-- Milestone 1 is in progress. Sessions 1 to 5 are merged (PRs #2 to #4). Sessions 7
-  and 8 are done and await review and merge. Session 6 waits for the user's HAND verdict
+- Milestone 1 is in progress. Sessions 1 to 5, 7 and 8 are merged (PRs #2 to #5).
+  Corrections found in the review of PR #5 are in their own PR. Session 6 waits for the user's HAND verdict
   function. All four Gate 1 conditions are measured and met, but the gate has not been passed:
   that is Codex's decision (v2 p.9), and session 6 is still open.
 - The code so far is the benchmark tooling in `bench/` and the container runner and paired runs
@@ -49,8 +49,8 @@ Milestones 2 to 7 stay at this summary level until they are planned.
 | 4 | New version | Do the same at the after commit, with the same Python and the same package versions. If the PR changes its own dependencies, record that. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
 | 5 | Results | Run each test three times per version. Record pass, fail, error or timeout, and save the output. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
 | 6 | Verdict rules **HAND** | The user writes the function and its tests, following v2's definition (see below). | Opus 5.6, high (review only) | waiting for the user: no function or tests exist yet |
-| 7 | Run the 20 | Run all 20 overnight, with resume. Give every failure a named cause. Spend at most 30 minutes fixing any one PR. | Sonnet 5.6, medium | done 2026-12-30, awaiting merge (ran on Opus 5.6) |
-| 8 | Gate | Pick one regression PR from the 20, find the project's own fix, and take the test from it. That test should pass on old and fail on new. Run the full suite and record the counts. | Sonnet 5.6, high | done 2026-12-30, awaiting merge (ran on Opus 5.6) |
+| 7 | Run the 20 | Run all 20 overnight, with resume. Give every failure a named cause. Spend at most 30 minutes fixing any one PR. | Sonnet 5.6, medium | done, merged in PR #5 (ran on Opus 5.6) |
+| 8 | Gate | Pick one regression PR from the 20, find the project's own fix, and take the test from it. That test should pass on old and fail on new. Run the full suite and record the counts. | Sonnet 5.6, high | done, merged in PR #5 (ran on Opus 5.6) |
 |   | **Total** | **8 sessions, about 2 h each: 16 h (unverified)** | | |
 
 ### User responsibilities (HAND) in milestone 1
@@ -206,6 +206,10 @@ has its own record beside it.
   expected result on purpose. In sympy#19425 the failure comes from unrelated upstream code in the
   recorded pair (DECISIONS.md D27).
 - The tests show that projects build and run. They were not chosen to catch the PR's change.
+- **Reclassified after the merge of PR #5:** the 18 finished results did not record which
+  classification rules had produced them. They were classified again from their saved output,
+  without any new build or run. All outcomes stayed the same (DECISIONS.md D30). The two GraphRAG
+  entries have no test output, so there was nothing to classify.
 
 ### Session 8 results: a known regression (measured 2026-12-30)
 
@@ -229,7 +233,7 @@ has its own record beside it.
 ### Gate 1
 
 Status: **not passed yet**. All four conditions are measured and met, and the full suite passes
-(134 tests). Codex decides the gate (v2 p.9), and session 6 is still open.
+(139 tests). Codex decides the gate (v2 p.9), and session 6 is still open.
 
 The four conditions, exactly as v2 p.4 states them:
 
@@ -287,4 +291,5 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 | 2026-12-30 | Milestone 1, session 1: split and sample | `milestone-1/session-1-split-sample` | #2, merged 2026-12-29 (UTC) | Split and 20-PR sample made with seed 42; 69 tests pass. See the session 1 results above. |
 | 2026-12-30 | Milestone 1, session 2: sandbox | `milestone-1/session-2-sandbox` | #3, merged 2026-12-29 (UTC) | Container runner and image build step; 4 of 4 hostile scripts contained; 97 tests pass. |
 | 2026-12-30 | Milestone 1, sessions 3 to 5: before, after and repeated runs | `milestone-1/sessions-3-5-paired-runs` | #4, merged 2026-12-29 (UTC) | saltstack/salt#62043 built at both commits; 3 passes before, 3 passes after; 121 tests pass. |
-| 2026-12-30 | Milestone 1, sessions 6 to 8: evaluation, regression and gate evidence | `milestone-1/sessions-6-8-gate` | opened at the end of the session | 18 of 20 PRs build on both versions; one regression reproduced; 134 tests pass. Session 6 waits for the user. |
+| 2026-12-30 | Milestone 1, sessions 6 to 8: evaluation, regression and gate evidence | `milestone-1/sessions-6-8-gate` | #5, merged 2026-12-30 | 18 of 20 PRs build on both versions; one regression reproduced; 134 tests pass. Session 6 waits for the user. |
+| 2026-12-30 | Corrections to PR #5: result reuse and test folders (not a milestone session) | `milestone-1/result-reuse-corrections` | opened at the end of the session | 18 results reclassified, none changed; 139 tests pass. Session 6 still waits for the user. |

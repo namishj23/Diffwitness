@@ -3,12 +3,27 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
+import tempfile
+import unittest
 from pathlib import Path
 from typing import Dict, Iterable, List, Sequence, Tuple
 
 from bench.identity import RepositoryIdentity
 from bench.regbench import BenchmarkPR, Label
+
+PROJECT = Path(__file__).resolve().parents[1]
+
+
+def temporary_folder(test: unittest.TestCase) -> Path:
+    """A new folder inside the project's git-ignored .sandbox/, deleted when the test ends."""
+    base = PROJECT / ".sandbox"
+    base.mkdir(mode=0o700, exist_ok=True)
+    folder = Path(tempfile.mkdtemp(dir=base, prefix="test-"))
+    test.addCleanup(shutil.rmtree, folder)
+    return folder
+
 
 # Text placed in fake records' content fields. None of it may reach a split file.
 CONTENT_MARKERS = ("TITLE-MARKER", "DESCRIPTION-MARKER", "DIFF-MARKER", "COMMENT-MARKER")

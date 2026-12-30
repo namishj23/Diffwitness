@@ -8,9 +8,11 @@ verdict function can take VersionRecord.statuses directly.
 from __future__ import annotations
 
 import enum
+import hashlib
+import inspect
 import json
 import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from sandbox.runner import Outcome, SandboxResult
@@ -18,6 +20,8 @@ from sandbox.runner import Outcome, SandboxResult
 RECORD_FORMAT = "diffwitness-paired-runs/1"
 RUNS_PER_VERSION = 3
 OUTPUT_TAIL = 4000
+CUT = "[...]"  # marks output whose beginning was dropped
+MARKER = "DIFFWITNESS-REPORT"
 BEFORE, AFTER = "before", "after"
 _COMMIT = re.compile(r"^[0-9a-f]{40}$")
 
@@ -53,11 +57,11 @@ class TestRun:
 
 def _tail(output: bytes) -> str:
     text = output.decode("utf-8", "replace")
-    return text if len(text) <= OUTPUT_TAIL else "[...]" + text[-OUTPUT_TAIL:]
+    return text if len(text) <= OUTPUT_TAIL else CUT + text[-OUTPUT_TAIL:]
 
 
 def _report(stdout: bytes, token: str) -> Tuple[Optional[Dict[str, Any]], str]:
-    marker = f"DIFFWITNESS-REPORT {token} "
+    marker = f"{MARKER} {token} "
     lines = [x for x in stdout.decode("utf-8", "replace").splitlines() if x.startswith(marker)]
     if len(lines) != 1:
         return None, f"expected one report from the test process, found {len(lines)}"
@@ -107,23 +111,57 @@ def _judge(report: Mapping[str, Any]) -> Tuple[Status, str]:
     return (Status.FAIL, asserted) if asserted else (Status.PASS, "")
 
 
+def _classify(
+    outcome: Outcome, exit_code: Optional[int], stdout: bytes, token: str
+) -> Tuple[Status, str, Optional[float]]:
+    """Status, detail and test time of one run. Anything unclear is an ERROR, never a pass."""
+    if outcome is Outcome.TIMEOUT:
+        return Status.TIMEOUT, "stopped at the sandbox time limit", None
+    if outcome is not Outcome.EXITED:
+        return Status.ERROR, f"stopped by the sandbox: {outcome.value}", None
+    report, problem = _report(stdout, token)
+    if report is None:
+        return Status.ERROR, f"{problem} (exit code {exit_code})", None
+    status, detail = _judge(report)
+    times = [phase.get("seconds") for phase in report["phases"] if phase["when"] == "call"]
+    seconds = round(float(times[0]), 4) if times and times[0] is not None else None
+    return status, detail, seconds
+
+
+def classification_sha256() -> str:
+    """Identifies the current classification rules: the source of the three functions above.
+
+    A changed comment counts as a change too. That is harmless, because saved results are then
+    reclassified from their saved output, not run again.
+    """
+    rules = "\n".join(inspect.getsource(rule) for rule in (_report, _judge, _classify))
+    return hashlib.sha256(rules.encode()).hexdigest()
+
+
 def read_run(number: int, result: SandboxResult, token: str) -> TestRun:
-    """Turn one sandbox result into a recorded run. Anything unclear is an ERROR, never a pass."""
-    test_seconds: Optional[float] = None
-    if result.outcome is Outcome.TIMEOUT:
-        status, detail = Status.TIMEOUT, "stopped at the sandbox time limit"
-    elif result.outcome is not Outcome.EXITED:
-        status, detail = Status.ERROR, f"stopped by the sandbox: {result.outcome.value}"
-    else:
-        report, problem = _report(result.stdout, token)
-        if report is None:
-            status, detail = Status.ERROR, f"{problem} (exit code {result.exit_code})"
-        else:
-            status, detail = _judge(report)
-            times = [p.get("seconds") for p in report["phases"] if p["when"] == "call"]
-            test_seconds = round(float(times[0]), 4) if times and times[0] is not None else None
+    """Turn one sandbox result into a recorded run."""
+    status, detail, test_seconds = _classify(
+        result.outcome, result.exit_code, result.stdout, token)
     return TestRun(number, status, detail, round(result.seconds, 3), test_seconds,
                    result.exit_code, _tail(result.stdout), _tail(result.stderr))
+
+
+def _reclassify_run(run: TestRun) -> Optional[TestRun]:
+    """Classify a saved run again, or return None if its saved output is not enough.
+
+    The token is not saved on its own, so it is read from the report line. That is safe only
+    when the output holds a single token, and when cut output is known to have held one valid
+    report, which is what a recorded test time shows.
+    """
+    if run.exit_code is None:  # stopped by the sandbox; which limit it hit is not saved
+        return None
+    tokens = {line.split(" ")[1] for line in run.stdout.splitlines() if line.startswith(f"{MARKER} ")}
+    cut = run.stdout.startswith(CUT)
+    if len(tokens) > 1 or (cut and (not tokens or run.test_seconds is None)):
+        return None
+    status, detail, test_seconds = _classify(
+        Outcome.EXITED, run.exit_code, run.stdout.encode(), tokens.pop() if tokens else "none")
+    return replace(run, status=status, detail=detail, test_seconds=test_seconds)
 
 
 @dataclass(frozen=True)
@@ -218,3 +256,19 @@ class PairedRecord:
             return cls(sides[0], sides[1], float(document["environment_build_seconds"]))
         except (ValueError, KeyError, TypeError) as error:
             raise RecordError(f"malformed paired record: {error!r}") from error
+
+
+
+def reclassify(record: PairedRecord) -> Optional[PairedRecord]:
+    """Apply the current classification rules to a saved record, without running anything.
+
+    Only status, detail and test time can change. Returns None if any run cannot be classified
+    from its saved output; that PR must then be run again.
+    """
+    sides = []
+    for version in (record.before, record.after):
+        runs = [run for run in map(_reclassify_run, version.runs) if run is not None]
+        if len(runs) != len(version.runs):
+            return None
+        sides.append(replace(version, runs=runs))
+    return replace(record, before=sides[0], after=sides[1])

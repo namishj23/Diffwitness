@@ -1,8 +1,9 @@
 """Run the frozen 20-PR sample in its recorded order, keeping every attempt.
 
 The index file lists all 20 PRs in draw order. Each attempt records its inputs, build times and
-either the paired record or the named stage and cause of failure. A PR is skipped on a later run
-only if its last attempt finished with exactly the same inputs.
+either the paired record or the named stage and cause of failure. On a later run, a PR whose last
+attempt had exactly the same inputs is not run again. If only the classification rules changed
+since, its saved output is classified again and the result is added as a new attempt.
 """
 
 from __future__ import annotations
@@ -21,7 +22,13 @@ from bench.pairs import PairError, Versions, load_versions, require_tuning, resu
 from bench.recipes import FAILURE_CAUSES, PAIR_NOTES, PLANS, PairPlan
 from sandbox.client import SandboxError
 from sandbox.project import HARNESS, BuildFailure, build_files, run_pair
-from sandbox.results import PairedRecord, RecordError, Status
+from sandbox.results import (
+    PairedRecord,
+    RecordError,
+    Status,
+    classification_sha256,
+    reclassify,
+)
 
 INDEX_FORMAT = "diffwitness-evaluation/1"
 INDEX_NAME = "evaluation.json"
@@ -48,7 +55,10 @@ def sampled_urls(split_file: Path) -> List[str]:
 
 
 def inputs_fingerprint(plan: PairPlan, versions: Versions) -> str:
-    """SHA-256 of everything that decides a result: recipe, test, commits, build files and limits."""
+    """SHA-256 of what is run: recipe, test, commits, build files, harness and limits.
+
+    The rules that classify the output are tracked apart, by classification_sha256.
+    """
     decisive = dataclasses.asdict(plan)
     decisive.pop("why")  # an explanation, not an input
     canonical = json.dumps({
@@ -72,6 +82,16 @@ def answered(record: PairedRecord) -> bool:
     return all(status in (Status.PASS, Status.FAIL) for status in statuses)
 
 
+def classified(record: PairedRecord) -> Attempt:
+    """The part of an attempt that depends on the classification rules."""
+    return {
+        "answered": answered(record),
+        "classification_sha256": classification_sha256(),
+        "statuses": {"before": [s.value for s in record.before.statuses],
+                     "after": [s.value for s in record.after.statuses]},
+    }
+
+
 def attempt_pair(
     url: str, plan: PairPlan, versions: Versions, runner: Runner
 ) -> Tuple[Attempt, Optional[PairedRecord]]:
@@ -93,12 +113,11 @@ def attempt_pair(
         attempt.update(state=FAILED, stage="run", cause=str(error)[-1500:], build_seconds={})
     else:
         attempt.update(
-            state=DONE, answered=answered(record),
+            state=DONE,
             build_seconds={"environment": record.environment_build_seconds,
                            "before": record.before.build_seconds,
                            "after": record.after.build_seconds},
-            statuses={"before": [s.value for s in record.before.statuses],
-                      "after": [s.value for s in record.after.statuses]},
+            **classified(record),
         )
     attempt["total_seconds"] = round(time.monotonic() - started, 1)
     return attempt, record
@@ -120,22 +139,21 @@ def load_index(path: Path, urls: List[str]) -> Dict[str, List[Attempt]]:
     return attempts
 
 
-def reusable(
+def saved_record(
     attempts: List[Attempt], fingerprint: str, record_file: Path, url: str, versions: Versions
-) -> bool:
-    """True if the last attempt finished with the same inputs and its record is intact."""
+) -> Optional[PairedRecord]:
+    """The last attempt's record, if it had the same inputs and its file is intact."""
     if not attempts or attempts[-1].get("inputs_sha256") != fingerprint:
-        return False
-    if attempts[-1].get("state") == FAILED:
-        return True
+        return None
     try:
         text = record_file.read_text("utf-8")
         record = PairedRecord.from_json(text)
     except (OSError, RecordError):
-        return False
-    return (record.before.pr == url
-            and (record.before.commit, record.after.commit) == (versions.before, versions.after)
-            and attempts[-1].get("record_sha256") == hashlib.sha256(text.encode()).hexdigest())
+        return None
+    intact = (record.before.pr == url
+              and (record.before.commit, record.after.commit) == (versions.before, versions.after)
+              and attempts[-1].get("record_sha256") == hashlib.sha256(text.encode()).hexdigest())
+    return record if intact else None
 
 
 def summarise(attempts: Dict[str, List[Attempt]]) -> Dict[str, int]:
@@ -178,26 +196,47 @@ def evaluate(
             "prs": [entry(n, url) for n, url in enumerate(urls, start=1)],
         }, indent=2) + "\n")
 
-    def one(number: int, url: str) -> None:
-        plan, versions = PLANS[url], load_versions(orion_dir, url)
-        path = result_path(results, url)
-        with lock:
-            earlier = list(attempts[url])
-        failed = bool(earlier) and earlier[-1].get("state") == FAILED
-        same = reusable(earlier, inputs_fingerprint(plan, versions), path, url, versions)
-        if same and not (failed and retry_failed):
-            log(f"{number:2d} resumed {url}")
-            return
-        attempt, record = attempt_pair(url, plan, versions, runner)
-        attempt["parallel_jobs"] = jobs
+    def keep(url: str, attempt: Attempt, record: Optional[PairedRecord]) -> None:
+        """Add an attempt to the history and save it, with its record if there is one."""
         with lock:
             if record is not None:
-                text = record.to_json()
+                path, text = result_path(results, url), record.to_json()
                 write(path, text)
                 attempt["record"] = path.name
                 attempt["record_sha256"] = hashlib.sha256(text.encode()).hexdigest()
             attempts[url].append(attempt)
             save()
+
+    def resumed(url: str, plan: PairPlan, versions: Versions) -> str:
+        """Reuse or reclassify the last attempt. Returns what was done, or "" to run the PR."""
+        fingerprint = inputs_fingerprint(plan, versions)
+        with lock:
+            earlier = list(attempts[url])
+        if earlier and earlier[-1].get("state") == FAILED:  # no output, so nothing to classify
+            same = earlier[-1].get("inputs_sha256") == fingerprint
+            return "resumed" if same and not retry_failed else ""
+        record = saved_record(earlier, fingerprint, result_path(results, url), url, versions)
+        if record is None:
+            return ""
+        if earlier[-1].get("classification_sha256") == classification_sha256():
+            return "resumed"
+        current = reclassify(record)
+        if current is None:
+            return ""
+        now = datetime.datetime.now(datetime.timezone.utc)
+        keep(url, {**earlier[-1], **classified(current),
+                   "reclassified_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")}, current)
+        return "reclassified, not run again"
+
+    def one(number: int, url: str) -> None:
+        plan, versions = PLANS[url], load_versions(orion_dir, url)
+        done = resumed(url, plan, versions)
+        if done:
+            log(f"{number:2d} {done} {url}")
+            return
+        attempt, record = attempt_pair(url, plan, versions, runner)
+        attempt["parallel_jobs"] = jobs
+        keep(url, attempt, record)
         outcome = attempt.get("statuses") or f"{attempt['stage']}: {attempt['cause'][-300:]}"
         log(f"{number:2d} {attempt['state']} {attempt['total_seconds']} s {url} "
             f"{attempt['build_seconds']} {outcome}")

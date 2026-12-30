@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import json
-import shutil
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -15,7 +13,7 @@ from bench.regbench import DatasetError
 from sandbox.client import SandboxError
 from sandbox.project import Recipe, environment_dockerfile, run_pair, version_dockerfile
 from sandbox.runner import Limits
-from tests.fixtures import full_record, write_record
+from tests.fixtures import full_record, temporary_folder, write_record
 
 PROJECT = Path(__file__).resolve().parents[1]
 SPLIT = PROJECT / "bench/data/split.json"
@@ -63,8 +61,7 @@ class TuningOnlyTest(unittest.TestCase):
 
 class LoadVersionsTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.root = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.root)
+        self.root = temporary_folder(self)
 
     def write(self, merged_at: object = "2022-05-24T02:27:26+00:00", before: str = OLD) -> None:
         write_record(self.root, "positive_pr", "b", 5, {

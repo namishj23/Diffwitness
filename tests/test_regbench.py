@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,7 +14,14 @@ from bench.regbench import (
     parse_pr_url,
     verify_checkout,
 )
-from tests.fixtures import commit_all, full_record, make_prs, write_dataset, write_record
+from tests.fixtures import (
+    commit_all,
+    full_record,
+    make_prs,
+    temporary_folder,
+    write_dataset,
+    write_record,
+)
 
 
 class LabelMappingTest(unittest.TestCase):
@@ -51,8 +57,7 @@ class ParsePrUrlTest(unittest.TestCase):
 
 class LoadPrsTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.root = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.root)
+        self.root = temporary_folder(self)
 
     def test_loads_labels_from_folders_in_sorted_order(self) -> None:
         prs = make_prs([("Org/beta", 1, 1), ("org/alpha", 2, 0)])
@@ -151,8 +156,7 @@ class LoadPrsTest(unittest.TestCase):
 @unittest.skipUnless(shutil.which("git"), "git is not installed")
 class VerifyCheckoutTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.root = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.root)
+        self.root = temporary_folder(self)
         write_dataset(self.root, make_prs([("a/b", 1, 1)]))
         self.revision = commit_all(self.root)
 
@@ -174,8 +178,7 @@ class VerifyCheckoutTest(unittest.TestCase):
 
     def test_rejects_a_folder_that_is_not_its_own_git_checkout(self) -> None:
         # A plain folder, and a folder nested inside another checkout, are both refused.
-        plain = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, plain)
+        plain = temporary_folder(self)
         nested = self.root / "dataset"
         for folder in (plain, nested):
             with self.subTest(folder=folder.name), self.assertRaisesRegex(

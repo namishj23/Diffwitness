@@ -3,8 +3,6 @@ from __future__ import annotations
 import contextlib
 import io
 import json
-import shutil
-import tempfile
 import unittest
 from pathlib import Path
 from typing import List, Tuple
@@ -13,15 +11,14 @@ from unittest import mock
 from bench.cli import main
 from bench.identity import identities_to_json
 from bench.split import render_json
-from tests.fixtures import SYNTHETIC_REPOSITORIES, identities_for, make_prs, write_dataset
+from tests.fixtures import SYNTHETIC_REPOSITORIES, identities_for, make_prs, temporary_folder, write_dataset
 
 
 class CliTest(unittest.TestCase):
     """Runs the split command on a synthetic ORION tree (the pinned-revision check is stubbed)."""
 
     def setUp(self) -> None:
-        self.root = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.root)
+        self.root = temporary_folder(self)
         self.orion = self.root / "ORION"
         self.repositories = self.root / "repositories.json"
         self.out = self.root / "data" / "split.json"
