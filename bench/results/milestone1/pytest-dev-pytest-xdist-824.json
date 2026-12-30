@@ -1,0 +1,171 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 4.0,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/pytest-dev/pytest-xdist/pull/824",
+    "test_id": "testing/test_looponfail.py::TestStatRecorder::test_filechange",
+    "test_sha256": "f23a32e5f1ae7d438747fb632f247a8136c1c2d6bf542d9a0fe0a8303ae486e6",
+    "commit": "f04cd22fd6448737c0195245d51915b984cf5114",
+    "image": "sha256:13e1afd2947d10260823f520733fcb8ba4f13f309e02e37ffa4d3764979623b0",
+    "build_seconds": 5.2,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.10.8 (main, Dec  6 2022, 08:54:20) [GCC 10.2.1 20210110]",
+      "python_image": "python:3.10.8-bullseye@sha256:13e589d13f722d0175f760ed7d689ebd53a2888fc170cfb6d3be2e77e18cb2ee",
+      "environment_image": "sha256:a63af62f9c418845ee8fb6991a5eadd00784636893f9b1f9c696b1ddf021a23b",
+      "package_cutoff": "2022-10-22T10:00:42Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "f04cd22fd6448737c0195245d51915b984cf5114",
+      "pytest_options": "-o addopts= -p pytester"
+    },
+    "packages": [
+      "attrs==22.1.0",
+      "execnet==1.9.0",
+      "filelock==3.8.0",
+      "iniconfig==1.1.1",
+      "packaging==21.3",
+      "pip==22.2.2",
+      "pluggy==1.0.0",
+      "py==1.11.0",
+      "pyparsing==3.0.9",
+      "pytest-forked==1.4.0",
+      "pytest==7.1.3",
+      "setuptools==63.2.0",
+      "tomli==2.0.1",
+      "wheel==0.38.4"
+    ],
+    "declared_packages": [
+      "attrs==22.1.0",
+      "execnet==1.9.0",
+      "filelock==3.8.0",
+      "iniconfig==1.1.1",
+      "packaging==21.3",
+      "pluggy==1.0.0",
+      "py==1.11.0",
+      "pyparsing==3.0.9",
+      "pytest-forked==1.4.0",
+      "pytest==7.1.3",
+      "tomli==2.0.1"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.244,
+        "test_seconds": 0.0028,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.8, pytest-7.1.3, pluggy-1.0.0\nrootdir: /src, configfile: tox.ini\nplugins: xdist-3.0.0, forked-1.4.0\ncollected 1 item\n\ntesting/test_looponfail.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================\n\nDIFFWITNESS-REPORT ffd8c193475069b6b02beae3511f6449 {\"collected\": [\"testing/test_looponfail.py::TestStatRecorder::test_filechange\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0015294170002562169}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0027961670002696337}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0001768749998518615}], \"pytest\": \"7.1.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.247,
+        "test_seconds": 0.003,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.8, pytest-7.1.3, pluggy-1.0.0\nrootdir: /src, configfile: tox.ini\nplugins: xdist-3.0.0, forked-1.4.0\ncollected 1 item\n\ntesting/test_looponfail.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================\n\nDIFFWITNESS-REPORT bbac84e6a455883c5a71fe002b404c94 {\"collected\": [\"testing/test_looponfail.py::TestStatRecorder::test_filechange\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0010746670000116865}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0029696660003537545}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00021987499985698378}], \"pytest\": \"7.1.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.255,
+        "test_seconds": 0.0027,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.8, pytest-7.1.3, pluggy-1.0.0\nrootdir: /src, configfile: tox.ini\nplugins: xdist-3.0.0, forked-1.4.0\ncollected 1 item\n\ntesting/test_looponfail.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================\n\nDIFFWITNESS-REPORT 9ec9d888b7f405a0cab61d8ddde8ef9c {\"collected\": [\"testing/test_looponfail.py::TestStatRecorder::test_filechange\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0011327500001243607}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0026618749998306157}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00017583299995749258}], \"pytest\": \"7.1.3\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/pytest-dev/pytest-xdist/pull/824",
+    "test_id": "testing/test_looponfail.py::TestStatRecorder::test_filechange",
+    "test_sha256": "f23a32e5f1ae7d438747fb632f247a8136c1c2d6bf542d9a0fe0a8303ae486e6",
+    "commit": "25cc1a4119415c32dcb74523325ff1332e85948b",
+    "image": "sha256:f598437a6b7fdcf51d609b877f68afcddd743fb9a375f8e4b2fc91e9cd9a848c",
+    "build_seconds": 4.3,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.10.8 (main, Dec  6 2022, 08:54:20) [GCC 10.2.1 20210110]",
+      "python_image": "python:3.10.8-bullseye@sha256:13e589d13f722d0175f760ed7d689ebd53a2888fc170cfb6d3be2e77e18cb2ee",
+      "environment_image": "sha256:a63af62f9c418845ee8fb6991a5eadd00784636893f9b1f9c696b1ddf021a23b",
+      "package_cutoff": "2022-10-22T10:00:42Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "f04cd22fd6448737c0195245d51915b984cf5114",
+      "pytest_options": "-o addopts= -p pytester"
+    },
+    "packages": [
+      "attrs==22.1.0",
+      "execnet==1.9.0",
+      "filelock==3.8.0",
+      "iniconfig==1.1.1",
+      "packaging==21.3",
+      "pip==22.2.2",
+      "pluggy==1.0.0",
+      "py==1.11.0",
+      "pyparsing==3.0.9",
+      "pytest-forked==1.4.0",
+      "pytest==7.1.3",
+      "setuptools==63.2.0",
+      "tomli==2.0.1",
+      "wheel==0.38.4"
+    ],
+    "declared_packages": [
+      "attrs==22.1.0",
+      "execnet==1.9.0",
+      "filelock==3.8.0",
+      "iniconfig==1.1.1",
+      "packaging==21.3",
+      "pluggy==1.0.0",
+      "py==1.11.0",
+      "pyparsing==3.0.9",
+      "pytest-forked==1.4.0",
+      "pytest==7.1.3",
+      "tomli==2.0.1"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.244,
+        "test_seconds": 0.0004,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.8, pytest-7.1.3, pluggy-1.0.0\nrootdir: /src, configfile: tox.ini\nplugins: xdist-3.0.0, forked-1.4.0\ncollected 1 item\n\ntesting/test_looponfail.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================\n\nDIFFWITNESS-REPORT 5e8935a0336ac679e24d282c30689030 {\"collected\": [\"testing/test_looponfail.py::TestStatRecorder::test_filechange\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0010474170003362815}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0003587080000215792}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00017170799992527463}], \"pytest\": \"7.1.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.251,
+        "test_seconds": 0.0006,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.8, pytest-7.1.3, pluggy-1.0.0\nrootdir: /src, configfile: tox.ini\nplugins: xdist-3.0.0, forked-1.4.0\ncollected 1 item\n\ntesting/test_looponfail.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================\n\nDIFFWITNESS-REPORT 647c10ec88383837c6f3e1d3bc565adf {\"collected\": [\"testing/test_looponfail.py::TestStatRecorder::test_filechange\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.001675083000009181}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0005886250000912696}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0005453329999909329}], \"pytest\": \"7.1.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.224,
+        "test_seconds": 0.0004,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.10.8, pytest-7.1.3, pluggy-1.0.0\nrootdir: /src, configfile: tox.ini\nplugins: xdist-3.0.0, forked-1.4.0\ncollected 1 item\n\ntesting/test_looponfail.py .                                             [100%]\n\n============================== 1 passed in 0.01s ===============================\n\nDIFFWITNESS-REPORT e13799bf1dd1babe1190d02a693acf9e {\"collected\": [\"testing/test_looponfail.py::TestStatRecorder::test_filechange\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0010711250001804729}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.000383167000109097}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0002479159998074465}], \"pytest\": \"7.1.3\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

@@ -3,6 +3,39 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
+## 2026-12-30: Milestone 1, sessions 6 to 8: evaluation, regression and gate evidence
+
+Branch `milestone-1/sessions-6-8-gate`, from `main` at `edebcf7`. Run by Claude Code on Opus 5.6.
+
+**What it did**
+- Session 6: looked for the user's HAND verdict function and tests. None exist, so there was
+  nothing to review.
+- Fixed a classification bug: an assertion failure followed by a teardown error was recorded as
+  `fail` (DECISIONS.md D28).
+- Session 7: ran all 20 sampled PRs in order. 18 build on both versions; 2 fail (PLAN.md).
+- Session 8: reproduced a known regression, sympy/sympy#19425, with the test from SymPy's own fix:
+  3 passes before, 3 fails after, 3 passes on the fixed version.
+- Ran the full suite: 134 tests, all passing. All four hostile scripts are still contained.
+
+**Issues hit**
+- Both GraphRAG PRs need a `lancedb` version that was removed from PyPI. Recorded as failures.
+- Manim and Tortoise needed a recipe change after the first pass.
+- D27 was incomplete: 6 of the 20 commit pairs differ from their PR, not 3. Corrected.
+- Claude Code first wrote a command that would have removed the check that keeps final-test PRs
+  from being run. It was blocked before running. The check stays, the evaluation uses it too, and
+  a test covers it.
+- Claude Code briefly wrote temporary files to `/tmp`, outside the project folder. Deleted.
+
+**What changed**
+- Added `bench/evaluate.py`, `tests/test_evaluate.py` and results in `bench/results/milestone1/`.
+- Extended `bench/recipes.py` (20 recipes), `bench/pairs.py`, `bench/cli.py` (`evaluate`,
+  `regression`), `sandbox/project.py`, `sandbox/results.py`, the harness and their tests.
+
+**What is done**
+- Sessions 7 and 8 are done; their PR needs review and merge.
+- All four Gate 1 conditions are met. The gate is not passed yet: Codex decides it, and session 6
+  waits for the user's verdict function and tests.
+
 ## 2026-12-30: Milestone 1, sessions 3 to 5: before, after and repeated runs
 
 Branch `milestone-1/sessions-3-5-paired-runs`, from `main` at `9d2ee42`. Run by Claude Code on
@@ -201,10 +234,10 @@ names Sonnet 5.6, high for milestone 1 work.
 
 1. **Docker's macOS permission:** it covers the whole Desktop folder, because macOS has no
    per-folder choice. Containers are limited to this folder (DECISIONS.md D25).
-2. **ARM compatibility:** 1 of the 20 sampled PRs builds on arm64. The other 19 have not been
-   tried.
-3. **Commit pairs:** checked for the 20 sampled PRs. For 3 of them the pair covers only the PR's
-   last commit, and which commits to use is the user's decision (DECISIONS.md D27).
+2. **GraphRAG:** 2 of the 20 PRs cannot be built, because `lancedb` below 0.14 is gone from PyPI.
+   Whether to allow a workaround is the user's decision.
+3. **Commit pairs:** the benchmark's pairs are kept. 6 of the 20 differ from their PR, and the other
+   134 PRs have not been compared (DECISIONS.md D27).
 4. **Licences:** ORION has no licence file (checked 2026-12-29); the authors' reply on reuse
    is not known to Claude Code. The Testora (MIT) and AIDev (CC BY 4.0) claims were not
    re-checked.

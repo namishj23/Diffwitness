@@ -14,7 +14,7 @@ import secrets
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Mapping, Sequence, Tuple
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from sandbox.build import build_image
 from sandbox.client import SandboxError
@@ -29,6 +29,8 @@ HARNESS = Path(__file__).resolve().parent / "inside" / "run_one_test.py"
 SOURCE = "/src"
 _SAFE = re.compile(r"^[A-Za-z0-9._/:@=+\[\]-]+$")
 _COMMIT = re.compile(r"^[0-9a-f]{40}$")
+BUILD_SECONDS = 1500  # per image; v2 allows 30 minutes for one PR
+ENVIRONMENT = "environment"
 _CUTOFF = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 
 
@@ -40,6 +42,15 @@ class Recipe:
     python_image: str  # pinned by digest
     requirements: Sequence[str]  # arguments to `uv pip compile`, relative to the source
     environment: Mapping[str, str] = field(default_factory=dict)
+    packages: Sequence[str] = ()  # extra requirements, such as pytest, that no file declares
+    system_packages: Sequence[str] = ()  # Debian packages
+    prepare: Sequence[str] = ()  # shell commands before packages are resolved
+    install: bool = False  # install the project itself (editable, without dependencies)
+    finish: Sequence[str] = ()  # shell commands after each version's source is in place
+    root: str = SOURCE  # where pytest runs
+    # Clear the project's default pytest options: coverage, parallel workers and report files
+    # do not work for one test on a read-only file system.
+    pytest_options: Sequence[str] = ("-o", "addopts=")
 
     def __post_init__(self) -> None:
         if not re.match(r"^https://github\.com/[\w.-]+/[\w.-]+$", self.repository):
@@ -48,9 +59,23 @@ class Recipe:
             raise SandboxError("the Python image must be pinned by digest")
         values = [self.python_image, *self.requirements]
         values += [text for pair in self.environment.items() for text in pair]
+        values += [*self.system_packages, self.root, *self.pytest_options]
         for value in values:
             if _SAFE.match(value) is None:
                 raise SandboxError(f"unsafe value in recipe: {value!r}")
+        for line in [*self.packages, *self.prepare, *self.finish]:
+            if not line or "\n" in line or "\r" in line or line.endswith("\\"):
+                raise SandboxError(f"recipe lines must be single lines: {line!r}")
+
+
+class BuildFailure(SandboxError):
+    """A build step failed. Keeps the stage and the time spent on every stage so far."""
+
+    def __init__(self, stage: str, seconds: Mapping[str, float], detail: str) -> None:
+        super().__init__(f"{stage} build failed: {detail}")
+        self.stage = stage
+        self.seconds = dict(seconds)
+        self.detail = detail
 
 
 def _fetch(repository: str, commit: str) -> str:
@@ -58,21 +83,30 @@ def _fetch(repository: str, commit: str) -> str:
             f"{commit} && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = {commit}\n")
 
 
+def _compile(recipe: Recipe, output: str) -> str:
+    return (f"RUN cd {SOURCE} && uv pip compile -q --no-header --no-annotate "
+            f"{' '.join(recipe.requirements)} /extra.in -o {output}\n")
+
+
 def environment_dockerfile(recipe: Recipe, before: str, cutoff: str) -> str:
     """Python plus the packages the before version needed on the cutoff date. No project code."""
     if not _COMMIT.match(before) or not _CUTOFF.match(cutoff):
         raise SandboxError(f"bad commit or cutoff: {before!r}, {cutoff!r}")
     variables = "".join(f"ENV {k}={v}\n" for k, v in sorted(recipe.environment.items()))
+    if recipe.system_packages:
+        variables += ("RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends "
+                      f"{' '.join(recipe.system_packages)} && rm -rf /var/lib/apt/lists/*\n")
+    variables += "".join(f"RUN {line}\n" for line in recipe.prepare)
     return (
         f"FROM {UV_IMAGE} AS uv\n"
         f"FROM {recipe.python_image} AS base\n"
         "COPY --from=uv /uv /usr/local/bin/uv\n"
+        "COPY extra.in /extra.in\n"
         f"ENV UV_SYSTEM_PYTHON=1 UV_NO_CACHE=1 UV_PYTHON_DOWNLOADS=never UV_EXCLUDE_NEWER={cutoff}\n"
         f"{variables}"
         "FROM base AS resolve\n"
         f"{_fetch(recipe.repository, before)}"
-        f"RUN cd {SOURCE} && uv pip compile -q --no-header --no-annotate "
-        f"{' '.join(recipe.requirements)} -o /environment.lock\n"
+        f"{_compile(recipe, '/environment.lock')}"
         "FROM base\n"
         "COPY --from=resolve /environment.lock /environment.lock\n"
         "RUN uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\n"
@@ -82,22 +116,55 @@ def environment_dockerfile(recipe: Recipe, before: str, cutoff: str) -> str:
     )
 
 
-def version_dockerfile(recipe: Recipe, environment_image: str, commit: str) -> str:
-    """The shared environment plus the project's source at one commit."""
-    if not _COMMIT.match(commit):
-        raise SandboxError(f"bad commit: {commit!r}")
+def version_dockerfile(
+    recipe: Recipe, environment_image: str, commit: str, test_commit: str, test_file: str
+) -> str:
+    """The shared environment plus the project's source at one commit.
+
+    The test file always comes from test_commit, so both versions run the same test.
+    """
+    if not _COMMIT.match(commit) or not _COMMIT.match(test_commit):
+        raise SandboxError(f"bad commit: {commit!r} or {test_commit!r}")
+    if not _SAFE.match(test_file) or test_file.startswith(("-", "/")) or ".." in test_file:
+        raise SandboxError(f"bad test file: {test_file!r}")
+    install = f"RUN uv pip install -q --no-deps -e {SOURCE}\n" if recipe.install else ""
     return (
         f"FROM {environment_image}\n"
         f"{_fetch(recipe.repository, commit)}"
-        f"RUN cd {SOURCE} && uv pip compile -q --no-header --no-annotate "
-        f"{' '.join(recipe.requirements)} -o /declared.lock\n"
+        f"{_compile(recipe, '/declared.lock')}"
+        f"RUN cd {SOURCE} && git fetch -q --depth 1 {recipe.repository} {test_commit} "
+        f"&& git checkout -q {test_commit} -- {test_file}\n"
+        f"{install}"
+        + "".join(f"RUN {line}\n" for line in recipe.finish)
     )
 
 
-def _timed_build(dockerfile: str, tag: str) -> Tuple[str, float]:
+def build_files(
+    recipe: Recipe, before: str, after: str, cutoff: str, test_id: str,
+    test_commit: Optional[str] = None, test_file: Optional[str] = None,
+) -> Dict[str, str]:
+    """Every build file run_pair would use, by stage. Lets callers detect changed inputs."""
+    test_commit, test_file = test_commit or before, test_file or test_id.split("::")[0]
+    return {
+        ENVIRONMENT: environment_dockerfile(recipe, before, cutoff),
+        **{side: version_dockerfile(recipe, "environment", commit, test_commit, test_file)
+           for side, commit in ((BEFORE, before), (AFTER, after))},
+    }
+
+
+def _timed_build(
+    recipe: Recipe, stage: str, dockerfile: str, tag: str, seconds: Dict[str, float]
+) -> str:
+    files = {"Dockerfile": dockerfile.encode(),
+             "extra.in": "".join(f"{line}\n" for line in recipe.packages).encode()}
     started = time.monotonic()
-    image = build_image({"Dockerfile": dockerfile.encode()}, tag, no_cache=True)
-    return image, round(time.monotonic() - started, 1)
+    try:
+        return build_image(files, tag, timeout=BUILD_SECONDS, no_cache=True)
+    except SandboxError as error:
+        raise BuildFailure(
+            stage, {**seconds, stage: round(time.monotonic() - started, 1)}, str(error)) from error
+    finally:
+        seconds[stage] = round(time.monotonic() - started, 1)
 
 
 def _read(image: str, *command: str) -> str:
@@ -111,33 +178,46 @@ def _packages(image: str, path: str) -> List[str]:
     return sorted(x for x in _read(image, "cat", path).splitlines() if x and x[0] not in "#-")
 
 
-def repeat_test(image: str, test_id: str, limits: Limits) -> List[TestRun]:
+def repeat_test(
+    image: str, test_id: str, limits: Limits, root: str = SOURCE, options: Sequence[str] = ()
+) -> List[TestRun]:
     """Run one test RUNS_PER_VERSION times, each in a new container, in order."""
     harness = {HARNESS.name: HARNESS.read_bytes()}
     runs = []
     for number in range(1, RUNS_PER_VERSION + 1):
         token = secrets.token_hex(16)
-        command = ["python", f"{WORK_DIRECTORY}/{HARNESS.name}", token, SOURCE, test_id]
+        command = ["python", f"{WORK_DIRECTORY}/{HARNESS.name}", token, root, test_id,
+                   *options]
         runs.append(read_run(number, run_in_sandbox(image, command, harness, limits), token))
     return runs
 
 
 def run_pair(
-    recipe: Recipe, pr: str, before: str, after: str, cutoff: str, test_id: str, limits: Limits
+    recipe: Recipe, pr: str, before: str, after: str, cutoff: str, test_id: str, limits: Limits,
+    test_commit: Optional[str] = None, test_file: Optional[str] = None,
 ) -> PairedRecord:
-    """Build both versions, run the test three times on each, and return the paired record."""
+    """Build both versions, run the test three times on each, and return the paired record.
+
+    test_commit says which commit the test file comes from (default: before). test_file is its
+    path in the repository, when that differs from the path in test_id. Raises BuildFailure
+    if a build fails.
+    """
+    test_commit = test_commit or before
+    test_file = test_file or test_id.split("::")[0]
     if test_id.startswith("-") or ".." in test_id or "::" not in test_id:
         raise SandboxError(f"not a pytest test ID: {test_id!r}")
     name = "diffwitness-" + recipe.repository.rsplit("/", 1)[1].lower()
-    environment, environment_seconds = _timed_build(
-        environment_dockerfile(recipe, before, cutoff), f"{name}-env:{before[:12]}")
+    seconds: Dict[str, float] = {}
+    environment_tag = f"{name}-env:{before[:12]}"
+    environment = _timed_build(
+        recipe, ENVIRONMENT, environment_dockerfile(recipe, before, cutoff), environment_tag, seconds)
     records: Dict[str, VersionRecord] = {}
     for side, commit in ((BEFORE, before), (AFTER, after)):
-        tag = f"{name}:{commit[:12]}"
+        tag = f"{name}:{commit[:12]}-{side}-{test_commit[:12]}"
         # Refer to the environment by tag: a bare image ID is not a valid FROM.
-        image, seconds = _timed_build(
-            version_dockerfile(recipe, f"{name}-env:{before[:12]}", commit), tag)
-        test_file = _read(image, "cat", f"{SOURCE}/{test_id.split('::')[0]}")
+        dockerfile = version_dockerfile(recipe, environment_tag, commit, test_commit, test_file)
+        image = _timed_build(recipe, side, dockerfile, tag, seconds)
+        test_text = _read(image, "cat", f"{SOURCE}/{test_file}")
         conditions = {
             "platform": _read(image, "uname", "-sm").strip(),
             "python": _read(image, "python", "-VV").strip(),
@@ -146,13 +226,15 @@ def run_pair(
             "package_cutoff": cutoff,
             "limits": repr(limits),
             "harness_sha256": hashlib.sha256(HARNESS.read_bytes()).hexdigest(),
+            "test_file_from": test_commit,
+            "pytest_options": " ".join(recipe.pytest_options),
         }
         records[side] = VersionRecord(
             side=side, pr=pr, test_id=test_id,
-            test_sha256=hashlib.sha256(test_file.encode()).hexdigest(),
-            commit=commit, image=image, build_seconds=seconds, conditions=conditions,
+            test_sha256=hashlib.sha256(test_text.encode()).hexdigest(),
+            commit=commit, image=image, build_seconds=seconds[side], conditions=conditions,
             packages=_packages(image, "/installed.txt"),
             declared_packages=_packages(image, "/declared.lock"),
-            runs=repeat_test(image, test_id, limits),
+            runs=repeat_test(image, test_id, limits, recipe.root, recipe.pytest_options),
         )
-    return PairedRecord(records[BEFORE], records[AFTER], environment_seconds)
+    return PairedRecord(records[BEFORE], records[AFTER], seconds[ENVIRONMENT])

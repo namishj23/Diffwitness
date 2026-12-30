@@ -64,6 +64,22 @@ class ReadRunTest(unittest.TestCase):
             with self.subTest(name):
                 self.assertEqual(status(stdout), Status.ERROR)
 
+    def test_assertion_failure_with_a_teardown_error_is_an_error(self) -> None:
+        broken = phase("teardown", **{**RAISED, "message": "cleanup broke"})
+        run = read_run(1, exited(report([GOOD[0], phase("call", **ASSERTED), broken], 1)), TOKEN)
+        self.assertEqual(run.status, Status.ERROR)
+        self.assertIn("cleanup broke", run.detail)
+        self.assertIn("AssertionError: boom", run.detail)  # the assertion is not lost
+
+    def test_assertion_failure_needs_a_complete_and_consistent_report(self) -> None:
+        failed = phase("call", **ASSERTED)
+        cases = {"no teardown": report([GOOD[0], failed], 1),
+                 "pytest says passed": report([GOOD[0], failed, GOOD[2]], 0),
+                 "pytest was interrupted": report([GOOD[0], failed, GOOD[2]], 2)}
+        for name, stdout in cases.items():
+            with self.subTest(name):
+                self.assertEqual(status(stdout), Status.ERROR)
+
     def test_timeouts(self) -> None:
         stopped = SandboxResult(Outcome.TIMEOUT, None, report(GOOD), b"", 60.0)
         self.assertEqual(read_run(1, stopped, TOKEN).status, Status.TIMEOUT)

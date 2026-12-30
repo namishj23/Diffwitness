@@ -1,0 +1,151 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 4.4,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/urwid/urwid/pull/809",
+    "test_id": "tests/test_text_layout.py::CalcBreaksTest::test_calc_breaks_utf8",
+    "test_sha256": "a84889cf1d621b5d2b53053b790ad31649e54ddb003416fc8d81c97067f2bdd2",
+    "commit": "7ac12bfa805b72e23461aabc7186a30e7871489c",
+    "image": "sha256:65cb04c6170657f457751bd8f37360364309b4c54c1e2860e31737399ab82f02",
+    "build_seconds": 5.6,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.2 (main, Mar 12 2024, 08:01:18) [GCC 12.2.0]",
+      "python_image": "python:3.12.2-bookworm@sha256:20a673f2c7f7f895595f56c43cb8258681d939f65f62709b154190abeb8ae7e7",
+      "environment_image": "sha256:2feec69a343929297879e1a4f0aae7bf37a55dce43371c7cbbf29e96ee19aca5",
+      "package_cutoff": "2024-02-16T11:35:40Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "7ac12bfa805b72e23461aabc7186a30e7871489c",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "iniconfig==2.0.0",
+      "packaging==23.2",
+      "pip==24.0",
+      "pluggy==1.4.0",
+      "pytest==8.0.0",
+      "setuptools==69.1.1",
+      "typing-extensions==4.9.0",
+      "wcwidth==0.2.13",
+      "wheel==0.43.0"
+    ],
+    "declared_packages": [
+      "iniconfig==2.0.0",
+      "packaging==23.2",
+      "pluggy==1.4.0",
+      "pytest==8.0.0",
+      "typing-extensions==4.9.0",
+      "wcwidth==0.2.13"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.406,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.2, pytest-8.0.0, pluggy-1.4.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_text_layout.py .                                              [100%]\n\n============================== 1 passed in 0.15s ===============================\n\nDIFFWITNESS-REPORT e9fda06941db643f8bf17bc60a4bcf80 {\"collected\": [\"tests/test_text_layout.py::CalcBreaksTest::test_calc_breaks_utf8\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00019116600014967844}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00012691700021605357}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 4.1667000004963484e-05}], \"pytest\": \"8.0.0\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.367,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.2, pytest-8.0.0, pluggy-1.4.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_text_layout.py .                                              [100%]\n\n============================== 1 passed in 0.13s ===============================\n\nDIFFWITNESS-REPORT 522a937521dc0f17389d771cab396192 {\"collected\": [\"tests/test_text_layout.py::CalcBreaksTest::test_calc_breaks_utf8\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00017837499990491779}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00012445899983504205}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 4.2333000237704255e-05}], \"pytest\": \"8.0.0\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.387,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.2, pytest-8.0.0, pluggy-1.4.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_text_layout.py .                                              [100%]\n\n============================== 1 passed in 0.14s ===============================\n\nDIFFWITNESS-REPORT fe91d0eb35bc13785e3f4886f252084d {\"collected\": [\"tests/test_text_layout.py::CalcBreaksTest::test_calc_breaks_utf8\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00022579200003747246}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00012958300021637115}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 6.058300004951889e-05}], \"pytest\": \"8.0.0\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/urwid/urwid/pull/809",
+    "test_id": "tests/test_text_layout.py::CalcBreaksTest::test_calc_breaks_utf8",
+    "test_sha256": "a84889cf1d621b5d2b53053b790ad31649e54ddb003416fc8d81c97067f2bdd2",
+    "commit": "d8a0e5e1f3eb06902be73cd3f3cec1ca33c5d5b9",
+    "image": "sha256:a6142d4a0d139a490ba4addcbaae2c4c16dce3337da6b6706a66e2baf6207ade",
+    "build_seconds": 4.6,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.2 (main, Mar 12 2024, 08:01:18) [GCC 12.2.0]",
+      "python_image": "python:3.12.2-bookworm@sha256:20a673f2c7f7f895595f56c43cb8258681d939f65f62709b154190abeb8ae7e7",
+      "environment_image": "sha256:2feec69a343929297879e1a4f0aae7bf37a55dce43371c7cbbf29e96ee19aca5",
+      "package_cutoff": "2024-02-16T11:35:40Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "7ac12bfa805b72e23461aabc7186a30e7871489c",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "iniconfig==2.0.0",
+      "packaging==23.2",
+      "pip==24.0",
+      "pluggy==1.4.0",
+      "pytest==8.0.0",
+      "setuptools==69.1.1",
+      "typing-extensions==4.9.0",
+      "wcwidth==0.2.13",
+      "wheel==0.43.0"
+    ],
+    "declared_packages": [
+      "iniconfig==2.0.0",
+      "packaging==23.2",
+      "pluggy==1.4.0",
+      "pytest==8.0.0",
+      "typing-extensions==4.9.0",
+      "wcwidth==0.2.13"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.442,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.2, pytest-8.0.0, pluggy-1.4.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_text_layout.py .                                              [100%]\n\n============================== 1 passed in 0.14s ===============================\n\nDIFFWITNESS-REPORT f7b92e9a41a858fe39e4b9646bdc0324 {\"collected\": [\"tests/test_text_layout.py::CalcBreaksTest::test_calc_breaks_utf8\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00021670800015272107}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00012495900000430993}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 4.137500036449637e-05}], \"pytest\": \"8.0.0\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.418,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.2, pytest-8.0.0, pluggy-1.4.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_text_layout.py .                                              [100%]\n\n============================== 1 passed in 0.14s ===============================\n\nDIFFWITNESS-REPORT 0afe2fca918172280369623d16d48077 {\"collected\": [\"tests/test_text_layout.py::CalcBreaksTest::test_calc_breaks_utf8\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00022787499983678572}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00012937500014231773}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 4.470800013223197e-05}], \"pytest\": \"8.0.0\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.371,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.2, pytest-8.0.0, pluggy-1.4.0\nrootdir: /src\nconfigfile: pyproject.toml\ncollected 1 item\n\ntests/test_text_layout.py .                                              [100%]\n\n============================== 1 passed in 0.13s ===============================\n\nDIFFWITNESS-REPORT 73b461d2762183a13b08b6ea3943bf18 {\"collected\": [\"tests/test_text_layout.py::CalcBreaksTest::test_calc_breaks_utf8\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00018725000018093851}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00011691600002450286}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 4.066600013175048e-05}], \"pytest\": \"8.0.0\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

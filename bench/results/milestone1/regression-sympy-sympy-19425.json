@@ -1,0 +1,167 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 6.6,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/sympy/sympy/pull/19425",
+    "test_id": "sympy/core/tests/test_basic.py::test_immutable",
+    "test_sha256": "3a83348a4fcd5318a2038c8bfbb1c6c64cfbceda4b2d5ae2f9a82586b9822f5a",
+    "commit": "2d5c901e44fe289499e747ee04bf2065719cb666",
+    "image": "sha256:33b7892845cd7e161d042ce9fe33e84bcc191fcaba4a2d3912202c30f84cbd84",
+    "build_seconds": 17.8,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.8.3 (default, Jun  9 2020, 14:27:22) \n[GCC 8.3.0]",
+      "python_image": "python:3.8.3-buster@sha256:0919808810c11f09713ac50bd0c428f34a34029028f0b535020165659e39ec6a",
+      "environment_image": "sha256:97c1b014a00bb013b48f4b3d93a779b9717248a8d1e12d8eeafc35920e37a78b",
+      "package_cutoff": "2020-06-22T00:41:12Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "a195147bd74f01966ba871c37d2d7f01432dcc1e",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "attrs==19.3.0",
+      "more-itertools==8.4.0",
+      "mpmath==1.1.0",
+      "packaging==20.4",
+      "pip==20.1.1",
+      "pluggy==0.13.1",
+      "py==1.8.2",
+      "pyparsing==2.4.7",
+      "pytest==5.4.3",
+      "setuptools==47.1.1",
+      "six==1.15.0",
+      "wcwidth==0.2.4",
+      "wheel==0.34.2"
+    ],
+    "declared_packages": [
+      "attrs==19.3.0",
+      "more-itertools==8.4.0",
+      "mpmath==1.1.0",
+      "packaging==20.4",
+      "pluggy==0.13.1",
+      "py==1.8.2",
+      "pyparsing==2.4.7",
+      "pytest==5.4.3",
+      "six==1.15.0",
+      "wcwidth==0.2.4"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.8,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/core/tests/test_basic.py .                                         [100%]\n\n============================== 1 passed in 0.02s ===============================\n\nDIFFWITNESS-REPORT bbafbe4a09dadbebfc0819a5e0208a72 {\"collected\": [\"sympy/core/tests/test_basic.py::test_immutable\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0002560615539550781}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 7.796287536621094e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 5.2928924560546875e-05}], \"pytest\": \"5.4.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.754,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/core/tests/test_basic.py .                                         [100%]\n\n============================== 1 passed in 0.02s ===============================\n\nDIFFWITNESS-REPORT af28cf1ef6b34158a2eda2fc974cce6d {\"collected\": [\"sympy/core/tests/test_basic.py::test_immutable\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00023031234741210938}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 7.319450378417969e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 5.14984130859375e-05}], \"pytest\": \"5.4.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.743,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/core/tests/test_basic.py .                                         [100%]\n\n============================== 1 passed in 0.02s ===============================\n\nDIFFWITNESS-REPORT 8c06e81c141813e33505a3da1ef1aa94 {\"collected\": [\"sympy/core/tests/test_basic.py::test_immutable\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0002276897430419922}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 7.224082946777344e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 5.1975250244140625e-05}], \"pytest\": \"5.4.3\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/sympy/sympy/pull/19425",
+    "test_id": "sympy/core/tests/test_basic.py::test_immutable",
+    "test_sha256": "3a83348a4fcd5318a2038c8bfbb1c6c64cfbceda4b2d5ae2f9a82586b9822f5a",
+    "commit": "3d8216faa4d8d22b407455043117aa2a24401a39",
+    "image": "sha256:2a16095921b6f5133cb6fd63691efeedc25a5e8b5a97088f6e81d3504d95fc14",
+    "build_seconds": 12.9,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.8.3 (default, Jun  9 2020, 14:27:22) \n[GCC 8.3.0]",
+      "python_image": "python:3.8.3-buster@sha256:0919808810c11f09713ac50bd0c428f34a34029028f0b535020165659e39ec6a",
+      "environment_image": "sha256:97c1b014a00bb013b48f4b3d93a779b9717248a8d1e12d8eeafc35920e37a78b",
+      "package_cutoff": "2020-06-22T00:41:12Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "a195147bd74f01966ba871c37d2d7f01432dcc1e",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "attrs==19.3.0",
+      "more-itertools==8.4.0",
+      "mpmath==1.1.0",
+      "packaging==20.4",
+      "pip==20.1.1",
+      "pluggy==0.13.1",
+      "py==1.8.2",
+      "pyparsing==2.4.7",
+      "pytest==5.4.3",
+      "setuptools==47.1.1",
+      "six==1.15.0",
+      "wcwidth==0.2.4",
+      "wheel==0.34.2"
+    ],
+    "declared_packages": [
+      "attrs==19.3.0",
+      "more-itertools==8.4.0",
+      "mpmath==1.1.0",
+      "packaging==20.4",
+      "pluggy==0.13.1",
+      "py==1.8.2",
+      "pyparsing==2.4.7",
+      "pytest==5.4.3",
+      "six==1.15.0",
+      "wcwidth==0.2.4"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "fail",
+        "detail": "AssertionError: assert not True\n +  where True = hasattr(Basic(), '__dict__')",
+        "seconds": 0.808,
+        "test_seconds": 0.0001,
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/core/tests/test_basic.py F                                         [100%]\n\n=================================== FAILURES ===================================\n________________________________ test_immutable ________________________________\n\n    def test_immutable():\n>       assert not hasattr(b1, '__dict__')\nE       AssertionError: assert not True\nE        +  where True = hasattr(Basic(), '__dict__')\n\nsympy/core/tests/test_basic.py:38: AssertionError\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/core/tests/test_basic.py::test_immutable - AssertionError: asser...\n============================== 1 failed in 0.09s ===============================\n\nDIFFWITNESS-REPORT 46fbdeff0505ea961328cd1749596e7e {\"collected\": [\"sympy/core/tests/test_basic.py::test_immutable\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00027060508728027344}, {\"when\": \"call\", \"outcome\": \"failed\", \"seconds\": 9.036064147949219e-05, \"exception\": \"AssertionError\", \"message\": \"assert not True\\n +  where True = hasattr(Basic(), '__dict__')\", \"assertion\": true}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 6.723403930664062e-05}], \"pytest\": \"5.4.3\", \"exit\": 1}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "fail",
+        "detail": "AssertionError: assert not True\n +  where True = hasattr(Basic(), '__dict__')",
+        "seconds": 0.799,
+        "test_seconds": 0.0001,
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/core/tests/test_basic.py F                                         [100%]\n\n=================================== FAILURES ===================================\n________________________________ test_immutable ________________________________\n\n    def test_immutable():\n>       assert not hasattr(b1, '__dict__')\nE       AssertionError: assert not True\nE        +  where True = hasattr(Basic(), '__dict__')\n\nsympy/core/tests/test_basic.py:38: AssertionError\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/core/tests/test_basic.py::test_immutable - AssertionError: asser...\n============================== 1 failed in 0.08s ===============================\n\nDIFFWITNESS-REPORT edd536214356ebba8e76e10d4c29d088 {\"collected\": [\"sympy/core/tests/test_basic.py::test_immutable\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00022864341735839844}, {\"when\": \"call\", \"outcome\": \"failed\", \"seconds\": 9.131431579589844e-05, \"exception\": \"AssertionError\", \"message\": \"assert not True\\n +  where True = hasattr(Basic(), '__dict__')\", \"assertion\": true}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 6.365776062011719e-05}], \"pytest\": \"5.4.3\", \"exit\": 1}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "fail",
+        "detail": "AssertionError: assert not True\n +  where True = hasattr(Basic(), '__dict__')",
+        "seconds": 0.789,
+        "test_seconds": 0.0001,
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.2, pluggy-0.13.1\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /src, inifile: pytest.ini\ncollected 1 item\n\nsympy/core/tests/test_basic.py F                                         [100%]\n\n=================================== FAILURES ===================================\n________________________________ test_immutable ________________________________\n\n    def test_immutable():\n>       assert not hasattr(b1, '__dict__')\nE       AssertionError: assert not True\nE        +  where True = hasattr(Basic(), '__dict__')\n\nsympy/core/tests/test_basic.py:38: AssertionError\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/core/tests/test_basic.py::test_immutable - AssertionError: asser...\n============================== 1 failed in 0.08s ===============================\n\nDIFFWITNESS-REPORT b56664cb18b3c4f217c6d2c503773127 {\"collected\": [\"sympy/core/tests/test_basic.py::test_immutable\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0002243518829345703}, {\"when\": \"call\", \"outcome\": \"failed\", \"seconds\": 8.177757263183594e-05, \"exception\": \"AssertionError\", \"message\": \"assert not True\\n +  where True = hasattr(Basic(), '__dict__')\", \"assertion\": true}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 7.677078247070312e-05}], \"pytest\": \"5.4.3\", \"exit\": 1}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

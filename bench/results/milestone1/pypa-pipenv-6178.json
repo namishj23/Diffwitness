@@ -1,0 +1,185 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 4.3,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/pypa/pipenv/pull/6178",
+    "test_id": "tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier",
+    "test_sha256": "971aca89c52f7e126a81ad49e9e0ed41e3dc89fdd2919851ec56ecff6df23a80",
+    "commit": "b39111bb057adfe43dd87a330e4076a374d268ac",
+    "image": "sha256:ac1daf09f7975113e369973966d72df67e277bb99ba1f6a66cf5a8aff0e8457e",
+    "build_seconds": 8.2,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.4 (main, Aug  1 2024, 21:02:17) [GCC 12.2.0]",
+      "python_image": "python:3.12.4-bookworm@sha256:40eb6aea06bc8f9f1bb1f8467dd1f06f57cb7eba38a70e65e2d26effeaf737e8",
+      "environment_image": "sha256:1f4aee9884241f1be98b90a26381110f84f02b26aef42cdb0af08d2117374f17",
+      "package_cutoff": "2024-07-13T21:18:36Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "b39111bb057adfe43dd87a330e4076a374d268ac",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "certifi==2024.7.4",
+      "distlib==0.3.8",
+      "execnet==2.1.1",
+      "filelock==3.15.4",
+      "flaky==3.8.1",
+      "iniconfig==2.0.0",
+      "mock==5.1.0",
+      "packaging==24.1",
+      "pip==24.0",
+      "platformdirs==4.2.2",
+      "pluggy==1.5.0",
+      "pytest-timeout==2.3.1",
+      "pytest-xdist==3.6.1",
+      "pytest==8.2.2",
+      "setuptools==70.3.0",
+      "virtualenv==20.26.3",
+      "wheel==0.43.0"
+    ],
+    "declared_packages": [
+      "certifi==2024.7.4",
+      "distlib==0.3.8",
+      "execnet==2.1.1",
+      "filelock==3.15.4",
+      "flaky==3.8.1",
+      "iniconfig==2.0.0",
+      "mock==5.1.0",
+      "packaging==24.1",
+      "platformdirs==4.2.2",
+      "pluggy==1.5.0",
+      "pytest-timeout==2.3.1",
+      "pytest-xdist==3.6.1",
+      "pytest==8.2.2",
+      "setuptools==70.3.0",
+      "virtualenv==20.26.3"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.424,
+        "test_seconds": 0.0,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: timeout-2.3.1, flaky-3.8.1, xdist-3.6.1\ncollected 1 item\n\ntests/unit/test_utils.py .                                               [100%]\n\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448\n  /usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448: PytestConfigWarning: Unknown config option: plugins\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.16s =========================\n\nDIFFWITNESS-REPORT 9c2af02be3833029085bb7757bff604e {\"collected\": [\"tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00018587499971545185}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 4.9666999984765425e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 3.691700021590805e-05}], \"pytest\": \"8.2.2\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.417,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: timeout-2.3.1, flaky-3.8.1, xdist-3.6.1\ncollected 1 item\n\ntests/unit/test_utils.py .                                               [100%]\n\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448\n  /usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448: PytestConfigWarning: Unknown config option: plugins\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.14s =========================\n\nDIFFWITNESS-REPORT 83ec31a2aa5bec58873b84df288352cf {\"collected\": [\"tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0001900419997582503}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 5.1916999836976174e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 3.24160000673146e-05}], \"pytest\": \"8.2.2\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.456,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: timeout-2.3.1, flaky-3.8.1, xdist-3.6.1\ncollected 1 item\n\ntests/unit/test_utils.py .                                               [100%]\n\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448\n  /usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448: PytestConfigWarning: Unknown config option: plugins\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.17s =========================\n\nDIFFWITNESS-REPORT fa33a9a6525da6714c086a332c22ade1 {\"collected\": [\"tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0001877500003502064}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 5.354099994292483e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 3.220899998268578e-05}], \"pytest\": \"8.2.2\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/pypa/pipenv/pull/6178",
+    "test_id": "tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier",
+    "test_sha256": "971aca89c52f7e126a81ad49e9e0ed41e3dc89fdd2919851ec56ecff6df23a80",
+    "commit": "e4ce15f1b8d54880712457afbae9796e2e38d803",
+    "image": "sha256:67216835d85d5fd2bb0dd546abfe6ea6c2852935b32418e3cfb85954f78a1584",
+    "build_seconds": 8.0,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.4 (main, Aug  1 2024, 21:02:17) [GCC 12.2.0]",
+      "python_image": "python:3.12.4-bookworm@sha256:40eb6aea06bc8f9f1bb1f8467dd1f06f57cb7eba38a70e65e2d26effeaf737e8",
+      "environment_image": "sha256:1f4aee9884241f1be98b90a26381110f84f02b26aef42cdb0af08d2117374f17",
+      "package_cutoff": "2024-07-13T21:18:36Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "b39111bb057adfe43dd87a330e4076a374d268ac",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "certifi==2024.7.4",
+      "distlib==0.3.8",
+      "execnet==2.1.1",
+      "filelock==3.15.4",
+      "flaky==3.8.1",
+      "iniconfig==2.0.0",
+      "mock==5.1.0",
+      "packaging==24.1",
+      "pip==24.0",
+      "platformdirs==4.2.2",
+      "pluggy==1.5.0",
+      "pytest-timeout==2.3.1",
+      "pytest-xdist==3.6.1",
+      "pytest==8.2.2",
+      "setuptools==70.3.0",
+      "virtualenv==20.26.3",
+      "wheel==0.43.0"
+    ],
+    "declared_packages": [
+      "certifi==2024.7.4",
+      "distlib==0.3.8",
+      "execnet==2.1.1",
+      "filelock==3.15.4",
+      "flaky==3.8.1",
+      "iniconfig==2.0.0",
+      "mock==5.1.0",
+      "packaging==24.1",
+      "platformdirs==4.2.2",
+      "pluggy==1.5.0",
+      "pytest-timeout==2.3.1",
+      "pytest-xdist==3.6.1",
+      "pytest==8.2.2",
+      "setuptools==70.3.0",
+      "virtualenv==20.26.3"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.48,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: timeout-2.3.1, flaky-3.8.1, xdist-3.6.1\ncollected 1 item\n\ntests/unit/test_utils.py .                                               [100%]\n\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448\n  /usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448: PytestConfigWarning: Unknown config option: plugins\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.17s =========================\n\nDIFFWITNESS-REPORT 94192a7ecb319d4f053a2da4f7177b06 {\"collected\": [\"tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.000538208999842027}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 6.958299991310923e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 3.90000000152213e-05}], \"pytest\": \"8.2.2\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.783,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: timeout-2.3.1, flaky-3.8.1, xdist-3.6.1\ncollected 1 item\n\ntests/unit/test_utils.py .                                               [100%]\n\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448\n  /usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448: PytestConfigWarning: Unknown config option: plugins\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.18s =========================\n\nDIFFWITNESS-REPORT 578f531df8dd3ea6da8ea4d70ccc3ab3 {\"collected\": [\"tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0002275830001963186}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 5.408300012277323e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 4.3417000142653706e-05}], \"pytest\": \"8.2.2\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.601,
+        "test_seconds": 0.0001,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: timeout-2.3.1, flaky-3.8.1, xdist-3.6.1\ncollected 1 item\n\ntests/unit/test_utils.py .                                               [100%]\n\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448\n  /usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1448: PytestConfigWarning: Unknown config option: plugins\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.26s =========================\n\nDIFFWITNESS-REPORT 3823b66e064741f33fe72e6656547cc9 {\"collected\": [\"tests/unit/test_utils.py::test_convert_deps_to_pip_star_specifier\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.00021770800003650947}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 5.820900014441577e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 3.962500022680615e-05}], \"pytest\": \"8.2.2\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}

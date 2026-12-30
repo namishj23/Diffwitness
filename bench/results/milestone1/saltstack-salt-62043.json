@@ -1,6 +1,6 @@
 {
   "format": "diffwitness-paired-runs/1",
-  "environment_build_seconds": 14.6,
+  "environment_build_seconds": 17.1,
   "differences": {
     "conditions": [],
     "installed_packages": [],
@@ -12,16 +12,18 @@
     "test_id": "tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient",
     "test_sha256": "787ce8cd10035f5601e05ee6f0b6cd7144a60a574bcc11f7722e6c19bdb0d9a8",
     "commit": "dc212c05a15e8a03a5c1be287d71e2ddf2fb9f79",
-    "image": "sha256:790f7739ea6865e7a236ab3978325df02d8cab9a3fd10bf3f74cfb924e4e6b58",
-    "build_seconds": 9.4,
+    "image": "sha256:7c9d8d7ebcd5a904aa853c9a0dd28a856ffff4d8e75f3aa4e975d843a6994457",
+    "build_seconds": 14.8,
     "conditions": {
       "platform": "Linux aarch64",
       "python": "Python 3.9.13 (main, Aug 23 2022, 09:54:41) \n[GCC 10.2.1 20210110]",
       "python_image": "python:3.9.13-bullseye@sha256:ad3d66018953141b57523c81919695d4c6611313c563c91591496212b5ca1ffd",
-      "environment_image": "sha256:6121418ae3459e495c113781442ac0afdb9a932958ca266a62e38f1c5f0b20a3",
+      "environment_image": "sha256:0f7523c9b7b0eb314d2bfd9dc4f6e4fa8f90e02b45765d31fc41259b77d23a7d",
       "package_cutoff": "2022-05-24T02:27:26Z",
       "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=4096)",
-      "harness_sha256": "9a5e2478c8c65ec8d7ffc113ce93f7e5314e5c36878feccbff30e8cbc189ecfe"
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "dc212c05a15e8a03a5c1be287d71e2ddf2fb9f79",
+      "pytest_options": "-o addopts="
     },
     "packages": [
       "attrs==21.4.0",
@@ -111,30 +113,30 @@
         "number": 1,
         "status": "pass",
         "detail": "",
-        "seconds": 1.7,
+        "seconds": 1.968,
         "test_seconds": 0.0001,
         "exit_code": 0,
-        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.00s ===============================\n\nDIFFWITNESS-REPORT 4dcb8ed94419f10481d796c6e24928c4 {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0007702499999595602}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 9.241699990525376e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00012933299990436353}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.00s ===============================\n\nDIFFWITNESS-REPORT fcd6ddcab88af45ca890ef5d12fd3dc9 {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0008483750002596935}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00010366699962105486}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0001299579998885747}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
         "stderr": ""
       },
       {
         "number": 2,
         "status": "pass",
         "detail": "",
-        "seconds": 1.687,
-        "test_seconds": 0.0001,
+        "seconds": 2.188,
+        "test_seconds": 0.0003,
         "exit_code": 0,
-        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.01s ===============================\n\nDIFFWITNESS-REPORT 9482b98a03b7adf9cc80d4eafbec1ccc {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0007562499999949068}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 9.324999996351835e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00012445900006241573}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.00s ===============================\n\nDIFFWITNESS-REPORT 5a09cbd842070bcd9c4a65d48c4d5851 {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0017223750000994187}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00028291599983276683}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00017125000022133463}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
         "stderr": ""
       },
       {
         "number": 3,
         "status": "pass",
         "detail": "",
-        "seconds": 1.709,
+        "seconds": 2.061,
         "test_seconds": 0.0001,
         "exit_code": 0,
-        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.01s ===============================\n\nDIFFWITNESS-REPORT e50d22fd84063e1339db2dc738d7b9c2 {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0007777910000186239}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 9.708299990052183e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0001319999998941057}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.00s ===============================\n\nDIFFWITNESS-REPORT 357ebbe5423fddade9bd0422c4713cf9 {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0009397920002811588}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00012666699967667228}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00014491699994323426}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
         "stderr": ""
       }
     ]
@@ -145,16 +147,18 @@
     "test_id": "tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient",
     "test_sha256": "787ce8cd10035f5601e05ee6f0b6cd7144a60a574bcc11f7722e6c19bdb0d9a8",
     "commit": "4e91f385d98fe9e656dec298520eee7597513b2d",
-    "image": "sha256:035187b9a57bdecbed3b883e8b8e8456b81b820b748ed64efa26ed57ff7e25b9",
-    "build_seconds": 8.9,
+    "image": "sha256:9c8bbbe1258711a77f529a5e98c3e835f3cb02e8bfd0f6041da14770293e8139",
+    "build_seconds": 20.8,
     "conditions": {
       "platform": "Linux aarch64",
       "python": "Python 3.9.13 (main, Aug 23 2022, 09:54:41) \n[GCC 10.2.1 20210110]",
       "python_image": "python:3.9.13-bullseye@sha256:ad3d66018953141b57523c81919695d4c6611313c563c91591496212b5ca1ffd",
-      "environment_image": "sha256:6121418ae3459e495c113781442ac0afdb9a932958ca266a62e38f1c5f0b20a3",
+      "environment_image": "sha256:0f7523c9b7b0eb314d2bfd9dc4f6e4fa8f90e02b45765d31fc41259b77d23a7d",
       "package_cutoff": "2022-05-24T02:27:26Z",
       "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=4096)",
-      "harness_sha256": "9a5e2478c8c65ec8d7ffc113ce93f7e5314e5c36878feccbff30e8cbc189ecfe"
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "dc212c05a15e8a03a5c1be287d71e2ddf2fb9f79",
+      "pytest_options": "-o addopts="
     },
     "packages": [
       "attrs==21.4.0",
@@ -244,30 +248,30 @@
         "number": 1,
         "status": "pass",
         "detail": "",
-        "seconds": 1.705,
+        "seconds": 2.134,
         "test_seconds": 0.0001,
         "exit_code": 0,
-        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.00s ===============================\n\nDIFFWITNESS-REPORT f71f9765de23e0777476770dcc199d90 {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0007967920000737649}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 9.183299994219851e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00012799999990420474}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.00s ===============================\n\nDIFFWITNESS-REPORT dc27dcb0af1b5057b03655ea83cd3090 {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0009756250001373701}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.0001314999999522115}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00012291699977140524}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
         "stderr": ""
       },
       {
         "number": 2,
         "status": "pass",
         "detail": "",
-        "seconds": 1.706,
+        "seconds": 1.869,
         "test_seconds": 0.0001,
         "exit_code": 0,
-        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.00s ===============================\n\nDIFFWITNESS-REPORT f807e1a5556244b4b8bff36cd51580b0 {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0007952910000312841}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 9.079199980988051e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0001252500001100998}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.00s ===============================\n\nDIFFWITNESS-REPORT 1ebb536d42d134af0fab4460968a69cb {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.000931958999899507}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00011395799992897082}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.00014087499994275277}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
         "stderr": ""
       },
       {
         "number": 3,
         "status": "pass",
         "detail": "",
-        "seconds": 1.718,
+        "seconds": 1.817,
         "test_seconds": 0.0001,
         "exit_code": 0,
-        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.01s ===============================\n\nDIFFWITNESS-REPORT 2e9001f791348f4a2b0ad3860747584d {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0008348750000095606}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 9.041699991030328e-05}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0001402499999585416}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.9.13, pytest-7.1.2, pluggy-1.0.0\ntempdir: /tmp/stsuite\nmax open files; soft: 4096; hard: 4096\nrootdir: /src, configfile: pytest.ini\nplugins: subtests-0.7.0, skip-markers-1.3.0, salt-factories-0.912.2, timeout-2.1.0, tempdir-2019.10.12, flaky-3.7.0, httpserver-1.0.4, helpers-namespace-2021.12.29\ncollected 1 item\n\ntests/pytests/unit/utils/jinja/test_salt_cache_loader.py .               [100%]\n\n============================== 1 passed in 1.00s ===============================\n\nDIFFWITNESS-REPORT 9d7bd6c78e16235eeec2c60d956143bf {\"collected\": [\"tests/pytests/unit/utils/jinja/test_salt_cache_loader.py::test_mockclient\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.0009127080002144794}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.00010141600023416686}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0001320000001214794}], \"pytest\": \"7.1.2\", \"exit\": 0}\n",
         "stderr": ""
       }
     ]

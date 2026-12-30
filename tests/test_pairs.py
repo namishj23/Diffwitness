@@ -7,6 +7,7 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from bench.pairs import PairError, load_versions, require_tuning, result_path, run_planned_pair
 from bench.recipes import PLANS
@@ -44,6 +45,14 @@ class TuningOnlyTest(unittest.TestCase):
     def test_only_tuning_prs_have_plans(self) -> None:
         for url in PLANS:
             require_tuning(SPLIT, url)
+
+    def test_a_final_test_pr_is_refused_before_anything_runs(self) -> None:
+        prs = json.loads(SPLIT.read_text("utf-8"))["prs"]
+        url = next(pr["url"] for pr in prs if pr["split"] == "final")
+        with mock.patch("bench.pairs.run_pair") as run:
+            with self.assertRaisesRegex(PairError, "not a tuning PR"):
+                run_planned_pair(PROJECT, SPLIT, url)
+        run.assert_not_called()
 
     def test_tuning_pr_without_a_plan(self) -> None:
         prs = json.loads(SPLIT.read_text("utf-8"))["prs"]
@@ -86,8 +95,9 @@ class DockerfileTest(unittest.TestCase):
         environment = environment_dockerfile(RECIPE, OLD, CUTOFF)
         self.assertIn(f"UV_EXCLUDE_NEWER={CUTOFF}", environment)
         self.assertIn(OLD, environment)
-        after = version_dockerfile(RECIPE, "env:1", NEW)
+        after = version_dockerfile(RECIPE, "env:1", NEW, OLD, "tests/t.py")
         self.assertIn(f"= {NEW}", after)
+        self.assertIn(f"git checkout -q {OLD} -- tests/t.py", after)  # same test on both sides
         self.assertNotIn("uv pip install", after)  # both versions use the shared packages
 
     def test_unsafe_values_are_refused(self) -> None:
@@ -99,7 +109,13 @@ class DockerfileTest(unittest.TestCase):
             lambda: Recipe("https://github.com/a/b", image, ("r.txt",), {"X": "1\nRUN bad"}),
             lambda: environment_dockerfile(RECIPE, "main", CUTOFF),
             lambda: environment_dockerfile(RECIPE, OLD, "yesterday"),
-            lambda: version_dockerfile(RECIPE, "env:1", "main"),
+            lambda: version_dockerfile(RECIPE, "env:1", "main", OLD, "t.py"),
+            lambda: version_dockerfile(RECIPE, "env:1", NEW, "main", "t.py"),
+            lambda: version_dockerfile(RECIPE, "env:1", NEW, OLD, "../t.py"),
+            lambda: version_dockerfile(RECIPE, "env:1", NEW, OLD, "-t.py"),
+            lambda: Recipe("https://github.com/a/b", image, ("r.txt",), packages=("a\nb",)),
+            lambda: Recipe("https://github.com/a/b", image, ("r.txt",), prepare=("a \\",)),
+            lambda: Recipe("https://github.com/a/b", image, ("r.txt",), system_packages=("a; b",)),
             lambda: run_pair(RECIPE, URL, OLD, NEW, CUTOFF, "--co", Limits()),
         ):
             with self.assertRaises(SandboxError):

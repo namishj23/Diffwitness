@@ -4,6 +4,8 @@
     python3 -m bench split                  # write bench/data/split.json
     python3 -m bench split --check          # regenerate in memory; exit 1 if the file differs
     python3 -m bench pair PR_URL            # run one tuning PR's test on both versions (Docker)
+    python3 -m bench evaluate               # run or resume the 20 sampled PRs (Docker)
+    python3 -m bench regression             # run the known regression's test (Docker)
 
 Exit codes: 0 success, 1 --check found a difference, 2 usage error, 3 bad input data,
 4 no exact split exists (stop for the user's decision, rule 3).
@@ -20,6 +22,7 @@ import tempfile
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
+from bench.evaluate import evaluate
 from bench.identity import (
     IdentityError,
     RepositoryIdentity,
@@ -27,7 +30,8 @@ from bench.identity import (
     identities_to_json,
     resolve,
 )
-from bench.pairs import PairError, result_path, run_planned_pair
+from bench.pairs import PairError, result_path, run_planned_pair, run_regression
+from bench.recipes import REGRESSION
 from bench.regbench import DatasetError, Label, load_prs, verify_checkout
 from bench.split import (
     FINAL,
@@ -135,6 +139,27 @@ def _pair(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _regression(args: argparse.Namespace) -> int:
+    verify_checkout(args.orion)
+    pr, fixed = run_regression(args.orion, args.split, REGRESSION)
+    stem = f"regression-{result_path(args.results, REGRESSION.pr).stem}"
+    for record, suffix in ((pr, ""), (fixed, "-fixed")):
+        write_atomically(args.results / f"{stem}{suffix}.json", record.to_json())
+    print(f"{REGRESSION.pr}\n{REGRESSION.plan.test_id} from fix {REGRESSION.fix_commit}")
+    for name, version in (("before", pr.before), ("after", pr.after), ("fixed", fixed.after)):
+        runs = ", ".join(f"{r.status.value} {r.seconds} s" for r in version.runs)
+        print(f"{name:6s} {version.commit[:12]}: {runs} {version.runs[0].detail[:300]}".rstrip())
+    return EXIT_OK
+
+
+def _evaluate(args: argparse.Namespace) -> int:
+    verify_checkout(args.orion)
+    summary = evaluate(args.orion, args.split, args.results, write_atomically, args.jobs,
+                       args.only, args.retry_failed)
+    print(json.dumps(summary))
+    return EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python3 -m bench", description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -167,6 +192,21 @@ def build_parser() -> argparse.ArgumentParser:
     pair_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
     pair_cmd.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
     pair_cmd.set_defaults(handler=_pair)
+
+    evaluate_cmd = commands.add_parser("evaluate", help="run or resume the 20 sampled PRs")
+    evaluate_cmd.add_argument("--orion", type=Path, default=DEFAULT_ORION)
+    evaluate_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
+    evaluate_cmd.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
+    evaluate_cmd.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
+    evaluate_cmd.add_argument("--only", type=int, nargs="+", metavar="DRAW_ORDER")
+    evaluate_cmd.add_argument("--retry-failed", action="store_true")
+    evaluate_cmd.set_defaults(handler=_evaluate)
+
+    regression_cmd = commands.add_parser("regression", help="run the known regression's test")
+    regression_cmd.add_argument("--orion", type=Path, default=DEFAULT_ORION)
+    regression_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
+    regression_cmd.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
+    regression_cmd.set_defaults(handler=_regression)
     return parser
 
 

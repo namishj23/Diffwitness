@@ -1,0 +1,175 @@
+{
+  "format": "diffwitness-paired-runs/1",
+  "environment_build_seconds": 4.3,
+  "differences": {
+    "conditions": [],
+    "installed_packages": [],
+    "declared_packages": []
+  },
+  "before": {
+    "side": "before",
+    "pr": "https://github.com/tortoise/tortoise-orm/pull/1756",
+    "test_id": "tests/test_queryset.py::TestQueryset::test_first",
+    "test_sha256": "ed25c4102252c6e7cc47801aca2ccc8180b57b96abf0e804ce758c7cb0a000ec",
+    "commit": "0f92aa33f17fd837b1ef7ab3e3e533a8497a71e6",
+    "image": "sha256:b3a7d60dba6485bf1305f651a84f5e368e1927d35a2dffef2cd81f4e7daabfa3",
+    "build_seconds": 4.9,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.7 (main, Dec  3 2024, 23:21:01) [GCC 12.2.0]",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "environment_image": "sha256:254877dca4c6fbd2d9e341b955f59146ccbda0dba3ae049100e4e282607184ed",
+      "package_cutoff": "2024-11-04T07:53:39Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "0f92aa33f17fd837b1ef7ab3e3e533a8497a71e6",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "aiosqlite==0.20.0",
+      "annotated-types==0.7.0",
+      "iniconfig==2.0.0",
+      "iso8601==2.1.0",
+      "packaging==24.1",
+      "pip==24.2",
+      "pluggy==1.5.0",
+      "pydantic-core==2.23.4",
+      "pydantic==2.9.2",
+      "pypika-tortoise==0.2.1",
+      "pytest-asyncio==0.23.8",
+      "pytest==8.3.3",
+      "pytz==2024.2",
+      "typing-extensions==4.12.2"
+    ],
+    "declared_packages": [
+      "aiosqlite==0.20.0",
+      "annotated-types==0.7.0",
+      "iniconfig==2.0.0",
+      "iso8601==2.1.0",
+      "packaging==24.1",
+      "pluggy==1.5.0",
+      "pydantic-core==2.23.4",
+      "pydantic==2.9.2",
+      "pypika-tortoise==0.2.1",
+      "pytest-asyncio==0.23.8",
+      "pytest==8.3.3",
+      "pytz==2024.2",
+      "typing-extensions==4.12.2"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.741,
+        "test_seconds": 0.0146,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.23.8\nasyncio: mode=Mode.STRICT\ncollected 1 item\n\ntests/test_queryset.py .                                                 [100%]\n\n=============================== warnings summary ===============================\ntests/test_queryset.py::TestQueryset::test_first\n  /src/tortoise/contrib/test/__init__.py:128: DeprecationWarning: There is no current event loop\n    loop = loop or asyncio.get_event_loop()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.34s =========================\n\nDIFFWITNESS-REPORT af184ee72ae733538d134e2b5d9839c5 {\"collected\": [\"tests/test_queryset.py::TestQueryset::test_first\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.02641304200005834}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.014631625000220083}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0027375409999876865}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.732,
+        "test_seconds": 0.034,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.23.8\nasyncio: mode=Mode.STRICT\ncollected 1 item\n\ntests/test_queryset.py .                                                 [100%]\n\n=============================== warnings summary ===============================\ntests/test_queryset.py::TestQueryset::test_first\n  /src/tortoise/contrib/test/__init__.py:128: DeprecationWarning: There is no current event loop\n    loop = loop or asyncio.get_event_loop()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.34s =========================\n\nDIFFWITNESS-REPORT da55907e606b94eb9998e957850eb790 {\"collected\": [\"tests/test_queryset.py::TestQueryset::test_first\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.023110999999971682}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.03403641700015214}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0049167500001203734}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.688,
+        "test_seconds": 0.0185,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.23.8\nasyncio: mode=Mode.STRICT\ncollected 1 item\n\ntests/test_queryset.py .                                                 [100%]\n\n=============================== warnings summary ===============================\ntests/test_queryset.py::TestQueryset::test_first\n  /src/tortoise/contrib/test/__init__.py:128: DeprecationWarning: There is no current event loop\n    loop = loop or asyncio.get_event_loop()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.32s =========================\n\nDIFFWITNESS-REPORT dc9a89e3d88bd28e28e736eaad8b18de {\"collected\": [\"tests/test_queryset.py::TestQueryset::test_first\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.023158166999564855}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.018548249999639665}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.004211500000110391}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "after": {
+    "side": "after",
+    "pr": "https://github.com/tortoise/tortoise-orm/pull/1756",
+    "test_id": "tests/test_queryset.py::TestQueryset::test_first",
+    "test_sha256": "ed25c4102252c6e7cc47801aca2ccc8180b57b96abf0e804ce758c7cb0a000ec",
+    "commit": "aee6e5c680fdc29eb7547712f40df2a855246ab3",
+    "image": "sha256:bac56c45f005513b47223e8de67518f94c8e0ce91465eef79276f3e71668b967",
+    "build_seconds": 4.3,
+    "conditions": {
+      "platform": "Linux aarch64",
+      "python": "Python 3.12.7 (main, Dec  3 2024, 23:21:01) [GCC 12.2.0]",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "environment_image": "sha256:254877dca4c6fbd2d9e341b955f59146ccbda0dba3ae049100e4e282607184ed",
+      "package_cutoff": "2024-11-04T07:53:39Z",
+      "limits": "Limits(seconds=180, memory_mib=2048, cpus=2, processes=256, output_bytes=1048576, tmp_mib=256, open_files=1024)",
+      "harness_sha256": "92a4a557deb18f8294b3224e7c153b9b285a217b6d2e2b03fe642044828b2321",
+      "test_file_from": "0f92aa33f17fd837b1ef7ab3e3e533a8497a71e6",
+      "pytest_options": "-o addopts="
+    },
+    "packages": [
+      "aiosqlite==0.20.0",
+      "annotated-types==0.7.0",
+      "iniconfig==2.0.0",
+      "iso8601==2.1.0",
+      "packaging==24.1",
+      "pip==24.2",
+      "pluggy==1.5.0",
+      "pydantic-core==2.23.4",
+      "pydantic==2.9.2",
+      "pypika-tortoise==0.2.1",
+      "pytest-asyncio==0.23.8",
+      "pytest==8.3.3",
+      "pytz==2024.2",
+      "typing-extensions==4.12.2"
+    ],
+    "declared_packages": [
+      "aiosqlite==0.20.0",
+      "annotated-types==0.7.0",
+      "iniconfig==2.0.0",
+      "iso8601==2.1.0",
+      "packaging==24.1",
+      "pluggy==1.5.0",
+      "pydantic-core==2.23.4",
+      "pydantic==2.9.2",
+      "pypika-tortoise==0.2.1",
+      "pytest-asyncio==0.23.8",
+      "pytest==8.3.3",
+      "pytz==2024.2",
+      "typing-extensions==4.12.2"
+    ],
+    "runs": [
+      {
+        "number": 1,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.722,
+        "test_seconds": 0.0152,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.23.8\nasyncio: mode=Mode.STRICT\ncollected 1 item\n\ntests/test_queryset.py .                                                 [100%]\n\n=============================== warnings summary ===============================\ntests/test_queryset.py::TestQueryset::test_first\n  /src/tortoise/contrib/test/__init__.py:128: DeprecationWarning: There is no current event loop\n    loop = loop or asyncio.get_event_loop()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.32s =========================\n\nDIFFWITNESS-REPORT f33307fa1a769a612ad2dc2a14c9cbe2 {\"collected\": [\"tests/test_queryset.py::TestQueryset::test_first\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.026778625000133616}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.015200374999949418}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0048937920000753365}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 2,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.707,
+        "test_seconds": 0.0358,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.23.8\nasyncio: mode=Mode.STRICT\ncollected 1 item\n\ntests/test_queryset.py .                                                 [100%]\n\n=============================== warnings summary ===============================\ntests/test_queryset.py::TestQueryset::test_first\n  /src/tortoise/contrib/test/__init__.py:128: DeprecationWarning: There is no current event loop\n    loop = loop or asyncio.get_event_loop()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.35s =========================\n\nDIFFWITNESS-REPORT 72737f92482b168841fdea75c69f5d71 {\"collected\": [\"tests/test_queryset.py::TestQueryset::test_first\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.027388916999825597}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.03583420900031342}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.006827125000199885}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      },
+      {
+        "number": 3,
+        "status": "pass",
+        "detail": "",
+        "seconds": 0.702,
+        "test_seconds": 0.0164,
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0\nrootdir: /src\nconfigfile: pyproject.toml\nplugins: asyncio-0.23.8\nasyncio: mode=Mode.STRICT\ncollected 1 item\n\ntests/test_queryset.py .                                                 [100%]\n\n=============================== warnings summary ===============================\ntests/test_queryset.py::TestQueryset::test_first\n  /src/tortoise/contrib/test/__init__.py:128: DeprecationWarning: There is no current event loop\n    loop = loop or asyncio.get_event_loop()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 1 passed, 1 warning in 0.31s =========================\n\nDIFFWITNESS-REPORT 69652a1ab7f0b7287661155a97a46243 {\"collected\": [\"tests/test_queryset.py::TestQueryset::test_first\"], \"phases\": [{\"when\": \"setup\", \"outcome\": \"passed\", \"seconds\": 0.022230875000332162}, {\"when\": \"call\", \"outcome\": \"passed\", \"seconds\": 0.016370667000046524}, {\"when\": \"teardown\", \"outcome\": \"passed\", \"seconds\": 0.0030588330000682618}], \"pytest\": \"8.3.3\", \"exit\": 0}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}
