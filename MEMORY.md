@@ -3,6 +3,37 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
+## 2026-12-31: Milestone 1, session 6: verdict review and gate check
+
+Branch `milestone-1/session-6-verdict`, from `main` at `dc80b8b` (PR #6 merged). Run by Claude Code on
+Opus 5.6.
+
+**What it did**
+- Looked for the user's `verdict.py` and `tests/test_verdict.py` in the folder, on every branch and in
+  the Git history. Neither exists there, so nothing was reviewed and no HAND code was written.
+- Recorded the user's verdict rules (DECISIONS.md D31).
+- Checked the stored results: the 20 sampled PRs in order, 18 built on both versions, 2 GraphRAG
+  failures, the SymPy regression, and build times for all 20. All match PLAN.md.
+- Checked every attempt's record against its hash. Nothing was rebuilt.
+
+**Issues hit**
+- The records of 18 first attempts are lost: later attempts overwrote them before they were committed.
+  The previous session's report said that all earlier attempts were kept; only their index entries were.
+- PLAN.md pointed to a Salt record that session 7 had overwritten. The original is in `7a40afa`.
+- Two of the user's rules overlap (D31).
+- pytest is not installed on this Mac. Under `python3 -m unittest` on Python 3.9, a file with only plain
+  `test_` functions reports "Ran 0 tests" and still succeeds.
+
+**What changed**
+- Saved records are never overwritten (D32): `bench/pairs.py`, `bench/evaluate.py`, `bench/cli.py`,
+  `tests/test_evaluate.py`, `tests/test_cli.py`. No result file changed.
+- PLAN.md, DECISIONS.md and this file.
+
+**What is done**
+- 143 tests pass, including the four hostile scripts. Session 6 is pending and Gate 1 is not passed.
+- Next: the user adds the two files, Claude Code reviews them, the full suite runs again, and Codex
+  decides the gate.
+
 ## 2026-12-30: Corrections to PR #5 (not a milestone session)
 
 Branch `milestone-1/result-reuse-corrections`, from `main` at `cabf512`. Run by Claude Code on Opus
@@ -275,6 +306,7 @@ names Sonnet 5.6, high for milestone 1 work.
 8. **Repository count:** the ORION paper says 65 repositories; the records give 62.
 9. **Roadmap PDFs:** untracked in the project folder. Whether to commit them is the user's
    decision.
+10. **Verdict rules:** one overlap and one gap need the user's answer (DECISIONS.md D31).
 
 Resolved: the Docker runtime and uv (installed 2026-12-30), the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
 location (2026-12-30, `external/ORION/`), how the bootstrap files reach `main` (PR #1, merged

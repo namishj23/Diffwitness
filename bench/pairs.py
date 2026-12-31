@@ -64,6 +64,15 @@ def result_path(results_dir: Path, url: str) -> Path:
     return results_dir / f"{owner}-{repo}-{number}.json"
 
 
+def unused_path(path: Path) -> Path:
+    """The path, or the first free numbered one beside it (x.2.json), so no record is overwritten."""
+    candidate, number = path, 1
+    while candidate.exists():
+        number += 1
+        candidate = path.with_name(f"{path.stem}.{number}{path.suffix}")
+    return candidate
+
+
 def run_planned_pair(orion_dir: Path, split_file: Path, url: str) -> PairedRecord:
     require_tuning(split_file, url)
     plan = PLANS.get(url)

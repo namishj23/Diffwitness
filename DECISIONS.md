@@ -445,7 +445,37 @@ A 200 response only shows that the page exists. It does not verify the claim.
   fingerprint. That file last changed in PR #4, before every saved result, so no current result is
   affected. After a change there, the saved results should be run again.
 
-## Open questions (as of 2026-12-30)
+## D31. The user's verdict rules
+
+- Date: 2026-12-31. Source: the user's session 6 brief. These are the user's choices, within v2 p.4.
+- Exactly three outcomes are required on each side.
+- Any error or timeout makes the verdict Invalid.
+- Mixed valid pass/fail outcomes on either side make it Flaky.
+- Three passes before and three fails after is Changed. Three passes on both sides is Same.
+- A stable failing baseline is Invalid: three fails before, whether the three runs after fail or pass.
+- **Differs from the learning guide:** `Hand-Verdict-Guide.pdf` (p.2 and p.4) suggests Same for three
+  fails on both sides. The user's rule replaces that suggestion. v2 allows either ("anything else is
+  the same or invalid").
+- **Not settled:**
+  - Three fails before with a pass/fail mix after matches both the Flaky and the Invalid rule. v2
+    says "mixed runs are flaky".
+  - The rules do not say what happens with a wrong number of outcomes: Invalid, or a refused input.
+    The guide suggests Invalid.
+- The function and its tests are the user's to write. Neither had been supplied on this date.
+
+## D32. A saved record is never overwritten
+
+- Date: 2026-12-31. Source: the traceability check in the session 6 brief.
+- **Problem:** each PR had one record file, so every new attempt replaced the previous one. The first
+  attempts of the 18 finished PRs were lost this way before PR #5 was committed. The index still has
+  their outcomes, times and hashes, but the matching files exist nowhere.
+- **Now:** `bench evaluate`, `bench pair` and `bench regression` write a new numbered file
+  (`name.2.json`) when the name is taken. An attempt with an identical record names the same file.
+- The 18 lost references stay in `evaluation.json` unchanged. A test lists them and fails if any other
+  record stops matching its hash.
+- No reported measurement is affected: they all come from later attempts, whose records are intact.
+
+## Open questions (as of 2026-12-31)
 
 1. **Python package name:** undecided, pending the user's approval (D1, D16, D23).
 2. **Docker's macOS permission:** covers the whole Desktop folder (D25).
@@ -458,6 +488,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
    the user's decision.
 7. **Repository count:** the paper says 65 repositories; the records give 62 (D22).
 8. **Python version:** the project has no pinned Python version.
+9. **Verdict rules:** whether three fails before with a mix after is Flaky or Invalid, and what a wrong
+   number of outcomes returns (D31).
 
 Resolved on 2026-12-30: which commit pairs to use (D27), ARM compatibility for the sample (D4), the Docker runtime (D25), uv (D23), the ORION download location (D20), the HAND sampling rules (D19), and
 whether an exact 20/20 split exists (it does; D19).

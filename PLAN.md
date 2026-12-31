@@ -3,13 +3,16 @@
 Source: Roadmap v2 (28 December 2026). It takes precedence over the 26 December spec
 (DECISIONS.md D10).
 
-Status on 2026-12-30:
+Status on 2026-12-31:
 - The planning documents are aligned with Roadmap v2 and merged into `main` (PR #1,
   2026-12-29).
-- Milestone 1 is in progress. Sessions 1 to 5, 7 and 8 are merged (PRs #2 to #5).
-  Corrections found in the review of PR #5 are in their own PR. Session 6 waits for the user's HAND verdict
-  function. All four Gate 1 conditions are measured and met, but the gate has not been passed:
-  that is Codex's decision (v2 p.9), and session 6 is still open.
+- Milestone 1 is in progress. Sessions 1 to 5, 7 and 8 are merged (PRs #2 to #5), and so are the
+  corrections to PR #5 (PR #6).
+- Session 6 is still open. The user reports having written `verdict.py` and
+  `tests/test_verdict.py`, but neither file is in the project folder or on GitHub, so nothing could
+  be reviewed. The user's chosen rules are recorded in DECISIONS.md D31.
+- All four Gate 1 conditions are measured and met, but the gate has not been passed: session 6 is
+  open, and the decision is Codex's (v2 p.9).
 - The code so far is the benchmark tooling in `bench/` and the container runner and paired runs
   in `sandbox/`. There is no reviewer code yet.
 
@@ -48,7 +51,7 @@ Milestones 2 to 7 stay at this summary level until they are planned.
 | 3 | Old version | Build one tuning PR at its before commit and run one test. Install packages as they were on the PR's merge date, using uv with `--exclude-newer`. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
 | 4 | New version | Do the same at the after commit, with the same Python and the same package versions. If the PR changes its own dependencies, record that. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
 | 5 | Results | Run each test three times per version. Record pass, fail, error or timeout, and save the output. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
-| 6 | Verdict rules **HAND** | The user writes the function and its tests, following v2's definition (see below). | Opus 5.6, high (review only) | waiting for the user: no function or tests exist yet |
+| 6 | Verdict rules **HAND** | The user writes the function and its tests, following v2's definition (see below). | Opus 5.6, high (review only) | pending: rules chosen (D31), but the two files are not in the project folder |
 | 7 | Run the 20 | Run all 20 overnight, with resume. Give every failure a named cause. Spend at most 30 minutes fixing any one PR. | Sonnet 5.6, medium | done, merged in PR #5 (ran on Opus 5.6) |
 | 8 | Gate | Pick one regression PR from the 20, find the project's own fix, and take the test from it. That test should pass on old and fail on new. Run the full suite and record the counts. | Sonnet 5.6, high | done, merged in PR #5 (ran on Opus 5.6) |
 |   | **Total** | **8 sessions, about 2 h each: 16 h (unverified)** | | |
@@ -64,8 +67,10 @@ Milestones 2 to 7 stay at this summary level until they are planned.
     separate seed-42 stream; a PR that will not build stays in the sample, with its cause
     recorded.
 - **Session 6: HAND verdict function and its tests.**
-  - Status: **not written.** The user writes the code (v2 p.2). Claude Code (Opus 5.6, high)
-    reviews only.
+  - Status: **not supplied** (checked 2026-12-31). The user reports having written `verdict.py` and
+    `tests/test_verdict.py`; neither is in the project folder. Claude Code (Opus 5.6, high) reviews
+    only (v2 p.2).
+  - The user's rules are in DECISIONS.md D31. One overlap between them needs the user's answer.
   - v2 p.4 defines the rule this way: changed means three passes on old and three fails on
     new; mixed runs are flaky; anything else is the same or invalid.
 
@@ -139,7 +144,8 @@ images in a separate step with network access and no secrets (DECISIONS.md D24).
 
 - **PR:** https://github.com/saltstack/salt/pull/62043, first in the sample's draw order.
 - **Command:** `python3 -m bench pair https://github.com/saltstack/salt/pull/62043`. The full
-  record is `bench/results/milestone1/saltstack-salt-62043.json`.
+  record is `bench/results/milestone1/saltstack-salt-62043.json` as committed in `7a40afa`. Session 7
+  overwrote that file with its own run of the same PR (DECISIONS.md D32).
 - **Test:** Salt's own `test_mockclient` in
   `tests/pytests/unit/utils/jinja/test_salt_cache_loader.py`, identical in both versions. A
   trace confirmed that it runs the line the PR changed, and that each container ran its own
@@ -210,6 +216,10 @@ has its own record beside it.
   classification rules had produced them. They were classified again from their saved output,
   without any new build or run. All outcomes stayed the same (DECISIONS.md D30). The two GraphRAG
   entries have no test output, so there was nothing to classify.
+- **Traceability, checked 2026-12-31:** the results above come from each PR's last attempt, and all 18
+  records match the hashes in the index. The first attempts of those 18 PRs keep their times and
+  outcomes in the index, but their record files were overwritten before they were committed and
+  cannot be recovered. New attempts no longer overwrite old records (DECISIONS.md D32).
 
 ### Session 8 results: a known regression (measured 2026-12-30)
 
@@ -232,16 +242,21 @@ has its own record beside it.
 
 ### Gate 1
 
-Status: **not passed yet**. All four conditions are measured and met, and the full suite passes
-(139 tests). Codex decides the gate (v2 p.9), and session 6 is still open.
+Status on 2026-12-31: **not passed yet**. All four conditions are measured and met. Two things are
+missing:
+- **Session 6:** the user's verdict function and tests, and their review.
+- **Codex's decision** (v2 p.9).
+
+The full suite was last run on 2026-12-31 with `python3 -m unittest`: 143 collected, 143 passed, 0
+failed, 0 errors, 0 skipped. It holds no verdict tests yet, so it must be run again once they exist.
 
 The four conditions, exactly as v2 p.4 states them:
 
 | Condition | Measured | Evidence |
 |-----------|----------|----------|
 | At least 14 of 20 PRs build on both versions. | 18 of 20: met | session 7 results; `evaluation.json` |
-| One known regression is reproduced by a test. | 3 passes before, 3 fails after: met | session 8 results; `regression-sympy-sympy-19425.json` |
-| All four hostile scripts are contained. | 4 of 4, run again at the gate: met | `tests/test_sandbox_docker.py` |
+| One known regression is reproduced by a test. | 3 passes before, 3 fails after, 3 passes with the project's fix: met | session 8 results; `regression-sympy-sympy-19425.json` and its `-fixed` file |
+| All four hostile scripts are contained. | 4 of 4, run again on 2026-12-31: met | `tests/test_sandbox_docker.py` |
 | The build time per PR is recorded. | 20 of 20, including the time to failure: met | session 7 results; `evaluation.json` |
 
 Also at the gate: run the full test suite and record the counts (v2 p.3 session rules; p.4
@@ -292,4 +307,5 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 | 2026-12-30 | Milestone 1, session 2: sandbox | `milestone-1/session-2-sandbox` | #3, merged 2026-12-29 (UTC) | Container runner and image build step; 4 of 4 hostile scripts contained; 97 tests pass. |
 | 2026-12-30 | Milestone 1, sessions 3 to 5: before, after and repeated runs | `milestone-1/sessions-3-5-paired-runs` | #4, merged 2026-12-29 (UTC) | saltstack/salt#62043 built at both commits; 3 passes before, 3 passes after; 121 tests pass. |
 | 2026-12-30 | Milestone 1, sessions 6 to 8: evaluation, regression and gate evidence | `milestone-1/sessions-6-8-gate` | #5, merged 2026-12-30 | 18 of 20 PRs build on both versions; one regression reproduced; 134 tests pass. Session 6 waits for the user. |
-| 2026-12-30 | Corrections to PR #5: result reuse and test folders (not a milestone session) | `milestone-1/result-reuse-corrections` | opened at the end of the session | 18 results reclassified, none changed; 139 tests pass. Session 6 still waits for the user. |
+| 2026-12-30 | Corrections to PR #5: result reuse and test folders (not a milestone session) | `milestone-1/result-reuse-corrections` | #6, merged 2026-12-30 | 18 results reclassified, none changed; 139 tests pass. Session 6 still waits for the user. |
+| 2026-12-31 | Milestone 1, session 6: verdict review and gate check | `milestone-1/session-6-verdict` | none yet: the brief asks for one PR once the review passes | The verdict files were not in the folder, so there was no review. Evidence checked; saved records are no longer overwritten; 143 tests pass. Gate 1 not passed. |
