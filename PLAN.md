@@ -8,9 +8,9 @@ Status on 2026-12-31:
   2026-12-29).
 - Milestone 1 is in progress. Sessions 1 to 5, 7 and 8 are merged (PRs #2 to #5), and so are the
   corrections to PR #5 (PR #6).
-- Session 6 is still open. The user reports having written `verdict.py` and
-  `tests/test_verdict.py`, but neither file is in the project folder or on GitHub, so nothing could
-  be reviewed. The user's chosen rules are recorded in DECISIONS.md D31.
+- Session 6 is still open. The user's `verdict.py` passed review: it follows every rule in
+  DECISIONS.md D31. The user's `tests/test_verdict.py` needs a correction by the user first: it imports
+  pytest, so the project's unittest runner cannot load it and runs none of its cases.
 - All four Gate 1 conditions are measured and met, but the gate has not been passed: session 6 is
   open, and the decision is Codex's (v2 p.9).
 - The code so far is the benchmark tooling in `bench/` and the container runner and paired runs
@@ -51,7 +51,7 @@ Milestones 2 to 7 stay at this summary level until they are planned.
 | 3 | Old version | Build one tuning PR at its before commit and run one test. Install packages as they were on the PR's merge date, using uv with `--exclude-newer`. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
 | 4 | New version | Do the same at the after commit, with the same Python and the same package versions. If the PR changes its own dependencies, record that. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
 | 5 | Results | Run each test three times per version. Record pass, fail, error or timeout, and save the output. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
-| 6 | Verdict rules **HAND** | The user writes the function and its tests, following v2's definition (see below). | Opus 5.6, high (review only) | pending: rules chosen (D31), but the two files are not in the project folder |
+| 6 | Verdict rules **HAND** | The user writes the function and its tests, following v2's definition (see below). | Opus 5.6, high (review only) | pending: function reviewed and correct; its tests are not collected by unittest, so the user must correct them |
 | 7 | Run the 20 | Run all 20 overnight, with resume. Give every failure a named cause. Spend at most 30 minutes fixing any one PR. | Sonnet 5.6, medium | done, merged in PR #5 (ran on Opus 5.6) |
 | 8 | Gate | Pick one regression PR from the 20, find the project's own fix, and take the test from it. That test should pass on old and fail on new. Run the full suite and record the counts. | Sonnet 5.6, high | done, merged in PR #5 (ran on Opus 5.6) |
 |   | **Total** | **8 sessions, about 2 h each: 16 h (unverified)** | | |
@@ -67,10 +67,15 @@ Milestones 2 to 7 stay at this summary level until they are planned.
     separate seed-42 stream; a PR that will not build stays in the sample, with its cause
     recorded.
 - **Session 6: HAND verdict function and its tests.**
-  - Status: **not supplied** (checked 2026-12-31). The user reports having written `verdict.py` and
-    `tests/test_verdict.py`; neither is in the project folder. Claude Code (Opus 5.6, high) reviews
-    only (v2 p.2).
-  - The user's rules are in DECISIONS.md D31. One overlap between them needs the user's answer.
+  - Status on 2026-12-31: **function passed review, tests need the user's correction.** Claude Code
+    (Opus 5.6, high) reviews only (v2 p.2) and changed neither file.
+  - **Function:** checked against the rules in DECISIONS.md D31 on all 116,281 pairs of 0 to 4
+    outcomes, with no violation. It accepts `VersionRecord.statuses` from the stored records.
+  - **Tests:** `python3 -m unittest tests.test_verdict` runs 0 of the 14 cases and reports 1 import
+    error, because pytest is not installed. With pytest installed, unittest still collects 0, because
+    the test is a plain function. Under pytest itself, in a temporary environment, all 14 pass.
+  - **To correct (user):** make the cases collectable by unittest, and add three fails before with a
+    mix after. Without that case, swapping rules 3 and 4 goes unnoticed.
   - v2 p.4 defines the rule this way: changed means three passes on old and three fails on
     new; mixed runs are flaky; anything else is the same or invalid.
 
@@ -244,11 +249,13 @@ has its own record beside it.
 
 Status on 2026-12-31: **not passed yet**. All four conditions are measured and met. Two things are
 missing:
-- **Session 6:** the user's verdict function and tests, and their review.
+- **Session 6:** the verdict tests must run in the project's test suite. The function is reviewed.
 - **Codex's decision** (v2 p.9).
 
-The full suite was last run on 2026-12-31 with `python3 -m unittest`: 143 collected, 143 passed, 0
-failed, 0 errors, 0 skipped. It holds no verdict tests yet, so it must be run again once they exist.
+**Full suite, 2026-12-31, with the user's two files in place:** 144 collected, 143 passed, 0 failed, 1
+error, 0 skipped. The error is `tests/test_verdict.py`, which cannot be imported without pytest. The
+suite therefore does not pass, and must be run again after the correction. It was run in three groups
+at the same time: 126 without Docker, 16 sandbox and 1 project-build test, plus the verdict file.
 
 The four conditions, exactly as v2 p.4 states them:
 
@@ -308,4 +315,4 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 | 2026-12-30 | Milestone 1, sessions 3 to 5: before, after and repeated runs | `milestone-1/sessions-3-5-paired-runs` | #4, merged 2026-12-29 (UTC) | saltstack/salt#62043 built at both commits; 3 passes before, 3 passes after; 121 tests pass. |
 | 2026-12-30 | Milestone 1, sessions 6 to 8: evaluation, regression and gate evidence | `milestone-1/sessions-6-8-gate` | #5, merged 2026-12-30 | 18 of 20 PRs build on both versions; one regression reproduced; 134 tests pass. Session 6 waits for the user. |
 | 2026-12-30 | Corrections to PR #5: result reuse and test folders (not a milestone session) | `milestone-1/result-reuse-corrections` | #6, merged 2026-12-30 | 18 results reclassified, none changed; 139 tests pass. Session 6 still waits for the user. |
-| 2026-12-31 | Milestone 1, session 6: verdict review and gate check | `milestone-1/session-6-verdict` | none yet: the brief asks for one PR once the review passes | The verdict files were not in the folder, so there was no review. Evidence checked; saved records are no longer overwritten; 143 tests pass. Gate 1 not passed. |
+| 2026-12-31 | Milestone 1, session 6: verdict review and gate check | `milestone-1/session-6-verdict` | none yet: the brief asks for one PR once the review passes | Verdict function reviewed and correct. Its tests are not collected by unittest; the user corrects them. Evidence checked; saved records are no longer overwritten; 143 tests pass and 1 file cannot be loaded. Gate 1 not passed. |

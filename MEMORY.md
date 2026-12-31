@@ -3,7 +3,35 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
-## 2026-12-31: Milestone 1, session 6: verdict review and gate check
+## 2026-12-31: Milestone 1, session 6: review of the user's verdict files
+
+Same branch, `milestone-1/session-6-verdict`. Run by Claude Code on Opus 5.6. The user had now supplied
+`verdict.py` and `tests/test_verdict.py`.
+
+**What it did**
+- Reviewed both files without changing them. The function follows every rule in DECISIONS.md D31 on all
+  116,281 pairs of 0 to 4 outcomes.
+- Gave it the stored results through `VersionRecord.statuses`: 16 of the 18 finished PRs are Same and 2
+  (both SymPy) are Changed. The reproduced regression is Changed.
+- Ran the full suite and rechecked the Gate 1 numbers. Nothing was rebuilt.
+
+**Issues hit**
+- The project's unittest runner cannot load the verdict tests: they import pytest, which is not
+  installed. The full suite now reports 143 passed and 1 error.
+- With pytest installed, unittest would still collect none of them. Under pytest in a temporary
+  environment, since deleted, all 14 cases passed.
+- No case covers three fails before with a mix after. In a copy held in memory, swapping the mixed and
+  baseline rules passed all 14 cases.
+- Two smaller gaps: no case has too many runs before, or too few after.
+
+**What changed**
+- PLAN.md, DECISIONS.md (D31: the two open points are settled) and this file. No code changed.
+
+**What is done**
+- The function's review is done. Session 6 stays pending until the user corrects the tests.
+- Gate 1 is not passed. Next: the user's correction, a full-suite run, one PR, then Codex's decision.
+
+## 2026-12-31: Milestone 1, session 6: verdict files missing, and gate check
 
 Branch `milestone-1/session-6-verdict`, from `main` at `dc80b8b` (PR #6 merged). Run by Claude Code on
 Opus 5.6.
@@ -306,7 +334,7 @@ names Sonnet 5.6, high for milestone 1 work.
 8. **Repository count:** the ORION paper says 65 repositories; the records give 62.
 9. **Roadmap PDFs:** untracked in the project folder. Whether to commit them is the user's
    decision.
-10. **Verdict rules:** one overlap and one gap need the user's answer (DECISIONS.md D31).
+10. **Verdict tests:** the user must make them run under unittest and add one case (PLAN.md, session 6).
 
 Resolved: the Docker runtime and uv (installed 2026-12-30), the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
 location (2026-12-30, `external/ORION/`), how the bootstrap files reach `main` (PR #1, merged

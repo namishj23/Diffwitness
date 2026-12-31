@@ -456,12 +456,12 @@ A 200 response only shows that the page exists. It does not verify the claim.
 - **Differs from the learning guide:** `Hand-Verdict-Guide.pdf` (p.2 and p.4) suggests Same for three
   fails on both sides. The user's rule replaces that suggestion. v2 allows either ("anything else is
   the same or invalid").
-- **Not settled:**
-  - Three fails before with a pass/fail mix after matches both the Flaky and the Invalid rule. v2
-    says "mixed runs are flaky".
-  - The rules do not say what happens with a wrong number of outcomes: Invalid, or a refused input.
-    The guide suggests Invalid.
-- The function and its tests are the user's to write. Neither had been supplied on this date.
+- **Settled by the user later the same day:**
+  - The rules apply in order: wrong number of runs, error or timeout, mixed runs, then the stable
+    comparisons.
+  - Three fails before with a pass/fail mix after is Flaky, because the mixed rule comes first.
+  - A wrong number of outcomes on either side is Invalid.
+- The user wrote the function (`verdict.py`) and its tests. Their review is in PLAN.md, session 6.
 
 ## D32. A saved record is never overwritten
 
@@ -488,8 +488,6 @@ A 200 response only shows that the page exists. It does not verify the claim.
    the user's decision.
 7. **Repository count:** the paper says 65 repositories; the records give 62 (D22).
 8. **Python version:** the project has no pinned Python version.
-9. **Verdict rules:** whether three fails before with a mix after is Flaky or Invalid, and what a wrong
-   number of outcomes returns (D31).
 
 Resolved on 2026-12-30: which commit pairs to use (D27), ARM compatibility for the sample (D4), the Docker runtime (D25), uv (D23), the ORION download location (D20), the HAND sampling rules (D19), and
 whether an exact 20/20 split exists (it does; D19).
