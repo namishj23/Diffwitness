@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import threading
+import time
 import unittest
 from pathlib import Path
 from typing import Any, Dict, List
@@ -65,6 +67,27 @@ class CheckBuildTest(unittest.TestCase):
         self.assertEqual(self.check(changed)[0]["state"], BUILT)
         states = [x["state"] for x in load_attempts(result_path(self.results, URL), URL)]
         self.assertEqual(states, [FAILED, FAILED, BUILT])
+
+    def test_two_builds_of_one_pr_at_once_lose_no_attempt_and_build_once(self) -> None:
+        started, both = threading.Event(), []
+
+        def slow(_: BuildPlan, __: Versions) -> Dict[str, float]:
+            self.built += 1
+            started.set()
+            time.sleep(0.2)  # long enough for the second one to arrive
+            return SECONDS
+
+        def check() -> None:
+            both.append(check_build(URL, PLAN, VERSIONS, self.results, write_atomically,
+                                    builder=slow)[1])
+        first, second = threading.Thread(target=check), threading.Thread(target=check)
+        first.start()
+        started.wait(5)
+        second.start()
+        first.join(5)
+        second.join(5)
+        self.assertEqual((both, self.built), ([True, False], 1))
+        self.assertEqual(len(load_attempts(result_path(self.results, URL), URL)), 1)
 
     def test_a_record_of_another_pr_is_refused(self) -> None:
         self.outcomes = [SECONDS]

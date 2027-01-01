@@ -53,6 +53,15 @@ def build_slot(folder: Path = STAGING_ROOT, slots: int = MAX_BUILDS) -> Iterator
         time.sleep(1)
 
 
+@contextlib.contextmanager
+def _one_at_a_time(name: str) -> Iterator[None]:
+    """Wait until no other process is building the same PR, so that no attempt is lost."""
+    STAGING_ROOT.mkdir(mode=0o700, exist_ok=True)
+    with open(STAGING_ROOT / f"building-{name}.lock", "w") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
+
+
 def inputs_fingerprint(plan: BuildPlan, versions: Versions) -> str:
     """SHA-256 of everything that decides the build and the import check."""
     canonical = json.dumps({
@@ -99,28 +108,29 @@ def check_build(
 ) -> Tuple[Attempt, bool]:
     """Build one PR unless its last attempt had the same inputs. Returns it, and if it is new."""
     path, fingerprint = result_path(results, url), inputs_fingerprint(plan, versions)
-    attempts = load_attempts(path, url)
-    if attempts and attempts[-1]["inputs_sha256"] == fingerprint:
-        if attempts[-1]["state"] == BUILT or not retry_failed:
-            return attempts[-1], False
-    with build_slot():
-        now = datetime.datetime.now(datetime.timezone.utc)
-        attempt: Attempt = {
-            "started_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "inputs_sha256": fingerprint,
-            "before": versions.before, "after": versions.after,
-            "python_image": plan.recipe.python_image, "imports": list(plan.imports),
-        }
-        try:
-            attempt.update(state=BUILT, build_seconds=builder(plan, versions))
-        except BuildFailure as error:
-            attempt.update(state=FAILED, stage=error.stage, cause=error.detail[-1500:],
-                           build_seconds=error.seconds)
-        except SandboxError as error:
-            attempt.update(state=FAILED, stage="sandbox", cause=str(error)[-1500:],
-                           build_seconds={})
-    write(path, json.dumps(
-        {"format": RECORD_FORMAT, "pr": url, "attempts": [*attempts, attempt]}, indent=2) + "\n")
-    return attempt, True
+    with _one_at_a_time(path.stem):
+        attempts = load_attempts(path, url)
+        if attempts and attempts[-1]["inputs_sha256"] == fingerprint:
+            if attempts[-1]["state"] == BUILT or not retry_failed:
+                return attempts[-1], False
+        with build_slot():
+            now = datetime.datetime.now(datetime.timezone.utc)
+            attempt: Attempt = {
+                "started_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "inputs_sha256": fingerprint,
+                "before": versions.before, "after": versions.after,
+                "python_image": plan.recipe.python_image, "imports": list(plan.imports),
+            }
+            try:
+                attempt.update(state=BUILT, build_seconds=builder(plan, versions))
+            except BuildFailure as error:
+                attempt.update(state=FAILED, stage=error.stage, cause=error.detail[-1500:],
+                               build_seconds=error.seconds)
+            except SandboxError as error:
+                attempt.update(state=FAILED, stage="sandbox", cause=str(error)[-1500:],
+                               build_seconds={})
+        write(path, json.dumps(
+            {"format": RECORD_FORMAT, "pr": url, "attempts": [*attempts, attempt]}, indent=2) + "\n")
+        return attempt, True
 
 
 def run_builds(
