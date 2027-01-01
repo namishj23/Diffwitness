@@ -515,6 +515,75 @@ A 200 response only shows that the page exists. It does not verify the claim.
 - **The scorer's example:** the user works out v2 p.5's small example on paper, before seeing the
   scorer's output. This is a manual check, not code.
 
+## D35. Gate 1 passed
+
+- Date: 2027-01-01. Source: the user, in chat: "Yes, Codex passed it". PR #7 is merged as `925b1ea`.
+- Codex's review itself is not stored in the repository.
+
+## D36. The paid model is Claude Haiku 5.5, and how spending is capped
+
+- Date: 2027-01-01. Source: the user chose the model. v2 p.5 says the baseline and the finished tool use
+  the same one. The rest are Claude Code's choices within v2 p.3.
+- **Prices, read on 2027-01-01** from https://platform.claude.com/docs/en/about-claude/pricing, per
+  million tokens: $0.10 in and $0.50 out for prompts up to 100,000 tokens. **Above that, $0.50 and $2.50
+  for the whole request.** v2 p.8 does not mention the higher price. Cache writes cost 1.25 or 2 times the
+  input price and cache reads 0.1 times.
+- **Rupees:** the cap counts ₹100 to the dollar. No reliable rate for the day was found (sources gave
+  about 86 to 96), so this rounds up and the cap stops early, not late. Taxes are not included.
+- **The cap:** before each call, the code sets aside the most that call could cost. If that would pass
+  ₹2,000 for the whole project, the call is not made and the run stops with its state saved. The cap can
+  be lowered by a caller, but not raised.
+- **The log:** every call is written down before it is sent and again when it ends. A call that never
+  reported its end counts at its full possible cost.
+- **The cache:** replies are stored by request and run number, so a crashed run does not pay twice and
+  repeat runs stay independent.
+- **SDK:** the official `anthropic` package, which needs Python 3.10 or later. The project now runs on
+  Python 3.12 through `uv`, with locked versions. `bench/` and `sandbox/` still use only the standard
+  library.
+
+## D37. Scoring rules
+
+- Date: 2027-01-01. Source: v2 p.5 and p.7, spec p.4, and the benchmark paper (arXiv 2610.35223v1,
+  section V-A2), which defines the four counts the same way. Written before the code, as D34 asks.
+- The positive class is "this PR caused a regression". A reviewer either flags a PR or does not.
+  - True positive: a regression PR that was flagged. False negative: one that was not.
+  - False positive: a clean PR that was flagged. True negative: one that was not.
+- Precision = TP / (TP + FP). Recall = TP / (TP + FN). F1 = 2TP / (2TP + FP + FN).
+- A value whose bottom line is zero is **undefined**, not 0 and not 1. With no flags, precision is
+  undefined.
+- **No usable answer** (a refusal, a cut-off or malformed reply, or a PR too large to send) counts as not
+  flagged, because a silent tool flags nothing. The number of such PRs is always reported beside the
+  score. The paper counted another tool's failures as wrong predictions, which is stricter.
+- **Missing PRs:** a run that lacks a result for any PR in the set, or has an unknown or repeated one, is
+  refused. It is never scored as if complete.
+- **Repeated runs** are scored one by one. The report gives each score and the lowest and highest. Runs
+  are never merged by majority vote.
+- **Ranges** are 95% Wilson ranges. They reproduce v2's own figures (p.5 and p.7).
+- Labels are joined to the answers only in the scorer, after every answer is saved.
+
+## D38. The baseline, and why it is not the published one
+
+- Date: 2027-01-01. Source: v2 p.3 and p.5.
+- One prompt per PR, no test running. It is given the title, description and diff. The two commit IDs are
+  among the five permitted fields, but a model cannot open them, so they are not put in the prompt.
+- The prompt is fixed before the first paid call and is not tuned on the results.
+- **Three runs** on the tuning PRs, to see how much the answers move.
+- **Not a like-for-like comparison:** the paper's single-prompt baseline also received the PR's comments
+  (section V-A1). v2 p.2 says at least five of those state the answer. Ours never sees them.
+- The five fields are passed as they are. A description can contain links, and a diff can contain a PR
+  number in a file name (for example `news/6178.vendor.rst`).
+
+## D39. Which PRs count as buildable
+
+- Date: 2027-01-01. Source: v2 p.3 and p.5.
+- A PR builds if the shared environment and both versions build (as in D29), and the before version can
+  import the project and pytest inside the sandbox.
+- **Nothing is checked on the after version beyond its build.** A PR that broke an import would otherwise
+  be dropped for the very fault the tool should find.
+- No project test is run on any final-test PR, and recipes are written without seeing labels.
+- The 20 PRs from milestone 1 keep their results. They are not built again.
+- At most 30 minutes goes into fixing any one PR. Failures are published with a named cause.
+
 ## Open questions (as of 2027-01-01)
 
 1. **Python package name:** undecided, pending the user's approval (D1, D16, D23).

@@ -6,12 +6,8 @@ Source: Roadmap v2 (28 December 2026). It takes precedence over the 26 December 
 Status on 2027-01-01:
 - The planning documents are aligned with Roadmap v2, except that Claude Code now writes all code and
   tests, including the parts v2 marks HAND (DECISIONS.md D33).
-- All eight sessions of milestone 1 are done. Sessions 1 to 5, 7 and 8 are merged (PRs #2 to #5), and
-  so are the corrections to PR #5 (PR #6). Session 6, the verdict rules, is in PR #7, which is open.
-- Gate 1: every condition is met and the full suite passes. The gate is **not recorded as passed**,
-  because that decision is Codex's (v2 p.9). Milestone 2 has not started.
-- The code so far is the benchmark tooling in `bench/`, the container runner and paired runs in
-  `sandbox/`, and the verdict rules in `verdict.py`. There is no reviewer code yet.
+- **Milestone 1 is done.** All eight sessions are merged (PRs #2 to #7), and Gate 1 passed (D35).
+- **Milestone 2 is in progress** on branch `milestone-2/scorer-and-baseline`.
 
 ## Milestones (summary)
 
@@ -21,8 +17,8 @@ the one before it passes its gate (v2 p.1).
 
 | # | Milestone | Hours | Gate to pass (v2 p.1 summary) | Claude Code model and effort | Status |
 |---|-----------|-------|-------------------------------|------------------------------|--------|
-| 1 | Two-version runner | 16 | 14 of 20 PRs build on both versions, one known regression reproduced, sandbox tests pass | per session, see below | sessions done; Gate 1 waits for Codex's decision |
-| 2 | Scorer and baseline | 18 | Baseline scored on the tuning PRs with cost logged; buildable final-test PRs counted | Opus 5.6, high | not started |
+| 1 | Two-version runner | 16 | 14 of 20 PRs build on both versions, one known regression reproduced, sandbox tests pass | per session, see below | done; Gate 1 passed on 2027-01-01 |
+| 2 | Scorer and baseline | 18 | Baseline scored on the tuning PRs with cost logged; buildable final-test PRs counted | Opus 5.6, high | in progress |
 | 3 | Test-writing agent | 26 | 60% of tuning PRs get a test that runs and reaches a changed line | Opus 5.6, high | not started |
 | 4 | Filters and declared check | 18 | Precision 0.65 and recall 0.40 on the tuning PRs | Opus 5.6, high | not started |
 | 5 | Frozen benchmark | 14 | Raw results committed with the config hash that produced them | Sonnet 5.6, medium | not started |
@@ -32,15 +28,13 @@ the one before it passes its gate (v2 p.1).
 
 Milestones 2 to 7 stay at this summary level until they are planned.
 
-Before the scorer is built in milestone 2, the user works out its small example on paper (v2 p.5,
-DECISIONS.md D34).
 
 ## Milestone 1: Two-version runner
 
 - **Goal:** run one test against two versions of a project, safely, and show that enough of
   the benchmark builds on the user's Mac (v2 p.4).
 - **Estimate:** 16 hours, as 8 sessions of about 2 hours. This estimate is unverified.
-- **Status:** all eight sessions are done. Gate 1 waits for Codex's decision.
+- **Status:** done. Gate 1 passed on 2027-01-01 (DECISIONS.md D35).
 
 ### Sessions
 
@@ -51,7 +45,7 @@ DECISIONS.md D34).
 | 3 | Old version | Build one tuning PR at its before commit and run one test. Install packages as they were on the PR's merge date, using uv with `--exclude-newer`. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
 | 4 | New version | Do the same at the after commit, with the same Python and the same package versions. If the PR changes its own dependencies, record that. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
 | 5 | Results | Run each test three times per version. Record pass, fail, error or timeout, and save the output. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
-| 6 | Verdict rules (**HAND** in v2) | The function and its tests, following v2's definition (see below). The user wrote the first version; Claude Code completed the tests (D33). | Opus 5.6, high | done, in PR #7 (open) |
+| 6 | Verdict rules (**HAND** in v2) | The function and its tests, following v2's definition (see below). The user wrote the first version; Claude Code completed the tests (D33). | Opus 5.6, high | done, merged in PR #7 |
 | 7 | Run the 20 | Run all 20 overnight, with resume. Give every failure a named cause. Spend at most 30 minutes fixing any one PR. | Sonnet 5.6, medium | done, merged in PR #5 (ran on Opus 5.6) |
 | 8 | Gate | Pick one regression PR from the 20, find the project's own fix, and take the test from it. That test should pass on old and fail on new. Run the full suite and record the counts. | Sonnet 5.6, high | done, merged in PR #5 (ran on Opus 5.6) |
 |   | **Total** | **8 sessions, about 2 h each: 16 h (unverified)** | | |
@@ -265,8 +259,7 @@ has its own record beside it.
 
 ### Gate 1
 
-Status on 2027-01-01: **every condition is met; waiting for Codex's decision** (v2 p.9). Claude Code
-recommends a pass, but wrote most of this code and does not pass its own gate.
+**Passed on 2027-01-01**, by Codex's decision (v2 p.9), as reported by the user (DECISIONS.md D35).
 
 **Full suite, 2027-01-01, at commit `7a671b4`:** 151 test methods run, 151 passed, 0 failed, 0 errors, 0
 skipped. Command: `python3 -m unittest discover -v`, in one run with Docker. That includes 16 sandbox
@@ -318,6 +311,32 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 - **Architecture:** the host is arm64. In the sample, 18 of 20 PRs build and run on it, and neither
   failure is caused by ARM (DECISIONS.md D4). The other 134 PRs have not been tried.
 
+## Milestone 2: Scorer and baseline
+
+- **Goal:** measure what one prompt achieves on the tuning PRs, with a scorer that is known to be right,
+  and count how many PRs can be built (v2 p.5).
+- **Estimate:** 18 hours of the user's time (unverified). Claude Code: Opus 5.6, high.
+
+| # | Work (v2 p.5) | Status |
+|---|---------------|--------|
+| 1 | Spending cap, reply cache and call log, before the first paid call (D36) | in progress |
+| 2 | Build all 154 PRs on both versions, without using labels. Publish the failures with causes (D39) | in progress |
+| 3 | Scorer, checked against a small example the user works out on paper (D37) | in progress |
+| 4 | Baseline on the 40 tuning PRs: one prompt, no test running, three runs (D38) | waits for 1, 3 and an API key |
+| 5 | Re-plan the remaining hours | not started |
+
+### Gate 2 (v2 p.5)
+
+| Condition | Measured |
+|-----------|----------|
+| The baseline is scored on the tuning PRs with cost logged. | not yet |
+| The scorer matches the hand-worked example. | not yet |
+| The number of buildable final-test PRs is written down. | not yet |
+
+Also at the gate: run the full test suite and record the counts (v2 p.3). Re-plan the remaining hours.
+
+Be ready to explain: one false positive and one false negative from the results (v2 p.5).
+
 ## Session log
 
 | Date | Session | Branch | PR | Result |
@@ -331,4 +350,4 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 | 2026-12-30 | Milestone 1, sessions 6 to 8: evaluation, regression and gate evidence | `milestone-1/sessions-6-8-gate` | #5, merged 2026-12-30 | 18 of 20 PRs build on both versions; one regression reproduced; 134 tests pass. Session 6 waits for the user. |
 | 2026-12-30 | Corrections to PR #5: result reuse and test folders (not a milestone session) | `milestone-1/result-reuse-corrections` | #6, merged 2026-12-30 | 18 results reclassified, none changed; 139 tests pass. Session 6 still waits for the user. |
 | 2026-12-31 | Milestone 1, session 6: verdict review and gate check | `milestone-1/session-6-verdict` | none yet: the brief asks for one PR once the review passes | Verdict function reviewed and correct. Its tests are not collected by unittest; the user corrects them. Evidence checked; saved records are no longer overwritten; 143 tests pass and 1 file cannot be loaded. Gate 1 not passed. |
-| 2027-01-01 | Milestone 1, session 6: verdict tests, coding ownership and gate evidence | `milestone-1/session-6-verdict` | #7, open | Claude Code now writes all code (D33). Code that decides results gets an independent check (D34). Verdict tests run under unittest; 151 tests pass. Every Gate 1 condition is met; Codex decides. |
+| 2027-01-01 | Milestone 1, session 6: verdict tests, coding ownership and gate evidence | `milestone-1/session-6-verdict` | #7, merged 2027-01-01 | Claude Code now writes all code (D33). Code that decides results gets an independent check (D34). Verdict tests run under unittest; 151 tests pass. Every Gate 1 condition is met; Codex decides. |
