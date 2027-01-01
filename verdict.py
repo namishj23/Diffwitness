@@ -18,6 +18,11 @@ class Verdict(Enum):
 def decide(old: Sequence[Status], new: Sequence[Status]) -> Verdict:
     """Compare one test's runs on the old code with its runs on the new code."""
 
+    # A caller's mistake, not evidence: as Invalid, it would hide real regressions.
+    for status in (*old, *new):
+        if not isinstance(status, Status):
+            raise TypeError(f"expected Status values, got {status!r:.80}")
+
     # 1. Too few or too many runs: the evidence is incomplete.
     if len(old) != RUNS_PER_VERSION or len(new) != RUNS_PER_VERSION:
         return Verdict.INVALID

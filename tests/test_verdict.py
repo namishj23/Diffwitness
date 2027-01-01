@@ -78,6 +78,19 @@ class RecordedStatusesTest(unittest.TestCase):
                 pair = PairedRecord.from_json(PairedRecord(version(BEFORE), after, 1.0).to_json())
                 self.assertIs(decide(pair.before.statuses, pair.after.statuses), verdict)
 
+    def test_anything_but_a_status_is_refused_not_called_invalid(self) -> None:
+        """evaluation.json stores plain words. As Invalid, they would hide real regressions."""
+        good = version(BEFORE)
+        cases = {
+            "saved words, both sides": (["pass"] * 3, ["fail"] * 3),
+            "saved words, new side": (good.statuses, ["fail"] * 3),
+            "whole runs": (good.runs, good.runs),
+            "wrong type and wrong count": (["pass"], good.statuses),
+        }
+        for name, (old, new) in cases.items():
+            with self.subTest(name), self.assertRaisesRegex(TypeError, "expected Status values"):
+                decide(old, new)  # type: ignore[arg-type]
+
     def test_the_reproduced_regression_is_changed_and_its_fix_undoes_it(self) -> None:
         names = ("regression-sympy-sympy-19425.json", "regression-sympy-sympy-19425-fixed.json")
         pr, fixed = (PairedRecord.from_json((RESULTS / x).read_text("utf-8")) for x in names)
