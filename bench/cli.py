@@ -30,7 +30,7 @@ from bench.identity import (
     identities_to_json,
     resolve,
 )
-from bench.pairs import PairError, result_path, run_planned_pair, run_regression
+from bench.pairs import PairError, result_path, run_planned_pair, run_regression, unused_path
 from bench.recipes import REGRESSION
 from bench.regbench import DatasetError, Label, load_prs, verify_checkout
 from bench.split import (
@@ -127,7 +127,7 @@ def _split(args: argparse.Namespace) -> int:
 def _pair(args: argparse.Namespace) -> int:
     verify_checkout(args.orion)
     record = run_planned_pair(args.orion, args.split, args.pr)
-    path = result_path(args.results, args.pr)
+    path = unused_path(result_path(args.results, args.pr))
     write_atomically(path, record.to_json())
     print(f"built: environment {record.environment_build_seconds} s, before "
           f"{record.before.build_seconds} s, after {record.after.build_seconds} s")
@@ -144,7 +144,9 @@ def _regression(args: argparse.Namespace) -> int:
     pr, fixed = run_regression(args.orion, args.split, REGRESSION)
     stem = f"regression-{result_path(args.results, REGRESSION.pr).stem}"
     for record, suffix in ((pr, ""), (fixed, "-fixed")):
-        write_atomically(args.results / f"{stem}{suffix}.json", record.to_json())
+        path = unused_path(args.results / f"{stem}{suffix}.json")
+        write_atomically(path, record.to_json())
+        print(f"wrote {path}")
     print(f"{REGRESSION.pr}\n{REGRESSION.plan.test_id} from fix {REGRESSION.fix_commit}")
     for name, version in (("before", pr.before), ("after", pr.after), ("fixed", fixed.after)):
         runs = ", ".join(f"{r.status.value} {r.seconds} s" for r in version.runs)

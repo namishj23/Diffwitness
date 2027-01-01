@@ -3,6 +3,101 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
+## 2027-01-01: Milestone 1, session 6: verdict tests, coding ownership and gate evidence
+
+Same branch, `milestone-1/session-6-verdict`. Run by Claude Code on Opus 5.6, with three read-only
+subagents. They reviewed the verdict function and tests, the saved evidence, and these documents.
+
+**What it did**
+- Recorded the user's decision that Claude Code writes all code and tests (DECISIONS.md D33).
+- Committed the user's two verdict files unchanged, then converted the tests to unittest and extended
+  them.
+- Counted the Gate 1 numbers again from the saved attempts. Nothing was rebuilt.
+- Confirmed on GitHub that the SymPy test is the project's own. The commit blamed for the regression
+  belongs to the PR: it is in the history of the after commit and not of the before commit.
+
+**Issues hit**
+- The verdict tests could not be loaded at the start: 1 import error, 0 cases run.
+- The first converted version, with the 3 cases the user asked for, still missed 4 wrong versions of the
+  rules. One of them reported PPP / FFP as Changed. Four more cases now catch them.
+- Roadmap v2 added the HAND rule on purpose (p.2). D33 records what is given up by ending it.
+- `decide` silently called plain words Invalid. This was first only reported as a risk, then fixed when
+  the user asked Claude Code to carry out its recommendations.
+- CLAUDE.md also said that Claude Code must not write HAND parts. It was not among the files the brief
+  asked to update, but it was changed too, so that the rules agree.
+
+**What changed**
+- `verdict.py` now refuses anything but `Status` values. No verdict for real input changed.
+- Code that decides results gets an independent check, and the user works out the scorer's example on
+  paper (D34).
+- `tests/test_verdict.py`, a docstring in `sandbox/results.py`, and the five planning documents.
+  `sandbox/runner.py` still mentions the HAND rules: it was left alone because D30 relies on that file
+  not having changed since the results were measured.
+
+**What is done**
+- 151 tests pass, with none skipped. All eight sessions of milestone 1 are done.
+- Every Gate 1 condition is met. Next: the user reviews and merges the PR, and Codex decides the gate.
+  Milestone 2 has not started.
+
+## 2026-12-31: Milestone 1, session 6: review of the user's verdict files
+
+Same branch, `milestone-1/session-6-verdict`. Run by Claude Code on Opus 5.6. The user had now supplied
+`verdict.py` and `tests/test_verdict.py`.
+
+**What it did**
+- Reviewed both files without changing them. The function follows every rule in DECISIONS.md D31 on all
+  116,281 pairs of 0 to 4 outcomes.
+- Gave it the stored results through `VersionRecord.statuses`: 16 of the 18 finished PRs are Same and 2
+  (both SymPy) are Changed. The reproduced regression is Changed.
+- Ran the full suite and rechecked the Gate 1 numbers. Nothing was rebuilt.
+
+**Issues hit**
+- The project's unittest runner cannot load the verdict tests: they import pytest, which is not
+  installed. The full suite now reports 143 passed and 1 error.
+- With pytest installed, unittest would still collect none of them. Under pytest in a temporary
+  environment, since deleted, all 14 cases passed.
+- No case covers three fails before with a mix after. In a copy held in memory, swapping the mixed and
+  baseline rules passed all 14 cases.
+- Two smaller gaps: no case has too many runs before, or too few after.
+
+**What changed**
+- PLAN.md, DECISIONS.md (D31: the two open points are settled) and this file. No code changed.
+
+**What is done**
+- The function's review is done. Session 6 stays pending until the user corrects the tests.
+- Gate 1 is not passed. Next: the user's correction, a full-suite run, one PR, then Codex's decision.
+
+## 2026-12-31: Milestone 1, session 6: verdict files missing, and gate check
+
+Branch `milestone-1/session-6-verdict`, from `main` at `dc80b8b` (PR #6 merged). Run by Claude Code on
+Opus 5.6.
+
+**What it did**
+- Looked for the user's `verdict.py` and `tests/test_verdict.py` in the folder, on every branch and in
+  the Git history. Neither exists there, so nothing was reviewed and no HAND code was written.
+- Recorded the user's verdict rules (DECISIONS.md D31).
+- Checked the stored results: the 20 sampled PRs in order, 18 built on both versions, 2 GraphRAG
+  failures, the SymPy regression, and build times for all 20. All match PLAN.md.
+- Checked every attempt's record against its hash. Nothing was rebuilt.
+
+**Issues hit**
+- The records of 18 first attempts are lost: later attempts overwrote them before they were committed.
+  The previous session's report said that all earlier attempts were kept; only their index entries were.
+- PLAN.md pointed to a Salt record that session 7 had overwritten. The original is in `7a40afa`.
+- Two of the user's rules overlap (D31).
+- pytest is not installed on this Mac. Under `python3 -m unittest` on Python 3.9, a file with only plain
+  `test_` functions reports "Ran 0 tests" and still succeeds.
+
+**What changed**
+- Saved records are never overwritten (D32): `bench/pairs.py`, `bench/evaluate.py`, `bench/cli.py`,
+  `tests/test_evaluate.py`, `tests/test_cli.py`. No result file changed.
+- PLAN.md, DECISIONS.md and this file.
+
+**What is done**
+- 143 tests pass, including the four hostile scripts. Session 6 is pending and Gate 1 is not passed.
+- Next: the user adds the two files, Claude Code reviews them, the full suite runs again, and Codex
+  decides the gate.
+
 ## 2026-12-30: Corrections to PR #5 (not a milestone session)
 
 Branch `milestone-1/result-reuse-corrections`, from `main` at `cabf512`. Run by Claude Code on Opus
@@ -276,6 +371,6 @@ names Sonnet 5.6, high for milestone 1 work.
 9. **Roadmap PDFs:** untracked in the project folder. Whether to commit them is the user's
    decision.
 
-Resolved: the Docker runtime and uv (installed 2026-12-30), the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
+Resolved: who works out the scorer's example (2027-01-01, D34), the verdict tests (2027-01-01), the Docker runtime and uv (installed 2026-12-30), the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
 location (2026-12-30, `external/ORION/`), how the bootstrap files reach `main` (PR #1, merged
 2026-12-29), and the earlier spot check (2026-12-27, DECISIONS.md D6).

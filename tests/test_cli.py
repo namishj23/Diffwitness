@@ -10,8 +10,10 @@ from unittest import mock
 
 from bench.cli import main
 from bench.identity import identities_to_json
+from bench.recipes import PLANS, REGRESSION
 from bench.split import render_json
 from tests.fixtures import SYNTHETIC_REPOSITORIES, identities_for, make_prs, temporary_folder, write_dataset
+from tests.test_evaluate import record_for
 
 
 class CliTest(unittest.TestCase):
@@ -92,6 +94,30 @@ class CliTest(unittest.TestCase):
         code, _, stderr = self.run_main()
         self.assertEqual(code, 3)
         self.assertIn("cannot read identity file", stderr)
+
+
+class SavedRecordsTest(unittest.TestCase):
+    """The commands that run a test keep every record saved earlier. No Docker."""
+
+    def test_a_second_run_keeps_the_first_record(self) -> None:
+        record = record_for(REGRESSION.pr, PLANS[REGRESSION.pr])
+        commands = {
+            ("pair", REGRESSION.pr): ("run_planned_pair", record, 1),
+            ("regression",): ("run_regression", (record, record), 2),
+        }
+        for command, (name, result, files) in commands.items():
+            results = temporary_folder(self)
+            with self.subTest(command[0]), mock.patch("bench.cli.verify_checkout"), \
+                    mock.patch(f"bench.cli.{name}", return_value=result), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main([*command, "--results", str(results)]), 0)
+                first = sorted(results.iterdir())
+                self.assertEqual(len(first), files)
+                for path in first:
+                    path.write_text("first", "utf-8")
+                self.assertEqual(main([*command, "--results", str(results)]), 0)
+                self.assertEqual([path.read_text("utf-8") for path in first], ["first"] * files)
+                self.assertEqual(len(list(results.iterdir())), 2 * files)
 
 
 if __name__ == "__main__":

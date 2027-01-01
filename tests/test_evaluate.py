@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import unittest
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 from unittest import mock
 
 from bench.cli import write_atomically
@@ -14,7 +15,7 @@ from bench.pairs import PairError, Versions, result_path
 from bench.recipes import PLANS, REGRESSION, PairPlan
 from sandbox.client import SandboxError
 from sandbox.project import BuildFailure
-from sandbox.results import AFTER, BEFORE, PairedRecord, Status, read_run, reclassify
+from sandbox.results import AFTER, BEFORE, PairedRecord, Status, _judge, read_run, reclassify
 from tests.fixtures import PROJECT, temporary_folder
 from tests.test_results import ASSERTED, GOOD, RAISED, TOKEN, exited, phase, report, version
 
@@ -43,6 +44,23 @@ def failures_are_errors(evidence: Dict[str, Any]) -> Any:
     """Different classification rules: every failed phase is an error, even an assertion."""
     failed = any(x["outcome"] != "passed" for x in evidence["phases"])
     return (Status.ERROR, "new rules") if failed else (Status.PASS, "")
+
+
+def reworded_rules(evidence: Dict[str, Any]) -> Any:
+    """Different source text, same classification."""
+    return _judge(evidence)
+
+
+def lost_records(results: Path) -> List[Tuple[int, int]]:
+    """Draw order and number of each attempt whose record file no longer holds its record."""
+    lost = []
+    for entry in json.loads((results / INDEX_NAME).read_text("utf-8"))["prs"]:
+        for number, attempt in enumerate(entry["attempts"], start=1):
+            if "record" in attempt:
+                saved = (results / attempt["record"]).read_bytes()
+                if hashlib.sha256(saved).hexdigest() != attempt["record_sha256"]:
+                    lost.append((entry["draw_order"], number))
+    return lost
 
 
 class EvaluateTest(unittest.TestCase):
@@ -143,11 +161,33 @@ class EvaluateTest(unittest.TestCase):
             self.assertEqual(again["statuses"]["after"], ["error"] * 3)
             self.assertEqual(again["started_utc"], first["started_utc"])  # same measurement
             self.assertNotEqual(again["classification_sha256"], first["classification_sha256"])
-            saved = PairedRecord.from_json(result_path(self.results, self.urls[0]).read_text("utf-8"))
+            saved = PairedRecord.from_json((self.results / again["record"]).read_text("utf-8"))
             self.assertEqual(saved.after.statuses, [Status.ERROR] * 3)
             self.assertEqual([r.seconds for r in saved.after.runs], [1.25] * 3)
             self.run_evaluation()
             self.assertEqual(len(self.index()["prs"][0]["attempts"]), 2)  # now current: resumed
+
+    def test_new_attempts_never_overwrite_an_earlier_record(self) -> None:
+        self.after = Status.FAIL
+        self.run_evaluation(only=[1])
+        with mock.patch("sandbox.results._judge", failures_are_errors):
+            self.run_evaluation(only=[1])  # reclassified, with another outcome
+        self.after = Status.PASS
+        with mock.patch("sandbox.project.UV_IMAGE", "another uv"):
+            self.run_evaluation(only=[1])  # changed inputs, so run again
+        self.assertEqual(self.ran, self.urls[:1])
+        attempts = self.index()["prs"][0]["attempts"]
+        self.assertEqual(len({attempt["record"] for attempt in attempts}), 3)
+        self.assertEqual(lost_records(self.results), [])
+
+    def test_an_unchanged_record_is_not_saved_twice(self) -> None:
+        self.run_evaluation(only=[1])
+        with mock.patch("sandbox.results._judge", reworded_rules):
+            self.run_evaluation(only=[1])
+        first, again = self.index()["prs"][0]["attempts"]
+        self.assertNotEqual(first["classification_sha256"], again["classification_sha256"])
+        self.assertEqual(first["record"], again["record"])
+        self.assertEqual(len(list(self.results.glob("*.json"))), 2)  # the index and one record
 
     def test_results_without_enough_evidence_are_run_again(self) -> None:
         self.run_evaluation(only=[1])
@@ -213,6 +253,11 @@ class SavedResultsTest(unittest.TestCase):
                 self.assertEqual(reclassify(record), record)
                 checked += 1
         self.assertEqual(checked, 20)  # 18 sampled PRs and 2 regression records
+
+    def test_only_the_known_first_attempts_have_lost_their_records(self) -> None:
+        """The first pass's records were overwritten before they were committed (D32)."""
+        finished = [number for number in range(1, 21) if number not in (11, 20)]
+        self.assertEqual(lost_records(RESULTS), [(number, 1) for number in finished])
 
 
 if __name__ == "__main__":

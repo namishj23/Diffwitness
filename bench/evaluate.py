@@ -18,7 +18,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from bench.pairs import PairError, Versions, load_versions, require_tuning, result_path
+from bench.pairs import (
+    PairError,
+    Versions,
+    load_versions,
+    require_tuning,
+    result_path,
+    unused_path,
+)
 from bench.recipes import FAILURE_CAUSES, PAIR_NOTES, PLANS, PairPlan
 from sandbox.client import SandboxError
 from sandbox.project import HARNESS, BuildFailure, build_files, run_pair
@@ -140,13 +147,13 @@ def load_index(path: Path, urls: List[str]) -> Dict[str, List[Attempt]]:
 
 
 def saved_record(
-    attempts: List[Attempt], fingerprint: str, record_file: Path, url: str, versions: Versions
+    attempts: List[Attempt], fingerprint: str, results: Path, url: str, versions: Versions
 ) -> Optional[PairedRecord]:
     """The last attempt's record, if it had the same inputs and its file is intact."""
     if not attempts or attempts[-1].get("inputs_sha256") != fingerprint:
         return None
     try:
-        text = record_file.read_text("utf-8")
+        text = (results / attempts[-1].get("record", "")).read_text("utf-8")
         record = PairedRecord.from_json(text)
     except (OSError, RecordError):
         return None
@@ -197,11 +204,18 @@ def evaluate(
         }, indent=2) + "\n")
 
     def keep(url: str, attempt: Attempt, record: Optional[PairedRecord]) -> None:
-        """Add an attempt to the history and save it, with its record if there is one."""
+        """Add an attempt to the history and save it, with its record if there is one.
+
+        A record never replaces an earlier attempt's file. If it is identical to the last
+        attempt's, both attempts name the same file.
+        """
         with lock:
             if record is not None:
-                path, text = result_path(results, url), record.to_json()
-                write(path, text)
+                text = record.to_json()
+                path = results / (attempts[url][-1].get("record", "") if attempts[url] else "")
+                if not path.is_file() or path.read_bytes() != text.encode():
+                    path = unused_path(result_path(results, url))
+                    write(path, text)
                 attempt["record"] = path.name
                 attempt["record_sha256"] = hashlib.sha256(text.encode()).hexdigest()
             attempts[url].append(attempt)
@@ -215,7 +229,7 @@ def evaluate(
         if earlier and earlier[-1].get("state") == FAILED:  # no output, so nothing to classify
             same = earlier[-1].get("inputs_sha256") == fingerprint
             return "resumed" if same and not retry_failed else ""
-        record = saved_record(earlier, fingerprint, result_path(results, url), url, versions)
+        record = saved_record(earlier, fingerprint, results, url, versions)
         if record is None:
             return ""
         if earlier[-1].get("classification_sha256") == classification_sha256():

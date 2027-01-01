@@ -1,8 +1,7 @@
 """Records of repeated runs of one test on two versions of a project.
 
-This module records what happened. It gives no verdict: comparing the outcomes is the user's
-HAND part (milestone 1, session 6). Status uses the names from the spec (p.3), so that the
-verdict function can take VersionRecord.statuses directly.
+This module records what happened. It gives no verdict: verdict.py compares the outcomes, and
+takes VersionRecord.statuses directly. Status uses the names from the spec (p.3).
 """
 
 from __future__ import annotations
