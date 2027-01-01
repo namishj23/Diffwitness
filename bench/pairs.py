@@ -10,7 +10,7 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Tuple
+from typing import Any, Dict, Tuple
 
 from bench.recipes import PLANS, RegressionPlan
 from bench.regbench import DATASET_DIRECTORY, LABEL_BY_FOLDER, DatasetError, parse_pr_url
@@ -43,20 +43,25 @@ def require_tuning(split_file: Path, url: str) -> None:
         raise PairError(f"not a tuning PR, so it must not be run yet: {url}")
 
 
-def load_versions(orion_dir: Path, url: str) -> Versions:
-    """Read the before commit, after commit and merge date of one PR from ORION."""
+def load_record(orion_dir: Path, url: str) -> Dict[str, Any]:
+    """One PR's whole ORION record. Callers must pick fields: it also holds later comments."""
     _, _, number = parse_pr_url(url)
     for side in sorted(LABEL_BY_FOLDER):
         for path in sorted((orion_dir / DATASET_DIRECTORY / side).glob(f"*/pr_{number}.json")):
             record = json.loads(path.read_text("utf-8"))
-            if record.get("url") != url:
-                continue
-            before, after = str(record.get("pre_commit")), str(record.get("post_commit"))
-            merged = _MERGED.match(str(record.get("merged_at")))
-            if not _COMMIT.match(before) or not _COMMIT.match(after) or merged is None:
-                raise DatasetError(f"bad commit IDs or merge date for {url}")
-            return Versions(before, after, merged[1] + "Z")
+            if record.get("url") == url:
+                return dict(record)
     raise DatasetError(f"PR not found in the ORION download: {url}")
+
+
+def load_versions(orion_dir: Path, url: str) -> Versions:
+    """Read the before commit, after commit and merge date of one PR from ORION."""
+    record = load_record(orion_dir, url)
+    before, after = str(record.get("pre_commit")), str(record.get("post_commit"))
+    merged = _MERGED.match(str(record.get("merged_at")))
+    if not _COMMIT.match(before) or not _COMMIT.match(after) or merged is None:
+        raise DatasetError(f"bad commit IDs or merge date for {url}")
+    return Versions(before, after, merged[1] + "Z")
 
 
 def result_path(results_dir: Path, url: str) -> Path:

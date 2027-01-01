@@ -8,9 +8,12 @@
     python3 -m bench regression             # run the known regression's test (Docker)
     python3 -m bench builds [PR_URL ...]    # check which planned PRs build (Docker)
     python3 -m bench builds --summary       # write the list of all 154 PRs and their state
+    uv run python -m bench baseline         # ask the model about the 40 tuning PRs (costs money)
+    uv run python -m bench baseline --dry-run   # show what it could cost, and send nothing
+    python3 -m bench score                  # score the saved baseline answers (free)
 
 Exit codes: 0 success, 1 --check found a difference, 2 usage error, 3 bad input data,
-4 no exact split exists (stop for the user's decision, rule 3).
+4 no exact split exists (stop for the user's decision, rule 3), 5 paid calls stopped early.
 """
 
 from __future__ import annotations
@@ -36,6 +39,7 @@ from bench.identity import (
 from bench.pairs import PairError, result_path, run_planned_pair, run_regression, unused_path
 from bench.recipes import FAILURE_CAUSES, REGRESSION
 from bench.regbench import DatasetError, Label, load_prs, verify_checkout
+from bench.score import ScoreError
 from bench.split import (
     FINAL,
     SEED,
@@ -55,8 +59,11 @@ DEFAULT_SPLIT = Path("bench/data/split.json")
 DEFAULT_RESULTS = Path("bench/results/milestone1")
 DEFAULT_BUILDS = Path("bench/results/milestone2/builds")
 BUILD_SUMMARY = "builds.json"  # beside the folder of build records
+DEFAULT_CALLS = Path("bench/results/model-calls")  # one log for the whole project, so one cap
+DEFAULT_ANSWERS = Path("bench/results/milestone2/baseline.json")
+DEFAULT_SCORE = Path("bench/results/milestone2/baseline-score.json")
 
-EXIT_OK, EXIT_DIFFERS, EXIT_BAD_INPUT, EXIT_INFEASIBLE = 0, 1, 3, 4
+EXIT_OK, EXIT_DIFFERS, EXIT_BAD_INPUT, EXIT_INFEASIBLE, EXIT_STOPPED = 0, 1, 3, 4, 5
 
 
 def write_atomically(path: Path, text: str) -> None:
@@ -180,6 +187,47 @@ def _builds(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _baseline(args: argparse.Namespace) -> int:
+    # Imported here because only this command needs the SDK, and with it a newer Python.
+    from bench.baseline import most_it_could_cost_in_all, run_baseline
+    from reviewer.model import CallLogError, ModelCallError, ModelClient, SpendingCapReached
+
+    verify_checkout(args.orion)
+    if args.dry_run:
+        calls, rupees = most_it_could_cost_in_all(args.orion, args.split, args.runs)
+        print(f"{calls} calls that could cost at most {rupees:.2f} rupees together; nothing was sent")
+        return EXIT_OK
+    try:
+        with ModelClient(args.calls) as model:
+            before = model.spent_rupees
+            try:
+                run_baseline(args.orion, args.split, args.out, model, write_atomically, args.runs)
+            finally:
+                print(f"spent now {model.spent_rupees - before:.2f} rupees, in the whole project "
+                      f"{model.spent_rupees:.2f} of {model.cap_rupees:.0f}")
+    except (CallLogError, ModelCallError, SpendingCapReached) as error:
+        print(f"stopped: {type(error).__name__}: {error}\nThe replies so far are saved. Run the "
+              "same command again to continue.", file=sys.stderr)
+        return EXIT_STOPPED
+    print(f"wrote {args.out}")
+    return EXIT_OK
+
+
+def _score(args: argparse.Namespace) -> int:
+    from bench.baseline import score_baseline
+
+    result = score_baseline(args.answers, args.split, DEFAULT_BUILDS.parent / BUILD_SUMMARY)
+    write_atomically(args.out, json.dumps(result, indent=2) + "\n")
+    for name in ("all_tuning_prs", "tuning_prs_that_build"):
+        for run in result.get(name, {"runs": []})["runs"]:
+            values = " ".join(f"{key}={'undefined' if run[key] is None else format(run[key], '.3f')}"
+                              for key in ("precision", "recall", "f1"))
+            print(f"{name} run {run['run']}: TP={run['true_positives']} FP={run['false_positives']} "
+                  f"FN={run['false_negatives']} TN={run['true_negatives']} {values}")
+    print(f"wrote {args.out}")
+    return EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python3 -m bench", description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -236,6 +284,21 @@ def build_parser() -> argparse.ArgumentParser:
     builds_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
     builds_cmd.add_argument("--results", type=Path, default=DEFAULT_BUILDS)
     builds_cmd.set_defaults(handler=_builds)
+
+    baseline_cmd = commands.add_parser("baseline", help="run the single-prompt baseline (paid)")
+    baseline_cmd.add_argument("--dry-run", action="store_true", help="send nothing; show the cost")
+    baseline_cmd.add_argument("--runs", type=int, choices=range(1, 4), default=3)
+    baseline_cmd.add_argument("--orion", type=Path, default=DEFAULT_ORION)
+    baseline_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
+    baseline_cmd.add_argument("--calls", type=Path, default=DEFAULT_CALLS)
+    baseline_cmd.add_argument("--out", type=Path, default=DEFAULT_ANSWERS)
+    baseline_cmd.set_defaults(handler=_baseline)
+
+    score_cmd = commands.add_parser("score", help="score the saved baseline answers")
+    score_cmd.add_argument("--answers", type=Path, default=DEFAULT_ANSWERS)
+    score_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
+    score_cmd.add_argument("--out", type=Path, default=DEFAULT_SCORE)
+    score_cmd.set_defaults(handler=_score)
     return parser
 
 
@@ -246,7 +309,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except InfeasibleSplitError as error:
         print(f"no exact split: {error}", file=sys.stderr)
         return EXIT_INFEASIBLE
-    except (DatasetError, IdentityError, SplitError, PairError, RecordError, SandboxError) as error:
+    except (DatasetError, IdentityError, SplitError, PairError, RecordError, SandboxError,
+            ScoreError) as error:
         print(f"error: {error}", file=sys.stderr)
         return EXIT_BAD_INPUT
 

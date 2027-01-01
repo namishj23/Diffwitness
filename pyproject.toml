@@ -1,0 +1,9 @@
+[project]
+name = "diffwitness"
+version = "0.0.0"
+description = "Reviews Python pull requests by running tests on the code before and after."
+requires-python = ">=3.12,<3.13"
+dependencies = ["anthropic==2.25.0"]
+
+[tool.uv]
+package = false  # run from the repository; packaging belongs to milestone 7
