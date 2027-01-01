@@ -117,23 +117,30 @@ def environment_dockerfile(recipe: Recipe, before: str, cutoff: str) -> str:
 
 
 def version_dockerfile(
-    recipe: Recipe, environment_image: str, commit: str, test_commit: str, test_file: str
+    recipe: Recipe, environment_image: str, commit: str, test_commit: Optional[str] = None,
+    test_file: str = "",
 ) -> str:
     """The shared environment plus the project's source at one commit.
 
-    The test file always comes from test_commit, so both versions run the same test.
+    The test file always comes from test_commit, so both versions run the same test. Without a
+    test_commit, the source stays exactly as it is at the commit.
     """
-    if not _COMMIT.match(commit) or not _COMMIT.match(test_commit):
-        raise SandboxError(f"bad commit: {commit!r} or {test_commit!r}")
-    if not _SAFE.match(test_file) or test_file.startswith(("-", "/")) or ".." in test_file:
-        raise SandboxError(f"bad test file: {test_file!r}")
+    if not _COMMIT.match(commit):
+        raise SandboxError(f"bad commit: {commit!r}")
+    shared_test = ""
+    if test_commit is not None:
+        if not _COMMIT.match(test_commit):
+            raise SandboxError(f"bad commit: {test_commit!r}")
+        if not _SAFE.match(test_file) or test_file.startswith(("-", "/")) or ".." in test_file:
+            raise SandboxError(f"bad test file: {test_file!r}")
+        shared_test = (f"RUN cd {SOURCE} && git fetch -q --depth 1 {recipe.repository} "
+                       f"{test_commit} && git checkout -q {test_commit} -- {test_file}\n")
     install = f"RUN uv pip install -q --no-deps -e {SOURCE}\n" if recipe.install else ""
     return (
         f"FROM {environment_image}\n"
         f"{_fetch(recipe.repository, commit)}"
         f"{_compile(recipe, '/declared.lock')}"
-        f"RUN cd {SOURCE} && git fetch -q --depth 1 {recipe.repository} {test_commit} "
-        f"&& git checkout -q {test_commit} -- {test_file}\n"
+        f"{shared_test}"
         f"{install}"
         + "".join(f"RUN {line}\n" for line in recipe.finish)
     )
@@ -165,6 +172,26 @@ def _timed_build(
             stage, {**seconds, stage: round(time.monotonic() - started, 1)}, str(error)) from error
     finally:
         seconds[stage] = round(time.monotonic() - started, 1)
+
+
+def build_versions(
+    recipe: Recipe, before: str, after: str, cutoff: str
+) -> Tuple[Dict[str, str], Dict[str, float]]:
+    """Build the environment and both versions, and run nothing. Returns images and seconds.
+
+    Raises BuildFailure, which names the stage that failed.
+    """
+    name = "diffwitness-" + recipe.repository.rsplit("/", 1)[1].lower()
+    seconds: Dict[str, float] = {}
+    environment_tag = f"{name}-env:{before[:12]}"
+    images = {ENVIRONMENT: _timed_build(
+        recipe, ENVIRONMENT, environment_dockerfile(recipe, before, cutoff), environment_tag,
+        seconds)}
+    for side, commit in ((BEFORE, before), (AFTER, after)):
+        dockerfile = version_dockerfile(recipe, environment_tag, commit)
+        images[side] = _timed_build(
+            recipe, side, dockerfile, f"{name}:{commit[:12]}-{side}-source", seconds)
+    return images, seconds
 
 
 def _read(image: str, *command: str) -> str:

@@ -6,6 +6,8 @@
     python3 -m bench pair PR_URL            # run one tuning PR's test on both versions (Docker)
     python3 -m bench evaluate               # run or resume the 20 sampled PRs (Docker)
     python3 -m bench regression             # run the known regression's test (Docker)
+    python3 -m bench builds [PR_URL ...]    # check which planned PRs build (Docker)
+    python3 -m bench builds --summary       # write the list of all 154 PRs and their state
 
 Exit codes: 0 success, 1 --check found a difference, 2 usage error, 3 bad input data,
 4 no exact split exists (stop for the user's decision, rule 3).
@@ -22,7 +24,8 @@ import tempfile
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
-from bench.evaluate import evaluate
+from bench.builds import run_builds, summarise
+from bench.evaluate import INDEX_NAME, evaluate
 from bench.identity import (
     IdentityError,
     RepositoryIdentity,
@@ -31,7 +34,7 @@ from bench.identity import (
     resolve,
 )
 from bench.pairs import PairError, result_path, run_planned_pair, run_regression, unused_path
-from bench.recipes import REGRESSION
+from bench.recipes import FAILURE_CAUSES, REGRESSION
 from bench.regbench import DatasetError, Label, load_prs, verify_checkout
 from bench.split import (
     FINAL,
@@ -50,6 +53,8 @@ DEFAULT_ORION = Path("external/ORION")
 DEFAULT_REPOSITORIES = Path("bench/data/repositories.json")
 DEFAULT_SPLIT = Path("bench/data/split.json")
 DEFAULT_RESULTS = Path("bench/results/milestone1")
+DEFAULT_BUILDS = Path("bench/results/milestone2/builds")
+BUILD_SUMMARY = "builds.json"  # beside the folder of build records
 
 EXIT_OK, EXIT_DIFFERS, EXIT_BAD_INPUT, EXIT_INFEASIBLE = 0, 1, 3, 4
 
@@ -162,6 +167,19 @@ def _evaluate(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _builds(args: argparse.Namespace) -> int:
+    verify_checkout(args.orion)
+    if not args.summary:
+        run_builds(args.orion, args.results, write_atomically, args.prs or None,
+                   args.retry_failed)
+        return EXIT_OK
+    summary = summarise(args.split, args.results, DEFAULT_RESULTS / INDEX_NAME, FAILURE_CAUSES)
+    path = args.results.parent / BUILD_SUMMARY
+    write_atomically(path, json.dumps(summary, indent=2) + "\n")
+    print(f"{json.dumps(summary['counts'])}\nwrote {path}")
+    return EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python3 -m bench", description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -209,6 +227,15 @@ def build_parser() -> argparse.ArgumentParser:
     regression_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
     regression_cmd.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
     regression_cmd.set_defaults(handler=_regression)
+
+    builds_cmd = commands.add_parser("builds", help="check which PRs build on both versions")
+    builds_cmd.add_argument("prs", nargs="*", help="PR links (default: every planned PR)")
+    builds_cmd.add_argument("--summary", action="store_true", help="only write the list")
+    builds_cmd.add_argument("--retry-failed", action="store_true")
+    builds_cmd.add_argument("--orion", type=Path, default=DEFAULT_ORION)
+    builds_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
+    builds_cmd.add_argument("--results", type=Path, default=DEFAULT_BUILDS)
+    builds_cmd.set_defaults(handler=_builds)
     return parser
 
 
