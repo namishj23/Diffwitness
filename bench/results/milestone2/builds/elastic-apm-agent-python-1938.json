@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/elastic/apm-agent-python/pull/1938",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:51:58Z",
+      "inputs_sha256": "017f8ac565c0e39c06f082903f1d0e962e3349e8c0dc76ed18251582a31fb7c9",
+      "before": "8ee719b9c562bc3ade3dd4bac761a5157b068552",
+      "after": "1654dd5e83ed160f3dfe457ee7179729a5bd7b43",
+      "python_image": "python:3.10.13-bookworm@sha256:d5b1fbbc00fd3b55620a9314222498bebf09c4bf606425bf464709ed6a79f202",
+      "imports": [
+        "elasticapm"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 14.6,
+        "before": 4.0,
+        "after": 3.3
+      }
+    }
+  ]
+}

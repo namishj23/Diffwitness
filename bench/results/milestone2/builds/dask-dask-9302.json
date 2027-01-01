@@ -1,0 +1,24 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/dask/dask/pull/9302",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:43:05Z",
+      "inputs_sha256": "25a7e0b1e16652f55c981bb24be5617d503614eb851416d8875318c56e6ce846",
+      "before": "c1bc90aa5149d8f515aadd8bcf11712e9ce7cdee",
+      "after": "097decd5f4914d7cd85b3babd6ecdd20a633bf8d",
+      "python_image": "python:3.10.6-bullseye@sha256:3544b58882a63ce7c2ddbc1165c5fcd8b2b86e216aa4e835ed7eb78cbc3eba59",
+      "imports": [
+        "dask",
+        "dask.array",
+        "dask.dataframe"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 31.2,
+        "before": 5.9,
+        "after": 6.0
+      }
+    }
+  ]
+}

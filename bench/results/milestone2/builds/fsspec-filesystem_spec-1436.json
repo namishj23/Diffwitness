@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/fsspec/filesystem_spec/pull/1436",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:45:01Z",
+      "inputs_sha256": "187e5fa60c2110fdde82a634e3c14514fd50ebbe0d86d699bc3687edc2e92a3e",
+      "before": "14a778879b6a68b65031ef86e232b9d88c005bab",
+      "after": "f7b454e544de7f2e5bc8ab737219e34e6282bdb5",
+      "python_image": "python:3.11.6-bookworm@sha256:ba7a7ac30c38e119c4304f98ef0e188f90f4f67a958bb6899da9defb99bfb471",
+      "imports": [
+        "fsspec"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 85.4,
+        "before": 5.2,
+        "after": 6.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/opendatateam/udata/pull/2913",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:52:21Z",
+      "inputs_sha256": "9d6c6b22783a4e6633d1e828898f7ed3c1e81f82e33b012553ac3d44563f5ace",
+      "before": "53d523d9b47f74930cbe88b6d4b7ab350d672be8",
+      "after": "62cc01cdd32c34bbec3646c68c923bb3aeecd4ff",
+      "python_image": "python:3.9.18-bullseye@sha256:20b998afbc8c6bcf586582aac4cde6aaaefa812b2c53369c24ba089ff4a76743",
+      "imports": [
+        "udata",
+        "udata.app"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": "^^^\n#11 ERROR: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate requirements/test.pip /extra.in -o /environment.lock\" did not complete successfully: exit code: 1\n------\n > [resolve 2/2] RUN cd /src && uv pip compile -q --no-header --no-annotate requirements/test.pip /extra.in -o /environment.lock:\n1.191 error: No solution found when resolving dependencies\n1.191   cause: Because celery==4.3.0 has invalid metadata and you require celery==4.3.0, we can conclude that your requirements are unsatisfiable.\n1.191 \n1.191 hint: Metadata for `celery` (v4.3.0) could not be parsed:\n1.191   expected version to start with a number, but no leading ASCII digits were found\n1.191   pytz (>dev)\n1.191         ^^^^\n------\nDockerfile:8\n--------------------\n   6 |     FROM base AS resolve\n   7 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/opendatateam/udata 53d523d9b47f74930cbe88b6d4b7ab350d672be8 && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = 53d523d9b47f74930cbe88b6d4b7ab350d672be8\n   8 | >>> RUN cd /src && uv pip compile -q --no-header --no-annotate requirements/test.pip /extra.in -o /environment.lock\n   9 |     FROM base\n  10 |     COPY --from=resolve /environment.lock /environment.lock\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate requirements/test.pip /extra.in -o /environment.lock\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 8.7
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:53:33Z",
+      "inputs_sha256": "b29f2aa7fc8406acc2d4f8b8d2d1ddb4d26eab1a1349ad846d801680a6a40b85",
+      "before": "53d523d9b47f74930cbe88b6d4b7ab350d672be8",
+      "after": "62cc01cdd32c34bbec3646c68c923bb3aeecd4ff",
+      "python_image": "python:3.9.18-bullseye@sha256:20b998afbc8c6bcf586582aac4cde6aaaefa812b2c53369c24ba089ff4a76743",
+      "imports": [
+        "udata",
+        "udata.app"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 85.8,
+        "before": 4.6,
+        "after": 5.9
+      }
+    }
+  ]
+}

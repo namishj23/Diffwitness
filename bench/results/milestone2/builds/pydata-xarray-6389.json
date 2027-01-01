@@ -1,0 +1,38 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/pydata/xarray/pull/6389",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:57:52Z",
+      "inputs_sha256": "0b0f7333aec2d833dbd6b3df3aa50f7506838c992eb9f9e82d0042ccc2aae6e2",
+      "before": "511d36cd0a77a9dac49cb36c05484a0eb7013e79",
+      "after": "c604ee1fe852d51560100df6af79b4c28660f6b5",
+      "python_image": "python:3.9.11-bullseye@sha256:cf839089496f13ab2d1ff0fe20d18ef8238442887f2a1098689cc6ca372ed611",
+      "imports": [
+        "xarray"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": "ip freeze -q > /installed.txt:\n2.905            File \"/tmp/.tmpAwGtuu/sdists-v11/pypi/llvmlite/0.36.0/09waI3NRpfQ-wCNC/src/ffi/build.py\", line 220, in <module>\n2.905              main()\n2.905            File \"/tmp/.tmpAwGtuu/sdists-v11/pypi/llvmlite/0.36.0/09waI3NRpfQ-wCNC/src/ffi/build.py\", line 210, in main\n2.905              main_posix('linux', '.so')\n2.905            File \"/tmp/.tmpAwGtuu/sdists-v11/pypi/llvmlite/0.36.0/09waI3NRpfQ-wCNC/src/ffi/build.py\", line 134, in main_posix\n2.905              raise RuntimeError(msg) from None\n2.905          RuntimeError: Could not find a `llvm-config` binary. There are a number of reasons this could occur, please see: https://llvmlite.readthedocs.io/en/latest/admin-guide/install.html#using-pip for help.\n2.905          error: command '/tmp/.tmpAwGtuu/builds-v0/.tmpHoy8nU/bin/python' failed with exit code 1\n2.905 \n2.905 hint: Build failures usually indicate a problem with the package or the build environment\n------\nDockerfile:12\n--------------------\n  10 |     FROM base\n  11 |     COPY --from=resolve /environment.lock /environment.lock\n  12 | >>> RUN uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\n  13 |     RUN useradd --uid 65532 --no-create-home --home-dir /tmp --shell /usr/sbin/nologin sandbox\n  14 |     \n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 24.2
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:58:58Z",
+      "inputs_sha256": "00da2ff92d83f2c0697b75e18c05c828f0edcb9b3d9a6c6d8e451abaca3bc0c1",
+      "before": "511d36cd0a77a9dac49cb36c05484a0eb7013e79",
+      "after": "c604ee1fe852d51560100df6af79b4c28660f6b5",
+      "python_image": "python:3.9.11-bullseye@sha256:cf839089496f13ab2d1ff0fe20d18ef8238442887f2a1098689cc6ca372ed611",
+      "imports": [
+        "xarray"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 69.0,
+        "before": 6.1,
+        "after": 5.8
+      }
+    }
+  ]
+}

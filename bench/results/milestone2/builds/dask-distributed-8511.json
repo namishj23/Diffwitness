@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/dask/distributed/pull/8511",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:47:28Z",
+      "inputs_sha256": "b2215c93536cd9c27ab64bc7a9f8bacb4378454e7412dd645ab29c18112afeb1",
+      "before": "5d913b442ae19df5d8920c046dd5c26602cbc2a1",
+      "after": "390a5b5f135573e22450e14aab9f810bb4b2625e",
+      "python_image": "python:3.12.2-bookworm@sha256:20a673f2c7f7f895595f56c43cb8258681d939f65f62709b154190abeb8ae7e7",
+      "imports": [
+        "distributed"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 26.2,
+        "before": 5.7,
+        "after": 4.3
+      }
+    }
+  ]
+}

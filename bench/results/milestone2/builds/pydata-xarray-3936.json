@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/pydata/xarray/pull/3936",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:51:13Z",
+      "inputs_sha256": "c62f0a07d7f82145771d1b67647ae4c1b5c8ce83ae461ecca96a16d8074f2b59",
+      "before": "a64cf2d5476e7bbda099b34c40b7be1880dbd39a",
+      "after": "bdcfab524ef1c852abe6dabcfabc7292f058fddc",
+      "python_image": "python:3.7.8-buster@sha256:2d6d6647fb2bf6221357f426332d02185e45134d24e9acb38811484aab2220aa",
+      "imports": [
+        "xarray"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 432.2,
+        "before": 76.6,
+        "after": 78.9
+      }
+    }
+  ]
+}
