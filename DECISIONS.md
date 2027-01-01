@@ -264,6 +264,7 @@ A 200 response only shows that the page exists. It does not verify the claim.
   - verdict function and its tests: milestone 1, session 6;
   - scorer: milestone 2;
   - stop conditions: milestone 3.
+- Later update (2027-01-01): replaced by D33. Claude Code writes all code and tests.
 
 ## D19. The HAND sampling rules and the seed-42 split
 
@@ -444,6 +445,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
 - **Known gap:** the container's isolation settings in `sandbox/runner.py` are not part of any
   fingerprint. That file last changed in PR #4, before every saved result, so no current result is
   affected. After a change there, the saved results should be run again.
+  Later update (2027-01-01): the same gap covers the code in `sandbox/project.py` that runs the tests.
+  Only its build files are fingerprinted. It last changed in `75b50b2`, the commit that added the results.
 
 ## D31. The user's verdict rules
 
@@ -462,6 +465,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
   - Three fails before with a pass/fail mix after is Flaky, because the mixed rule comes first.
   - A wrong number of outcomes on either side is Invalid.
 - The user wrote the function (`verdict.py`) and its tests. Their review is in PLAN.md, session 6.
+  Later update (2027-01-01): Claude Code converted the tests to unittest and extended them (D33). The
+  function and these rules are unchanged.
 
 ## D32. A saved record is never overwritten
 
@@ -474,8 +479,25 @@ A 200 response only shows that the page exists. It does not verify the claim.
 - The 18 lost references stay in `evaluation.json` unchanged. A test lists them and fails if any other
   record stops matching its hash.
 - No reported measurement is affected: they all come from later attempts, whose records are intact.
+  Later update (2027-01-01): one explanation is affected. The reasons for the first-pass errors in manim
+  and tortoise-orm are now backed only by comments in `bench/recipes.py`.
 
-## Open questions (as of 2026-12-31)
+## D33. Claude Code writes all code and tests
+
+- Date: 2027-01-01. Source: the user's brief: "Claude writes ALL code and tests. I will only perform
+  manual checks or make decisions when required."
+- **Replaces:** D18, and every place where Roadmap v2 has the user write a HAND part (p.2 to p.6 and p.9). From now on no part is
+  reserved for the user to code, including the scorer and the agent stop conditions.
+- **Unchanged:** what each part must do, the evaluation rules, the gate thresholds, the user's approval
+  of scope changes and merges, and Codex's review and gate decisions (v2 p.9).
+- **What the user had already written:** the sampling rules (D19), and the first version of
+  `verdict.py` with 14 test cases, kept unchanged in commit `67d8a92`.
+- **What is given up:** v2 p.2 added this rule because the verdict rules are "the part interviewers
+  will test you on". It also meant that two people had looked at the code that decides results. Codex's
+  review of the diff and the user's manual checks are now the only checks by someone other than the
+  author.
+
+## Open questions (as of 2027-01-01)
 
 1. **Python package name:** undecided, pending the user's approval (D1, D16, D23).
 2. **Docker's macOS permission:** covers the whole Desktop folder (D25).
@@ -488,6 +510,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
    the user's decision.
 7. **Repository count:** the paper says 65 repositories; the records give 62 (D22).
 8. **Python version:** the project has no pinned Python version.
+9. **The scorer's worked example:** v2 p.5 checks the scorer against an example "worked out on paper".
+   Who works it out is not decided. If Claude Code writes both, the check is not independent (D33).
 
 Resolved on 2026-12-30: which commit pairs to use (D27), ARM compatibility for the sample (D4), the Docker runtime (D25), uv (D23), the ORION download location (D20), the HAND sampling rules (D19), and
 whether an exact 20/20 split exists (it does; D19).

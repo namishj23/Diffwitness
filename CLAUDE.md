@@ -4,7 +4,7 @@ Instructions for Claude Code in this repository.
 
 ## Before starting work
 
-1. Read AGENTS.md: project rules, roles and the four HAND components.
+1. Read AGENTS.md: project rules, roles and who writes the code.
 2. Read PLAN.md: the current milestone, session status and gate.
 3. Read DECISIONS.md: decisions already made, with their sources.
 
@@ -15,8 +15,8 @@ If any of these files is missing, report it and stop before making dependent cha
 
 - Read existing code before changing it.
 - Work step by step, and stay within the current session's scope.
-- Respect the HAND components: verdict rules, agent stop conditions, scorer and sampling
-  plan. Do not write their first version. Review them only after the user provides them.
+- Write all code and tests, including the parts Roadmap v2 marks HAND (DECISIONS.md D33). Do not
+  ask the user to write or correct code. Ask only for a decision or a manual check.
 - Report uncertainty: say what you did not check, what you could not verify, and why.
 - Never invent APIs, results, measurements or numbers.
 

@@ -3,6 +3,37 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
+## 2027-01-01: Milestone 1, session 6: verdict tests, coding ownership and gate evidence
+
+Same branch, `milestone-1/session-6-verdict`. Run by Claude Code on Opus 5.6, with three read-only
+subagents. They reviewed the verdict function and tests, the saved evidence, and these documents.
+
+**What it did**
+- Recorded the user's decision that Claude Code writes all code and tests (DECISIONS.md D33).
+- Committed the user's two verdict files unchanged, then converted the tests to unittest and extended
+  them. `verdict.py` itself did not change.
+- Counted the Gate 1 numbers again from the saved attempts. Nothing was rebuilt.
+- Confirmed on GitHub that the SymPy test is the project's own. The commit blamed for the regression
+  belongs to the PR: it is in the history of the after commit and not of the before commit.
+
+**Issues hit**
+- The verdict tests could not be loaded at the start: 1 import error, 0 cases run.
+- The first converted version, with the 3 cases the user asked for, still missed 4 wrong versions of the
+  rules. One of them reported PPP / FFP as Changed. Four more cases now catch them.
+- Roadmap v2 added the HAND rule on purpose (p.2). D33 records what is given up by ending it.
+- CLAUDE.md also said that Claude Code must not write HAND parts. It was not among the files the brief
+  asked to update, but it was changed too, so that the rules agree.
+
+**What changed**
+- `tests/test_verdict.py`, a docstring in `sandbox/results.py`, and the five planning documents.
+  `sandbox/runner.py` still mentions the HAND rules: it was left alone because D30 relies on that file
+  not having changed since the results were measured.
+
+**What is done**
+- 150 tests pass, with none skipped. All eight sessions of milestone 1 are done.
+- Every Gate 1 condition is met. Next: the user reviews and merges the PR, and Codex decides the gate.
+  Milestone 2 has not started.
+
 ## 2026-12-31: Milestone 1, session 6: review of the user's verdict files
 
 Same branch, `milestone-1/session-6-verdict`. Run by Claude Code on Opus 5.6. The user had now supplied
@@ -334,8 +365,9 @@ names Sonnet 5.6, high for milestone 1 work.
 8. **Repository count:** the ORION paper says 65 repositories; the records give 62.
 9. **Roadmap PDFs:** untracked in the project folder. Whether to commit them is the user's
    decision.
-10. **Verdict tests:** the user must make them run under unittest and add one case (PLAN.md, session 6).
+10. **The scorer's worked example:** who works it out on paper is not decided (DECISIONS.md, open
+    questions).
 
-Resolved: the Docker runtime and uv (installed 2026-12-30), the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
+Resolved: the verdict tests (2027-01-01), the Docker runtime and uv (installed 2026-12-30), the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
 location (2026-12-30, `external/ORION/`), how the bootstrap files reach `main` (PR #1, merged
 2026-12-29), and the earlier spot check (2026-12-27, DECISIONS.md D6).

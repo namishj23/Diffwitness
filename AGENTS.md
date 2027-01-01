@@ -15,10 +15,10 @@ and Codex.
   covers anything v2 does not mention (v2 p.1; DECISIONS.md D10).
 - Page references below read "v2 p.N" or "spec p.N".
 
-## Who does what (v2 p.9)
+## Who does what (v2 p.9, changed by DECISIONS.md D33)
 
 - **The user:**
-  - Writes the four HAND parts.
+  - Makes the decisions and does the manual checks that need a person. Writes no code.
   - Approves scope changes and merges.
   - Explains each decision in their own words.
 - **Codex:**
@@ -28,23 +28,23 @@ and Codex.
   - Asks three interview questions after each session.
   - Never writes code.
 - **Claude Code:**
-  - Writes the application code, one session at a time, and tests it.
+  - Writes all code and tests, one session at a time, including the four former HAND parts.
   - Opens the pull request.
   - Updates PLAN.md and MEMORY.md.
   - Reports failures honestly.
 
-## HAND parts
+## The four former HAND parts
 
-- The user writes the first working version of four parts. That means the code, not only
-  the idea (v2 p.2–3). Each is marked **HAND**:
-  1. Sampling plan (the sampling rules): **HAND**. Milestone 1, session 1.
-  2. Verdict rules (the function and its tests): **HAND**. Milestone 1, session 6.
-  3. Scorer: **HAND**. Milestone 2.
-  4. Agent stop conditions: **HAND**. Milestone 3.
-- Claude Code never writes the first version of a HAND part. It reviews a HAND part after
-  the user provides it, and does not rewrite it (v2 p.3).
-- In milestone 1, session 1, Claude Code writes the seeded split script only after the user's
-  sampling rules exist. The script follows those rules (v2 p.4).
+Roadmap v2 (p.2–3) has the user write the first version of four parts. The user ended that on
+2027-01-01 (DECISIONS.md D33). Claude Code now writes their code and tests. What each part must do
+has not changed.
+
+1. Sampling plan: done in milestone 1, session 1. The user wrote the rules (`bench/SAMPLING.md`).
+2. Verdict rules: done in milestone 1, session 6. The user chose the rules and wrote the first
+   version of `verdict.py` and its tests. Claude Code maintains the code; the rules stay the user's
+   decision (DECISIONS.md D31).
+3. Scorer: milestone 2.
+4. Agent stop conditions: milestone 3.
 
 ## Scope, milestones and gates
 

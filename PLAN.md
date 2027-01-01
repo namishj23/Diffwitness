@@ -3,18 +3,15 @@
 Source: Roadmap v2 (28 December 2026). It takes precedence over the 26 December spec
 (DECISIONS.md D10).
 
-Status on 2026-12-31:
-- The planning documents are aligned with Roadmap v2 and merged into `main` (PR #1,
-  2026-12-29).
-- Milestone 1 is in progress. Sessions 1 to 5, 7 and 8 are merged (PRs #2 to #5), and so are the
-  corrections to PR #5 (PR #6).
-- Session 6 is still open. The user's `verdict.py` passed review: it follows every rule in
-  DECISIONS.md D31. The user's `tests/test_verdict.py` needs a correction by the user first: it imports
-  pytest, so the project's unittest runner cannot load it and runs none of its cases.
-- All four Gate 1 conditions are measured and met, but the gate has not been passed: session 6 is
-  open, and the decision is Codex's (v2 p.9).
-- The code so far is the benchmark tooling in `bench/` and the container runner and paired runs
-  in `sandbox/`. There is no reviewer code yet.
+Status on 2027-01-01:
+- The planning documents are aligned with Roadmap v2, except that Claude Code now writes all code and
+  tests, including the parts v2 marks HAND (DECISIONS.md D33).
+- All eight sessions of milestone 1 are done. Sessions 1 to 5, 7 and 8 are merged (PRs #2 to #5), and
+  so are the corrections to PR #5 (PR #6). Session 6, the verdict rules, is in the session's open pull request.
+- Gate 1: every condition is met and the full suite passes. The gate is **not recorded as passed**,
+  because that decision is Codex's (v2 p.9). Milestone 2 has not started.
+- The code so far is the benchmark tooling in `bench/`, the container runner and paired runs in
+  `sandbox/`, and the verdict rules in `verdict.py`. There is no reviewer code yet.
 
 ## Milestones (summary)
 
@@ -24,7 +21,7 @@ the one before it passes its gate (v2 p.1).
 
 | # | Milestone | Hours | Gate to pass (v2 p.1 summary) | Claude Code model and effort | Status |
 |---|-----------|-------|-------------------------------|------------------------------|--------|
-| 1 | Two-version runner | 16 | 14 of 20 PRs build on both versions, one known regression reproduced, sandbox tests pass | per session, see below | in progress: session 6 (HAND) open |
+| 1 | Two-version runner | 16 | 14 of 20 PRs build on both versions, one known regression reproduced, sandbox tests pass | per session, see below | sessions done; Gate 1 waits for Codex's decision |
 | 2 | Scorer and baseline | 18 | Baseline scored on the tuning PRs with cost logged; buildable final-test PRs counted | Opus 5.6, high | not started |
 | 3 | Test-writing agent | 26 | 60% of tuning PRs get a test that runs and reaches a changed line | Opus 5.6, high | not started |
 | 4 | Filters and declared check | 18 | Precision 0.65 and recall 0.40 on the tuning PRs | Opus 5.6, high | not started |
@@ -40,7 +37,7 @@ Milestones 2 to 7 stay at this summary level until they are planned.
 - **Goal:** run one test against two versions of a project, safely, and show that enough of
   the benchmark builds on the user's Mac (v2 p.4).
 - **Estimate:** 16 hours, as 8 sessions of about 2 hours. This estimate is unverified.
-- **Status:** **in progress.** Sessions 1 to 5, 7 and 8 are done; session 6 waits for the user.
+- **Status:** all eight sessions are done. Gate 1 waits for Codex's decision.
 
 ### Sessions
 
@@ -51,12 +48,14 @@ Milestones 2 to 7 stay at this summary level until they are planned.
 | 3 | Old version | Build one tuning PR at its before commit and run one test. Install packages as they were on the PR's merge date, using uv with `--exclude-newer`. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
 | 4 | New version | Do the same at the after commit, with the same Python and the same package versions. If the PR changes its own dependencies, record that. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
 | 5 | Results | Run each test three times per version. Record pass, fail, error or timeout, and save the output. | Sonnet 5.6, high | done, merged in PR #4 (ran on Opus 5.6) |
-| 6 | Verdict rules **HAND** | The user writes the function and its tests, following v2's definition (see below). | Opus 5.6, high (review only) | pending: function reviewed and correct; its tests are not collected by unittest, so the user must correct them |
+| 6 | Verdict rules (**HAND** in v2) | The function and its tests, following v2's definition (see below). The user wrote the first version; Claude Code completed the tests (D33). | Opus 5.6, high | done, in the open pull request |
 | 7 | Run the 20 | Run all 20 overnight, with resume. Give every failure a named cause. Spend at most 30 minutes fixing any one PR. | Sonnet 5.6, medium | done, merged in PR #5 (ran on Opus 5.6) |
 | 8 | Gate | Pick one regression PR from the 20, find the project's own fix, and take the test from it. That test should pass on old and fail on new. Run the full suite and record the counts. | Sonnet 5.6, high | done, merged in PR #5 (ran on Opus 5.6) |
 |   | **Total** | **8 sessions, about 2 h each: 16 h (unverified)** | | |
 
-### User responsibilities (HAND) in milestone 1
+### The HAND parts of milestone 1
+
+Since 2027-01-01 no part is reserved for the user to code (DECISIONS.md D33).
 
 - **Session 1: HAND sampling rules.**
   - Status: **written and approved by the user on 2026-12-30**, copied unchanged into
@@ -66,18 +65,20 @@ Milestones 2 to 7 stay at this summary level until they are planned.
     exact search; the seed is 42; the 20 are drawn from tuning without replacement on a
     separate seed-42 stream; a PR that will not build stays in the sample, with its cause
     recorded.
-- **Session 6: HAND verdict function and its tests.**
-  - Status on 2026-12-31: **function passed review, tests need the user's correction.** Claude Code
-    (Opus 5.6, high) reviews only (v2 p.2) and changed neither file.
-  - **Function:** checked against the rules in DECISIONS.md D31 on all 116,281 pairs of 0 to 4
-    outcomes, with no violation. It accepts `VersionRecord.statuses` from the stored records.
-  - **Tests:** `python3 -m unittest tests.test_verdict` runs 0 of the 14 cases and reports 1 import
-    error, because pytest is not installed. With pytest installed, unittest still collects 0, because
-    the test is a plain function. Under pytest itself, in a temporary environment, all 14 pass.
-  - **To correct (user):** make the cases collectable by unittest, and add three fails before with a
-    mix after. Without that case, swapping rules 3 and 4 goes unnoticed.
+- **Session 6: verdict function and its tests.** Done on 2027-01-01.
   - v2 p.4 defines the rule this way: changed means three passes on old and three fails on
-    new; mixed runs are flaky; anything else is the same or invalid.
+    new; mixed runs are flaky; anything else is the same or invalid. The user's full rules are in
+    DECISIONS.md D31.
+  - **Function:** the user wrote `verdict.py`, and it is unchanged. Two separate checks compared it with
+    D31 on all 116,281 pairs of 0 to 4 outcomes and found no difference.
+  - **Tests:** 7 test methods run 25 subtests: the user's 14 cases, 3 the user asked for, 4 that an
+    independent review showed were missing, and 4 for saved records. 24 deliberately wrong versions of
+    the rules were tried in memory, and the tests catch all of them. The script for that was temporary and
+    is not in the repository.
+  - **On the saved records:** of the 18 finished PRs, 16 are Same and 2 are Changed (both SymPy). The
+    reproduced regression is Changed.
+  - **For later callers:** pass `VersionRecord.statuses`. The plain words stored in `evaluation.json`
+    ("pass", "fail") are not `Status` values, so `decide` calls them Invalid. No code does this today.
 
 ### Session 1 results (measured 2026-12-30)
 
@@ -184,6 +185,9 @@ has its own record beside it.
   project really ran on both sides.
 - Times are in seconds, with up to four PRs building at once. P = pass, F = fail; three runs
   before / three runs after.
+- These are the times of each PR's last attempt. Most first attempts took longer to build the
+  environment (astroid: 28.8 s, then 4.6 s). The likely reason is that the base images had to be
+  downloaded first. The index keeps both times.
 
 | Draw | PR | Environment | Before | After | Runs |
 |-----:|----|------------:|-------:|------:|------|
@@ -224,7 +228,9 @@ has its own record beside it.
 - **Traceability, checked 2026-12-31:** the results above come from each PR's last attempt, and all 18
   records match the hashes in the index. The first attempts of those 18 PRs keep their times and
   outcomes in the index, but their record files were overwritten before they were committed and
-  cannot be recovered. New attempts no longer overwrite old records (DECISIONS.md D32).
+  cannot be recovered. New attempts no longer overwrite old records (DECISIONS.md D32). So the reasons
+  given above for the first-pass errors in manim and tortoise-orm now rest on the comments in
+  `bench/recipes.py`; the index shows only that all six runs of each were errors.
 
 ### Session 8 results: a known regression (measured 2026-12-30)
 
@@ -241,30 +247,34 @@ has its own record beside it.
 | After | `3d8216faa4d8` | fail (0.808 s), fail (0.799 s), fail (0.789 s) |
 | Fixed | `a195147bd74f` | pass (1.103 s), pass (1.747 s), pass (1.099 s) |
 
-- The failure is the assertion itself: `assert not hasattr(Basic(), '__dict__')`.
+- The failure is the assertion itself. The test line is `assert not hasattr(b1, '__dict__')`, and the
+  recorded message is `assert not True, where True = hasattr(Basic(), '__dict__')`.
+- **The PR caused it, not the unrelated upstream changes in this pair (D27).** Checked on GitHub on
+  2027-01-01: the commit the maintainer blamed, `5644df199fda`, is the first commit of this PR. It is in
+  the history of the after commit and not of the before commit. (Session 7 ran a different test on this
+  PR. That one failed because of the upstream changes.)
+- **The test is the project's own:** the recorded hash of the test file equals the hash of that file at
+  the fix commit on GitHub (checked 2027-01-01).
 - **Also considered, by reading only:** astroid#2459, whose crash raises an exception, not a failed
   assertion, and salt#62043, whose follow-up fix was never merged. Neither was run for this.
 
 ### Gate 1
 
-Status on 2026-12-31: **not passed yet**. All four conditions are measured and met. Two things are
-missing:
-- **Session 6:** the verdict tests must run in the project's test suite. The function is reviewed.
-- **Codex's decision** (v2 p.9).
+Status on 2027-01-01: **every condition is met; waiting for Codex's decision** (v2 p.9). Claude Code
+recommends a pass, but wrote most of this code and does not pass its own gate.
 
-**Full suite, 2026-12-31, with the user's two files in place:** 144 collected, 143 passed, 0 failed, 1
-error, 0 skipped. The error is `tests/test_verdict.py`, which cannot be imported without pytest. The
-suite therefore does not pass, and must be run again after the correction. It was run in three groups
-at the same time: 126 without Docker, 16 sandbox and 1 project-build test, plus the verdict file.
+**Full suite, 2027-01-01, at commit `2545e02`:** 150 test methods run, 150 passed, 0 failed, 0 errors, 0
+skipped. Command: `python3 -m unittest discover -v`, in one run with Docker. That includes 16 sandbox
+container tests and 1 project-build test. Subtests are not in the count.
 
 The four conditions, exactly as v2 p.4 states them:
 
 | Condition | Measured | Evidence |
 |-----------|----------|----------|
-| At least 14 of 20 PRs build on both versions. | 18 of 20: met | session 7 results; `evaluation.json` |
+| At least 14 of 20 PRs build on both versions. | 18 of 20, counted again from the attempts on 2027-01-01: met | session 7 results; `evaluation.json` |
 | One known regression is reproduced by a test. | 3 passes before, 3 fails after, 3 passes with the project's fix: met | session 8 results; `regression-sympy-sympy-19425.json` and its `-fixed` file |
-| All four hostile scripts are contained. | 4 of 4, run again on 2026-12-31: met | `tests/test_sandbox_docker.py` |
-| The build time per PR is recorded. | 20 of 20, including the time to failure: met | session 7 results; `evaluation.json` |
+| All four hostile scripts are contained. | 4 of 4, run again on 2027-01-01: met | `tests/test_sandbox_docker.py` |
+| The build time per PR is recorded. | 20 of 20: met. 18 have all three times; the 2 GraphRAG PRs have only the time until the environment build failed | session 7 results; `evaluation.json` |
 
 Also at the gate: run the full test suite and record the counts (v2 p.3 session rules; p.4
 session 8).
@@ -300,8 +310,8 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 
 ### Known risks for milestone 1
 
-- **Architecture:** the host is arm64. ARM Docker compatibility is unverified until measured
-  (DECISIONS.md D4). The stop rule above lists Intel emulation as one option if builds fail.
+- **Architecture:** the host is arm64. In the sample, 18 of 20 PRs build and run on it, and neither
+  failure is caused by ARM (DECISIONS.md D4). The other 134 PRs have not been tried.
 
 ## Session log
 
@@ -316,3 +326,4 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 | 2026-12-30 | Milestone 1, sessions 6 to 8: evaluation, regression and gate evidence | `milestone-1/sessions-6-8-gate` | #5, merged 2026-12-30 | 18 of 20 PRs build on both versions; one regression reproduced; 134 tests pass. Session 6 waits for the user. |
 | 2026-12-30 | Corrections to PR #5: result reuse and test folders (not a milestone session) | `milestone-1/result-reuse-corrections` | #6, merged 2026-12-30 | 18 results reclassified, none changed; 139 tests pass. Session 6 still waits for the user. |
 | 2026-12-31 | Milestone 1, session 6: verdict review and gate check | `milestone-1/session-6-verdict` | none yet: the brief asks for one PR once the review passes | Verdict function reviewed and correct. Its tests are not collected by unittest; the user corrects them. Evidence checked; saved records are no longer overwritten; 143 tests pass and 1 file cannot be loaded. Gate 1 not passed. |
+| 2027-01-01 | Milestone 1, session 6: verdict tests, coding ownership and gate evidence | `milestone-1/session-6-verdict` | PR_LINK | Claude Code now writes all code (D33). Verdict tests run under unittest; 150 tests pass. Every Gate 1 condition is met; Codex decides. |
