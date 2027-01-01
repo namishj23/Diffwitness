@@ -54,6 +54,8 @@ class CountTest(unittest.TestCase):
                 count(labels, bad)
         with self.subTest("no labels"), self.assertRaises(ScoreError):
             count({}, [])
+        with self.subTest("a label as text"), self.assertRaises(ScoreError):
+            count({"pr0": "regression", "pr1": C}, answers)
 
 
 class WilsonTest(unittest.TestCase):
@@ -85,6 +87,17 @@ class ScoreRunsTest(unittest.TestCase):
                          {"lowest": 0.0, "highest": 1.0, "undefined_runs": 0})
         self.assertEqual(result["spread"]["precision"],  # undefined in the second run
                          {"lowest": 2 / 3, "highest": 2 / 3, "undefined_runs": 1})
+
+    def test_ranges_and_totals_use_the_right_counts(self) -> None:
+        labels, answers = case("R+ R+ R- R- R- C+ C- C-")  # precision 2 of 3, recall 2 of 5
+        result = score_runs(labels, {1: answers})
+        run = result["runs"][0]
+        self.assertEqual((run["precision_95_range"], run["recall_95_range"]),
+                         (wilson(2, 3), wilson(2, 5)))
+        self.assertEqual((result["prs"], result["regressions"]), (8, 5))
+        self.assertEqual(set(result["spread"]), {"precision", "recall", "f1"})
+        self.assertEqual(result["spread"]["f1"]["lowest"], run["f1"])
+        self.assertAlmostEqual(run["f1"], 1 / 2)
 
     def test_one_incomplete_run_stops_the_whole_score(self) -> None:
         labels, answers = case("R+ C-")

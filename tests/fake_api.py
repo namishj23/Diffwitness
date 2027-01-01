@@ -49,7 +49,7 @@ class FakeApi:
                 content = json.dumps(answer).encode()
                 self.send_response(status)
                 self.send_header("content-type", "application/json")
-                self.send_header("retry-after-ms", "1")
+                self.send_header("retry-after", "7")
                 self.send_header("content-length", str(len(content)))
                 self.end_headers()
                 self.wfile.write(content)
@@ -62,5 +62,5 @@ class FakeApi:
         test.addCleanup(server.server_close)
         test.addCleanup(server.shutdown)
         self.client = anthropic.Anthropic(
-            api_key="test", base_url=f"http://127.0.0.1:{server.server_port}", max_retries=2)
+            api_key="test", base_url=f"http://127.0.0.1:{server.server_port}", max_retries=0)
         test.addCleanup(self.client.close)

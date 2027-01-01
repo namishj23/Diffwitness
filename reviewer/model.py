@@ -4,6 +4,9 @@ The order of writes is what makes the cap safe. A call is logged with the most i
 before it is sent, and with its real cost when it ends. If the program dies in between, the call
 keeps counting at its full possible cost. The reply is saved before the call is marked as ended,
 so a reply that was paid for is never asked for again.
+
+Retries are made here and not by the SDK, because a lost answer may still be billed. Every attempt
+is a call of its own, with its own place under the cap.
 """
 
 from __future__ import annotations
@@ -12,8 +15,10 @@ import datetime
 import fcntl
 import hashlib
 import json
+import math
 import os
 import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Mapping
@@ -30,8 +35,10 @@ SHORT_PRICES = (0.10, 0.50)  # input, output
 LONG_PRICES = (0.50, 2.50)
 CACHE_READ, CACHE_WRITE_5M, CACHE_WRITE_1H = 0.1, 1.25, 2.0  # times the input price
 
-MAX_RETRIES = 2  # by the SDK, for rate limits and server errors
+ATTEMPTS = 5
 _TIMEOUT_SECONDS = 600.0
+_LONGEST_WAIT = 60.0  # seconds between attempts
+_NOT_ACCEPTED = (429, 529)  # rate limit, overloaded: turned away unread, so free, and worth a retry
 _OVERHEAD_TOKENS = 2000  # for what the service adds around a request, such as the output format
 LOG_NAME, REPLIES, LOCK_NAME = "log.jsonl", "replies", "lock"
 
@@ -41,11 +48,11 @@ class SpendingCapReached(Exception):
 
 
 class ModelCallError(Exception):
-    """A call failed after the SDK's own retries."""
+    """A call failed for good, or after every attempt."""
 
 
 class CallLogError(Exception):
-    """The call log is damaged or in use, so the money already spent is not known."""
+    """The saved calls are damaged or in use, so the money already spent is not known."""
 
 
 @dataclass(frozen=True)
@@ -66,7 +73,7 @@ def cost_rupees(usage: Mapping[str, Any]) -> float:
     read = usage.get("cache_read_input_tokens") or 0
     written = usage.get("cache_creation_input_tokens") or 0
     five_minutes = (usage.get("cache_creation") or {}).get("ephemeral_5m_input_tokens") or 0
-    hour = written - five_minutes  # anything unexplained counts at the higher price
+    hour = max(0, written - five_minutes)  # anything unexplained counts at the higher price
     long = plain + read + written > LONG_PROMPT_TOKENS
     price_in, price_out = LONG_PRICES if long else SHORT_PRICES
     weighted = plain + CACHE_READ * read + CACHE_WRITE_5M * five_minutes + CACHE_WRITE_1H * hour
@@ -86,17 +93,25 @@ def build_request(system: str, user: str, schema: Mapping[str, Any], max_tokens:
 
 
 def most_it_could_cost(request: Mapping[str, Any]) -> float:
-    """An upper limit, before sending: a token is never shorter than one byte.
-
-    It covers every attempt the SDK may make, because one that timed out may still be billed.
-    """
+    """An upper limit for one attempt, before sending: a token is never shorter than one byte."""
     tokens = len(json.dumps(request, ensure_ascii=False).encode()) + _OVERHEAD_TOKENS
-    once = cost_rupees({"input_tokens": tokens, "output_tokens": request["max_tokens"]})
-    return once * (1 + MAX_RETRIES)
+    return cost_rupees({"input_tokens": tokens, "output_tokens": request["max_tokens"]})
 
 
-def _sha256(value: Any) -> str:
-    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+def _amount(value: Any) -> float:
+    """A cost from a saved file. Anything that could switch the cap off is refused."""
+    if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+        raise ValueError(f"not a cost: {value!r}")
+    return float(value)
+
+
+def _wait(error: anthropic.APIStatusError, attempt: int) -> float:
+    """Seconds until the next attempt: what the service asked for, or 1, 2, 4, 8."""
+    try:
+        asked = float(error.response.headers.get("retry-after", ""))
+    except ValueError:
+        asked = 2.0 ** attempt
+    return min(max(asked, 0.0), _LONGEST_WAIT)
 
 
 class ModelClient:
@@ -110,6 +125,7 @@ class ModelClient:
         self._api = api
         self._lock = threading.Lock()
         self._open: Dict[int, float] = {}  # calls without an end, at their full possible cost
+        self._asking: Dict[Path, threading.Lock] = {}  # one caller at a time for each reply
         self._ended = 0.0
         self._next = 0
         self._log: Any = None
@@ -117,7 +133,7 @@ class ModelClient:
 
     def __enter__(self) -> ModelClient:
         if self._api is None:
-            self._api = anthropic.Anthropic(max_retries=MAX_RETRIES, timeout=_TIMEOUT_SECONDS)
+            self._api = anthropic.Anthropic(max_retries=0, timeout=_TIMEOUT_SECONDS)
             if not (self._api.api_key or self._api.auth_token or self._api.credentials):
                 raise ModelCallError("no Anthropic credentials found; set ANTHROPIC_API_KEY")
         (self._folder / REPLIES).mkdir(parents=True, exist_ok=True)
@@ -152,15 +168,20 @@ class ModelClient:
                 entry = json.loads(line)
                 number = int(entry["call"])
                 if entry["event"] == "start":
-                    self._open[number] = float(entry["most_rupees"])
+                    self._open[number] = _amount(entry["most_rupees"])
                 elif entry["event"] == "end":
                     del self._open[number]
-                    self._ended += float(entry["rupees"])
+                    self._ended += _amount(entry["rupees"])
                 else:
                     raise ValueError(f"unknown event {entry['event']!r}")
                 self._next = max(self._next, number + 1)
-        except (ValueError, KeyError, TypeError) as error:
-            raise CallLogError(f"cannot read {path}: {error!r}") from error
+            replies = sum(_amount(json.loads(reply.read_text("utf-8"))["rupees"])
+                          for reply in (self._folder / REPLIES).glob("*.json"))
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise CallLogError(f"cannot read the saved calls in {self._folder}: {error!r}") from error
+        if replies > self.spent_rupees + 0.01:  # a lost or older log must not lower the total
+            raise CallLogError(f"the saved replies cost {replies:.2f} rupees, but {path} accounts "
+                               f"for only {self.spent_rupees:.2f}; restore the log")
         self._log = open(path, "ab")
         self._log.truncate(len(whole))
 
@@ -190,6 +211,50 @@ class ModelClient:
             del self._open[number]
             self._ended += rupees
 
+    def _attempt(self, request: Mapping[str, Any], run: int, label: str, sha256: str) -> Any:
+        """Send once. Returns the message and its call number, which is still open."""
+        number = self._start(request, run, label, sha256)
+        try:
+            message = self._api.messages.create(**request)
+            if message.usage is None or message.content is None:
+                raise anthropic.AnthropicError("the reply has no usage or no content")
+        except anthropic.APIStatusError as error:
+            # A 4xx request was turned away. After any other server error, nobody knows.
+            free = error.status_code < 500 or error.status_code in _NOT_ACCEPTED
+            self._end(number, 0.0 if free else self._open[number],
+                      error=f"{type(error).__name__} {error.status_code}")
+            raise
+        except anthropic.AnthropicError as error:  # the answer was lost, and may have been billed
+            self._end(number, self._open[number], error=type(error).__name__)
+            raise
+        return message, number
+
+    def _send(self, request: Mapping[str, Any], run: int, label: str, sha256: str) -> Any:
+        """Send until there is a reply, the error is final, or the attempts are used up."""
+        for attempt in range(ATTEMPTS):
+            last = attempt == ATTEMPTS - 1
+            try:
+                return self._attempt(request, run, label, sha256)
+            except anthropic.APIStatusError as error:
+                if last or (error.status_code < 500 and error.status_code not in _NOT_ACCEPTED):
+                    raise ModelCallError(f"{type(error).__name__}: {error}") from error
+                time.sleep(_wait(error, attempt))
+            except anthropic.AnthropicError as error:
+                if last or not isinstance(error, anthropic.APIConnectionError):
+                    raise ModelCallError(f"{type(error).__name__}: {error}") from error
+                time.sleep(2.0 ** attempt)
+        raise AssertionError("unreachable")
+
+    def _saved(self, path: Path, sha256: str, run: int) -> Reply:
+        try:
+            saved = json.loads(path.read_text("utf-8"))
+            if (saved["request_sha256"], saved["run"]) != (sha256, run):
+                raise ValueError("it answers another request")
+            return Reply(saved["text"], saved["stop_reason"], saved["usage"],
+                         _amount(saved["rupees"]), sha256, True)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise CallLogError(f"the saved reply {path} is damaged: {error!r}") from error
+
     def ask(self, system: str, user: str, schema: Mapping[str, Any], run: int, label: str,
             max_tokens: int = 16000, effort: str = "medium") -> Reply:
         """Send one prompt and return the reply, or the saved one for the same request and run.
@@ -197,35 +262,27 @@ class ModelClient:
         label only describes the call in the log. It is never sent to the model.
         """
         request = build_request(system, user, schema, max_tokens, effort)
-        sha256 = _sha256(request)
+        # Not sorted: the order of a schema's properties is the order the model writes them in.
+        sha256 = hashlib.sha256(json.dumps(request).encode()).hexdigest()
         path = self._folder / REPLIES / f"{sha256}-{run}.json"
-        if path.exists():
-            saved = json.loads(path.read_text("utf-8"))
-            return Reply(saved["text"], saved["stop_reason"], saved["usage"], saved["rupees"],
-                         sha256, True)
-        number = self._start(request, run, label, sha256)
-        try:
-            raw = self._api.messages.with_raw_response.create(**request)
-            message = raw.parse()
-        except anthropic.APIStatusError as error:  # an error answer is not billed
-            self._end(number, 0.0, error=f"{type(error).__name__} {error.status_code}")
-            raise ModelCallError(f"{type(error).__name__}: {error}") from error
-        except anthropic.AnthropicError as error:  # the answer was lost, and may have been billed
-            self._end(number, self._open[number], error=type(error).__name__)
-            raise ModelCallError(f"{type(error).__name__}: {error}") from error
-        usage = message.usage.to_dict()
-        attempts = 1 + int(raw.http_request.headers.get("x-stainless-retry-count", 0))
-        reply = Reply("".join(block.text for block in message.content if block.type == "text"),
-                      str(message.stop_reason), usage, cost_rupees(usage) * attempts, sha256, False)
-        temporary = path.with_suffix(".tmp")
-        temporary.write_text(json.dumps({
-            "request_sha256": sha256, "run": run, "model": message.model, "message_id": message.id,
-            "stop_reason": reply.stop_reason, "text": reply.text, "usage": usage,
-            "attempts": attempts, "rupees": round(reply.rupees, 6),
-        }, indent=2) + "\n", "utf-8")
-        os.replace(temporary, path)
-        self._end(number, reply.rupees, attempts=attempts, usage={
-            name: usage.get(name) for name in (
-                "input_tokens", "output_tokens", "cache_read_input_tokens",
-                "cache_creation_input_tokens")}, stop_reason=reply.stop_reason)
-        return reply
+        with self._lock:
+            one_at_a_time = self._asking.setdefault(path, threading.Lock())
+        with one_at_a_time:
+            if path.exists():
+                return self._saved(path, sha256, run)
+            message, number = self._send(request, run, label, sha256)
+            usage = message.usage.to_dict()
+            reply = Reply("".join(block.text for block in message.content if block.type == "text"),
+                          str(message.stop_reason), usage, cost_rupees(usage), sha256, False)
+            temporary = path.with_suffix(".tmp")
+            temporary.write_text(json.dumps({
+                "request_sha256": sha256, "run": run, "call": number, "model": message.model,
+                "message_id": message.id, "stop_reason": reply.stop_reason, "text": reply.text,
+                "usage": usage, "rupees": round(reply.rupees, 6),
+            }, indent=2) + "\n", "utf-8")
+            os.replace(temporary, path)
+            self._end(number, reply.rupees, stop_reason=reply.stop_reason, usage={
+                name: usage.get(name) for name in (
+                    "input_tokens", "output_tokens", "cache_read_input_tokens",
+                    "cache_creation_input_tokens")})
+            return reply

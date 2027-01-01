@@ -56,6 +56,9 @@ def count(labels: Mapping[str, Label], answers: Iterable[Tuple[str, Optional[boo
     if not labels or repeated or missing or unknown:
         raise ScoreError(f"not one answer per PR: {len(labels)} labels, missing {missing}, "
                          f"unknown {unknown}, repeated {repeated}")
+    unclear = sorted(pr for pr, label in labels.items() if not isinstance(label, Label))
+    if unclear:
+        raise ScoreError(f"not a benchmark label: {unclear}")
     wrong = [pr for pr, flagged in answers if flagged is not None and type(flagged) is not bool]
     if wrong:
         raise ScoreError(f"an answer must be True, False or None: {sorted(wrong)}")

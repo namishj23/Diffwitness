@@ -535,6 +535,13 @@ A 200 response only shows that the page exists. It does not verify the claim.
   be lowered by a caller, but not raised.
 - **The log:** every call is written down before it is sent and again when it ends. A call that never
   reported its end counts at its full possible cost.
+- **Lost answers:** every attempt is a call of its own in the log. An attempt whose answer was lost, or that
+  ended in a server error, counts at its full possible cost, because it may have been billed. A request
+  that was turned away (any 4xx, or 529 for overload) counts as free. Whether Anthropic bills lost answers
+  is not verified.
+- **Found in review, before any money was spent:** the first version let the SDK retry by itself, which
+  hid lost attempts from the cap. In a simulation it counted ₹0 while ₹65 was billed. A deleted or older
+  log also lowered the total unnoticed. Now the log must account for every saved reply, or nothing is sent.
 - **The cache:** replies are stored by request and run number, so a crashed run does not pay twice and
   repeat runs stay independent.
 - **SDK:** the official `anthropic` package, which needs Python 3.10 or later. The project now runs on

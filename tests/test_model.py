@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import subprocess
 import sys
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Dict, List
 from unittest import mock
 
@@ -42,16 +44,23 @@ class CostTest(unittest.TestCase):
             with self.subTest(name):
                 self.assertAlmostEqual(cost_rupees(usage), rupees, places=9)
 
-    def test_the_upper_limit_covers_the_longest_reply_and_every_retry(self) -> None:
+    def test_inconsistent_usage_never_lowers_the_total(self) -> None:
+        usage = {"cache_creation": {"ephemeral_5m_input_tokens": 50_000}}
+        self.assertGreaterEqual(cost_rupees(usage), 0)
+
+    def test_the_upper_limit_counts_bytes_and_the_longest_reply(self) -> None:
         request = {"max_tokens": 1000, "text": "é" * 1000}
-        once = cost_rupees({"input_tokens": 2000, "output_tokens": 1000})
-        self.assertGreater(most_it_could_cost(request), 3 * once)
+        self.assertGreater(most_it_could_cost(request),
+                           cost_rupees({"input_tokens": 2000, "output_tokens": 1000}))
 
 
 class ModelClientTest(unittest.TestCase):
     def setUp(self) -> None:
         self.folder = temporary_folder(self)
         self.answers: List[Any] = []
+        sleeping = mock.patch("reviewer.model.time.sleep")
+        self.sleep = sleeping.start()
+        self.addCleanup(sleeping.stop)
         self.api = FakeApi(self, lambda _: self.answers.pop(0) if self.answers else (200, message("{}")))
 
     def client(self, **options: Any) -> ModelClient:
@@ -93,7 +102,7 @@ class ModelClientTest(unittest.TestCase):
     def test_at_the_cap_nothing_is_sent_and_saved_replies_still_work(self) -> None:
         with self.client() as client:
             self.ask(client)
-        with self.client(cap_rupees=1.0) as client:
+        with self.client(cap_rupees=0.5) as client:
             with self.assertRaises(SpendingCapReached):
                 self.ask(client, user="other")
             self.assertTrue(self.ask(client).from_cache)
@@ -118,32 +127,68 @@ class ModelClientTest(unittest.TestCase):
             with self.subTest(cap), self.assertRaises(ValueError):
                 self.client(cap_rupees=cap)
 
-    def test_retries_are_counted_as_if_they_were_billed(self) -> None:
-        self.answers = [(429, ERROR), (200, message("{}"))]
+    def test_a_busy_service_is_asked_again_and_the_refusals_are_free(self) -> None:
+        self.answers = [(429, ERROR), (529, ERROR), (200, message("{}"))]
         with self.client() as client:
-            self.assertAlmostEqual(self.ask(client).rupees, 2 * ONE_CALL)
-        self.assertEqual((len(self.api.requests), self.log()[-1]["attempts"]), (2, 2))
+            self.assertAlmostEqual(self.ask(client).rupees, ONE_CALL)
+            self.assertAlmostEqual(client.spent_rupees, ONE_CALL)
+        self.assertEqual([x.get("error") for x in self.log() if x["event"] == "end"],
+                         ["RateLimitError 429", "OverloadedError 529", None])
+        self.assertEqual([call.args for call in self.sleep.call_args_list], [(7.0,), (7.0,)])
 
-    def test_a_refused_request_costs_nothing(self) -> None:
+    def test_a_refused_request_costs_nothing_and_is_not_repeated(self) -> None:
         self.answers = [(400, ERROR)]
         with self.client() as client:
             with self.assertRaisesRegex(ModelCallError, "BadRequestError"):
                 self.ask(client)
             self.assertEqual(client.spent_rupees, 0)
+        self.assertEqual(len(self.api.requests), 1)
 
-    def test_a_lost_answer_counts_at_its_full_possible_cost(self) -> None:
-        self.answers = [(0, None)] * 3
+    def test_every_lost_answer_counts_at_its_full_possible_cost(self) -> None:
+        cases = {  # answers before the good one: how many of them count
+            "connection dropped": ([(0, None)], 1), "server error": ([(500, ERROR)], 1),
+            "both, then busy": ([(0, None), (500, ERROR), (529, ERROR)], 2),
+        }
+        for name, (answers, lost) in cases.items():
+            with self.subTest(name), self.client() as client:
+                before = client.spent_rupees
+                self.answers = [*answers, (200, message("{}"))]
+                self.assertAlmostEqual(self.ask(client, user=name).rupees, ONE_CALL)
+                most = most_it_could_cost(build_request("system", name, SCHEMA))
+                self.assertAlmostEqual(client.spent_rupees - before, lost * most + ONE_CALL, 4)
+
+    def test_lost_answers_followed_by_an_error_still_reach_the_cap(self) -> None:
+        most = most_it_could_cost(build_request("system", "hello", SCHEMA))
+        self.answers = [(0, None), (0, None), (400, ERROR)] * 50
+        with self.client(cap_rupees=4.5 * most) as client:
+            with self.assertRaises(ModelCallError):
+                self.ask(client)  # two lost answers, then a refusal
+            with self.assertRaises(SpendingCapReached):
+                for _ in range(50):
+                    with contextlib.suppress(ModelCallError):
+                        self.ask(client)
+            self.assertLessEqual(client.spent_rupees, client.cap_rupees)
+        lost = sum(x.get("error") == "APIConnectionError" for x in self.log())
+        self.assertEqual(lost, 4)
+
+    def test_it_gives_up_after_the_last_attempt(self) -> None:
+        self.answers = [(529, ERROR)] * 9
+        with self.client() as client, self.assertRaisesRegex(ModelCallError, "OverloadedError"):
+            self.ask(client)
+        self.assertEqual(len(self.api.requests), 5)
+
+    def test_a_reply_without_usage_is_an_error_at_full_cost(self) -> None:
+        self.answers = [(200, {**message("{}"), "usage": None})]
         with self.client() as client:
-            with self.assertRaisesRegex(ModelCallError, "APIConnectionError"):
+            with self.assertRaises(ModelCallError):
                 self.ask(client)
-            spent = client.spent_rupees
-        self.assertAlmostEqual(spent, self.log()[0]["most_rupees"], places=5)
+            self.assertAlmostEqual(client.spent_rupees, self.log()[0]["most_rupees"], places=5)
 
     def test_a_crash_during_a_call_keeps_it_at_its_full_possible_cost(self) -> None:
         def crash(**_: Any) -> None:
             raise KeyboardInterrupt
         api = mock.Mock()
-        api.messages.with_raw_response.create = crash
+        api.messages.create = crash
         with self.assertRaises(KeyboardInterrupt), ModelClient(self.folder, api) as client:
             self.ask(client)
         with self.client() as client:
@@ -165,6 +210,50 @@ class ModelClientTest(unittest.TestCase):
         path.write_bytes(whole)
         with self.client():  # the refusal above let go of the folder
             pass
+
+    def test_a_lost_or_older_log_is_noticed(self) -> None:
+        with self.client() as client:
+            self.ask(client)
+            older = (self.folder / "log.jsonl").read_bytes()
+            self.ask(client, run=2)
+        path = self.folder / "log.jsonl"
+        for name, content in {"older": older, "empty": b"", "other line ends": b"{}\r"}.items():
+            with self.subTest(name):
+                path.write_bytes(content)
+                with self.assertRaisesRegex(CallLogError, "restore the log"), self.client():
+                    pass
+                self.assertEqual(path.read_bytes(), content)  # left as found
+
+    def test_amounts_that_would_switch_the_cap_off_are_refused(self) -> None:
+        start = {"event": "start", "call": 0, "most_rupees": 1.0}
+        for bad in (float("nan"), float("inf"), -5000, "1", None, True):
+            with self.subTest(bad):
+                lines = [start, {"event": "end", "call": 0, "rupees": bad}]
+                (self.folder / "log.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines))
+                with self.assertRaises(CallLogError), self.client():
+                    pass
+
+    def test_a_saved_reply_to_another_question_is_refused(self) -> None:
+        with self.client() as client:
+            self.ask(client)
+            self.ask(client, run=2)
+            first, second = sorted((self.folder / "replies").glob("*.json"))
+            second.write_bytes(first.read_bytes())
+            with self.assertRaisesRegex(CallLogError, "another request"):
+                self.ask(client), self.ask(client, run=2)
+
+    def test_the_same_question_at_the_same_time_is_paid_for_once(self) -> None:
+        with self.client() as client, ThreadPoolExecutor(4) as pool:
+            replies = list(pool.map(lambda _: self.ask(client), range(4)))
+        self.assertEqual(sorted(x.from_cache for x in replies), [False, True, True, True])
+        self.assertEqual(len(self.api.requests), 1)
+
+    def test_the_order_of_schema_properties_makes_another_question(self) -> None:
+        a, b = ({"type": "object", "properties": {x: {"type": "string"} for x in names}}
+                for names in ("xy", "yx"))
+        with self.client() as client:
+            first = client.ask("s", "u", a, 1, "")
+            self.assertNotEqual(first.request_sha256, client.ask("s", "u", b, 1, "").request_sha256)
 
     def test_two_processes_cannot_spend_from_one_log(self) -> None:
         code = ("import sys; from pathlib import Path; from reviewer.model import ModelClient\n"

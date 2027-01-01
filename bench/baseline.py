@@ -102,6 +102,9 @@ def score_baseline(
     document = json.loads(text)
     if document.get("format") != ANSWERS_FORMAT:
         raise PairError(f"{answers_file} does not hold baseline answers")
+    runs = list(range(1, document["runs"] + 1))
+    if sorted({answer["run"] for answer in document["answers"]}) != runs:
+        raise PairError(f"{answers_file} does not hold exactly the runs {runs}")
     labels = {pr["url"]: Label(pr["label"])
               for pr in json.loads(split_file.read_text("utf-8"))["prs"] if pr["split"] == TUNING}
 
@@ -109,7 +112,7 @@ def score_baseline(
         return score_runs(wanted, {
             run: [(x["pr"], x["flagged"]) for x in document["answers"]
                   if x["run"] == run and (x["pr"] in wanted or x["pr"] not in labels)]
-            for run in range(1, document["runs"] + 1)})
+            for run in runs})
 
     result = {"format": SCORE_FORMAT, "answers_sha256": hashlib.sha256(text.encode()).hexdigest(),
               "model": document["model"], "total_rupees": document["total_rupees"],

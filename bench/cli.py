@@ -59,7 +59,8 @@ DEFAULT_SPLIT = Path("bench/data/split.json")
 DEFAULT_RESULTS = Path("bench/results/milestone1")
 DEFAULT_BUILDS = Path("bench/results/milestone2/builds")
 BUILD_SUMMARY = "builds.json"  # beside the folder of build records
-DEFAULT_CALLS = Path("bench/results/model-calls")  # one log for the whole project, so one cap
+# One log for the whole project, and no option to change it: another folder would be another cap.
+DEFAULT_CALLS = Path("bench/results/model-calls")
 DEFAULT_ANSWERS = Path("bench/results/milestone2/baseline.json")
 DEFAULT_SCORE = Path("bench/results/milestone2/baseline-score.json")
 
@@ -198,7 +199,7 @@ def _baseline(args: argparse.Namespace) -> int:
         print(f"{calls} calls that could cost at most {rupees:.2f} rupees together; nothing was sent")
         return EXIT_OK
     try:
-        with ModelClient(args.calls) as model:
+        with ModelClient(DEFAULT_CALLS) as model:
             before = model.spent_rupees
             try:
                 run_baseline(args.orion, args.split, args.out, model, write_atomically, args.runs)
@@ -290,7 +291,6 @@ def build_parser() -> argparse.ArgumentParser:
     baseline_cmd.add_argument("--runs", type=int, choices=range(1, 4), default=3)
     baseline_cmd.add_argument("--orion", type=Path, default=DEFAULT_ORION)
     baseline_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
-    baseline_cmd.add_argument("--calls", type=Path, default=DEFAULT_CALLS)
     baseline_cmd.add_argument("--out", type=Path, default=DEFAULT_ANSWERS)
     baseline_cmd.set_defaults(handler=_baseline)
 

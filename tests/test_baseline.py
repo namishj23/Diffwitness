@@ -165,6 +165,9 @@ class RunTest(unittest.TestCase):
         self.assertEqual(result["tuning_prs_that_build"]["prs"], 30)
         self.assertEqual(result["all_tuning_prs"]["runs"][0]["false_negatives"], 20)
         document = json.loads(self.out.read_text("utf-8"))
+        self.out.write_text(json.dumps({**document, "runs": 1}), "utf-8")
+        with self.assertRaisesRegex(PairError, "exactly the runs"):
+            score_baseline(self.out, SPLIT, None)
         document["answers"].pop()
         self.out.write_text(json.dumps(document), "utf-8")
         with self.assertRaises(ScoreError):
