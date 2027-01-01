@@ -1,0 +1,40 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/pylint-dev/pylint/pull/7386",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:28:43Z",
+      "inputs_sha256": "866dedc4fae05357eba0ef5b66a3762cbda654471730f482cef05bc3b148dc34",
+      "before": "c116349e256886edd33fc66efd4e5d7ff2a71fed",
+      "after": "bcd4ca3052411e8c0823712d38cb970e354713f6",
+      "python_image": "python:3.10.6-bullseye@sha256:3544b58882a63ce7c2ddbc1165c5fcd8b2b86e216aa4e835ed7eb78cbc3eba59",
+      "imports": [
+        "pylint",
+        "pylint.lint"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": " 2/2] RUN cd /src && uv pip compile -q --no-header --no-annotate requirements_test_min.txt --no-emit-package pylint /extra.in -o /environment.lock:\n0.754 error: Failed to build `pylint @ file:///src`\n0.754   cause: The build backend returned an error\n0.754   cause: Call to `setuptools.build_meta.build_editable` failed (exit status: 1)\n0.754 \n0.754          [stderr]\n0.754          Traceback (most recent call last):\n0.754            File \"<string>\", line 11, in <module>\n0.754          AttributeError: module 'setuptools.build_meta' has no attribute 'build_editable'\n0.754 \n0.754 hint: Build failures usually indicate a problem with the package or the build environment\n------\nDockerfile:9\n--------------------\n   7 |     FROM base AS resolve\n   8 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/pylint-dev/pylint c116349e256886edd33fc66efd4e5d7ff2a71fed && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = c116349e256886edd33fc66efd4e5d7ff2a71fed\n   9 | >>> RUN cd /src && uv pip compile -q --no-header --no-annotate requirements_test_min.txt --no-emit-package pylint /extra.in -o /environment.lock\n  10 |     FROM base\n  11 |     COPY --from=resolve /environment.lock /environment.lock\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate requirements_test_min.txt --no-emit-package pylint /extra.in -o /environment.lock\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 8.0
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:29:08Z",
+      "inputs_sha256": "ebd1f3e7e033d4c71ab7ac46bb73f36f0f182be010177e3b01cec609d66811ac",
+      "before": "c116349e256886edd33fc66efd4e5d7ff2a71fed",
+      "after": "bcd4ca3052411e8c0823712d38cb970e354713f6",
+      "python_image": "python:3.10.6-bullseye@sha256:3544b58882a63ce7c2ddbc1165c5fcd8b2b86e216aa4e835ed7eb78cbc3eba59",
+      "imports": [
+        "pylint",
+        "pylint.lint"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 9.4,
+        "before": 6.0,
+        "after": 7.5
+      }
+    }
+  ]
+}

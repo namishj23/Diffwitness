@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/ytdl-org/youtube-dl/pull/9288",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:28:54Z",
+      "inputs_sha256": "256f3dc41029e88abb303bf2fc8d9b855c4b3e35bfc192d44b2ee6436f509f0d",
+      "before": "ce43100a0143837432c52fcd156068c3464c4303",
+      "after": "ccff2c404d7ea9f5b21ede8ae57bb79feec7eb94",
+      "python_image": "python:3.6.15-buster@sha256:56ba32a1c5aa030914cc957f1c9fe58d9d462bdf89a1e5f2b4dbdda68085327e",
+      "imports": [
+        "youtube_dl"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 20.4,
+        "before": 2.5,
+        "after": 2.3
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/pylint-dev/pylint/pull/10075",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:49:38Z",
+      "inputs_sha256": "6d068b623cf1f5297f1c9a908bb2a3417ffbe8890df52c868de4037e8c04e717",
+      "before": "0687c851e14cf187bb213128c4f23feecd0105ac",
+      "after": "a18a27f8ca83545c548fb8e6eba2ab9f99401fe3",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "imports": [
+        "pylint",
+        "pylint.lint"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 11.1,
+        "before": 8.5,
+        "after": 5.3
+      }
+    }
+  ]
+}

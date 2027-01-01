@@ -1,0 +1,23 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/coveragepy/coveragepy/pull/1851",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:32:18Z",
+      "inputs_sha256": "39205b5c4230a87765a6e4feab2ae3d78bce17808c6b0609c0682d6c47c7dcba",
+      "before": "a6623bad53745b873dd40aeddc1ced05de3778b1",
+      "after": "6118798a5702a90dd89b726d44d4696bb0f82eec",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "imports": [
+        "coverage",
+        "coverage.tracer"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.6,
+        "before": 6.0,
+        "after": 6.1
+      }
+    }
+  ]
+}

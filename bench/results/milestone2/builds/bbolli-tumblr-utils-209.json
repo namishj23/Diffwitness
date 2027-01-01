@@ -1,0 +1,24 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/bbolli/tumblr-utils/pull/209",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:28:54Z",
+      "inputs_sha256": "12eb38e18afd9f6d3d6f8bdeacaf8914e6e44e386c5022f5e33763d1dbe24422",
+      "before": "4961a2f64a8fe17fae2afb412b4222d1202a45a2",
+      "after": "dd40a8894cda36444154670fcc913887127bb6bb",
+      "python_image": "python:2.7.17-buster@sha256:b5a5df9a94add516cef076fe7cd4fe86035f10be257d9388fcb1fe662628e3e4",
+      "imports": [
+        "tumblr_backup"
+      ],
+      "state": "failed",
+      "stage": "before import",
+      "cause": "exited: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nImportError: No module named pytest\n",
+      "build_seconds": {
+        "environment": 18.5,
+        "before": 1.8,
+        "after": 6.8
+      }
+    }
+  ]
+}

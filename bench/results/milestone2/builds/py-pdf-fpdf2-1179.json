@@ -1,0 +1,56 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/py-pdf/fpdf2/pull/1179",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:29:21Z",
+      "inputs_sha256": "0ef83202a595d8276dd30ff61a0b9bb0664c7cb15c1a2c2f1444a1c34dcf7c8c",
+      "before": "6017399b4d99c5d40f5ca8de9d9db4e7fc9a314e",
+      "after": "ca74146b0850e56a1f3be5067db0230b344f61bd",
+      "python_image": "python:3.12.3-bookworm@sha256:25dee7f137aa44c4962d21346385737eb81954b6f06f519fcc348b67f6483d3c",
+      "imports": [
+        "fpdf"
+      ],
+      "state": "failed",
+      "stage": "before import",
+      "cause": "exited: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/src/fpdf/__init__.py\", line 22, in <module>\n    from .fpdf import (\n  File \"/src/fpdf/fpdf.py\", line 23, in <module>\n    from endesive import signer\n  File \"/usr/local/lib/python3.12/site-packages/endesive/signer.py\", line 14, in <module>\n    from oscrypto import asymmetric\n  File \"/usr/local/lib/python3.12/site-packages/oscrypto/asymmetric.py\", line 19, in <module>\n    from ._asymmetric import _unwrap_private_key_info\n  File \"/usr/local/lib/python3.12/site-packages/oscrypto/_asymmetric.py\", line 27, in <module>\n    from .kdf import pbkdf1, pbkdf2, pkcs12_kdf\n  File \"/usr/local/lib/python3.12/site-packages/oscrypto/kdf.py\", line 9, in <module>\n    from .util import rand_bytes\n  File \"/usr/local/lib/python3.12/site-packages/oscrypto/util.py\", line 14, in <module>\n    from ._openssl.util import rand_bytes\n  File \"/usr/local/lib/python3.12/site-packages/oscrypto/_openssl/util.py\", line 6, in <module>\n    from ._libcrypto import libcrypto, libcrypto_version_info, handle_openssl_error\n  File \"/usr/local/lib/python3.12/site-packages/oscrypto/_openssl/_libcrypto.py\", line 9, in <module>\n    from ._libcrypto_cffi import (\n  File \"/usr/local/lib/python3.12/site-packages/oscrypto/_openssl/_libcrypto_cffi.py\", line 44, in <module>\n    raise LibraryNotFoundError('Error detecting the version of libcrypto')\noscrypto.errors.LibraryNotFoundError: Error detecting the version of libcrypto\n",
+      "build_seconds": {
+        "environment": 134.7,
+        "before": 6.7,
+        "after": 6.5
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:32:23Z",
+      "inputs_sha256": "83922bba0e200ad423003c9f8ff5cb8a1eddf15c18806ca7051cb8959382b410",
+      "before": "6017399b4d99c5d40f5ca8de9d9db4e7fc9a314e",
+      "after": "ca74146b0850e56a1f3be5067db0230b344f61bd",
+      "python_image": "python:3.12.3-bullseye@sha256:9b7b707f0d9faab8544b815c9b4b5f73cab5a33753cf2ea99110fe4ab30e1d9c",
+      "imports": [
+        "fpdf"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": " 167.82.58.132 80]\n4.535 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/libglapi-mesa_20.3.5-1%2bdeb11u1_arm64.deb  404  Not Found [IP: 167.82.58.132 80]\n4.535 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/libgl1-mesa-dri_20.3.5-1%2bdeb11u1_arm64.deb  404  Not Found [IP: 167.82.58.132 80]\n4.535 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/libglx-mesa0_20.3.5-1%2bdeb11u1_arm64.deb  404  Not Found [IP: 167.82.58.132 80]\n4.535 E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?\n------\nDockerfile:7\n--------------------\n   5 |     ENV UV_SYSTEM_PYTHON=1 UV_NO_CACHE=1 UV_PYTHON_DOWNLOADS=never UV_EXCLUDE_NEWER=2024-05-24T08:40:16Z\n   6 |     ENV PYTHONPATH=/src\n   7 | >>> RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends ghostscript libjpeg-dev qpdf libgl1 && rm -rf /var/lib/apt/lists/*\n   8 |     FROM base AS resolve\n   9 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/py-pdf/fpdf2 6017399b4d99c5d40f5ca8de9d9db4e7fc9a314e && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = 6017399b4d99c5d40f5ca8de9d9db4e7fc9a314e\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c apt-get update -qq && apt-get install -y -qq --no-install-recommends ghostscript libjpeg-dev qpdf libgl1 && rm -rf /var/lib/apt/lists/*\" did not complete successfully: exit code: 100",
+      "build_seconds": {
+        "environment": 18.9
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:38:55Z",
+      "inputs_sha256": "0e8cf130122daf9eab28147d92a06af4ff1d4084b8a7c0beea1bcd4a632f5110",
+      "before": "6017399b4d99c5d40f5ca8de9d9db4e7fc9a314e",
+      "after": "ca74146b0850e56a1f3be5067db0230b344f61bd",
+      "python_image": "python:3.12.3-bullseye@sha256:9b7b707f0d9faab8544b815c9b4b5f73cab5a33753cf2ea99110fe4ab30e1d9c",
+      "imports": [
+        "fpdf"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 161.1,
+        "before": 7.5,
+        "after": 6.7
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/pypa/pipenv/pull/6279",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:34:02Z",
+      "inputs_sha256": "b529880eeec84a9ae932abf09795be315880c1270ff4feee5bc8c2e0cf62eb07",
+      "before": "30930e0e6959bc37fa4d513cf6ea932ace7aa7c9",
+      "after": "0df373899d65dcf4ec14cfcf656c6b4dc4bbd9f8",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "imports": [
+        "pipenv"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.8,
+        "before": 8.1,
+        "after": 6.6
+      }
+    }
+  ]
+}

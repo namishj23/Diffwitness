@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/ManimCommunity/manim/pull/3520",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:29:32Z",
+      "inputs_sha256": "feb7691bd67eca0c42e615093f3da930745391366eef0548f0b85dbe1f4621f3",
+      "before": "a57fb69f680046254584ca1e96c644070b501f74",
+      "after": "68bd79093e1ebc1ed9f8051942ffe6e72a9e66a7",
+      "python_image": "python:3.11.7-bookworm@sha256:1620f0640a0e4a791022396a06173be18a9476d4d705e9962240bfcdd72147d8",
+      "imports": [
+        "manim"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 43.1,
+        "before": 4.9,
+        "after": 5.9
+      }
+    }
+  ]
+}

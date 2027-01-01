@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/yt-dlp/yt-dlp/pull/10248",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:32:42Z",
+      "inputs_sha256": "19d77106271659825f1df0342018a3d1f4138842141ddd62d8ac67e58f76eb65",
+      "before": "0953209a857c51648aee89d205c086b0e1dd3864",
+      "after": "f2a4ea1794718e4dc0148bc172cb877f1080903b",
+      "python_image": "python:3.12.4-bookworm@sha256:40eb6aea06bc8f9f1bb1f8467dd1f06f57cb7eba38a70e65e2d26effeaf737e8",
+      "imports": [
+        "yt_dlp"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.1,
+        "before": 3.1,
+        "after": 2.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/pylint-dev/astroid/pull/1617",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:30:24Z",
+      "inputs_sha256": "3bb911768293f9315d1cde863992380bc3c2a1fcc6cf811a3bdacb80c4826a28",
+      "before": "1b7e1be203c588cf32a7b8a28dc68bf364a66cdb",
+      "after": "957d3d686879c1775e3e257955ba3b5eb929ec6c",
+      "python_image": "python:3.10.5-bullseye@sha256:af97a1a117a4a48a42d7f7eadfdc0add452d3c7555112528bcd207ff88b2a524",
+      "imports": [
+        "astroid"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 17.1,
+        "before": 5.1,
+        "after": 6.1
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:50:54Z",
+      "inputs_sha256": "42eb99f76f4dec3b5deeb9de404611e5ac4759fde422e1c2d3364a60d637c33b",
+      "before": "1b7e1be203c588cf32a7b8a28dc68bf364a66cdb",
+      "after": "957d3d686879c1775e3e257955ba3b5eb929ec6c",
+      "python_image": "python:3.10.5-bullseye@sha256:af97a1a117a4a48a42d7f7eadfdc0add452d3c7555112528bcd207ff88b2a524",
+      "imports": [
+        "astroid"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 7.1,
+        "before": 5.1,
+        "after": 5.2
+      }
+    }
+  ]
+}

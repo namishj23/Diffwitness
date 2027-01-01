@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/mikf/gallery-dl/pull/5824",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:29:20Z",
+      "inputs_sha256": "ec782ad5ba5245ed23cb3bd1ef2d307686a282cbe32d5df5981b0c904e5323b6",
+      "before": "f43bccb5beb7387b388cfa651987cac54da99b23",
+      "after": "4f3be2f571973b860d7475245cb0c4d27202b645",
+      "python_image": "python:3.12.4-bookworm@sha256:40eb6aea06bc8f9f1bb1f8467dd1f06f57cb7eba38a70e65e2d26effeaf737e8",
+      "imports": [
+        "gallery_dl"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.8,
+        "before": 2.4,
+        "after": 3.1
+      }
+    }
+  ]
+}

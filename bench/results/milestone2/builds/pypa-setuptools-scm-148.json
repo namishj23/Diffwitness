@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/pypa/setuptools-scm/pull/148",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:28:17Z",
+      "inputs_sha256": "034bcb6ce442f3f57c13959cf5a4a6ba425a565378fa10548e37e365e20293a8",
+      "before": "8c06ee97fd11a7ff1899c035668f63a3c0cbbd16",
+      "after": "f51c6e302caeaee52f0d378b370550ba8e160b6c",
+      "python_image": "python:3.6.2-stretch@sha256:41a2fdb3b69ef66ca74a597479a5b6dee643580f307885ecadcfbb4584887663",
+      "imports": [
+        "setuptools_scm"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 20.2,
+        "before": 2.5,
+        "after": 2.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/sherlock-project/sherlock/pull/2111",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:32:53Z",
+      "inputs_sha256": "086a3adf5f75630d60785ca78be905c6ae7fbb92ef9386af932b6052b6ba9ddf",
+      "before": "b38faf7dcf24cf669ffd80b48b0a2ec21697f070",
+      "after": "b8ca8aade48dd4b6497ef114e41067aac476da65",
+      "python_image": "python:3.12.4-bookworm@sha256:40eb6aea06bc8f9f1bb1f8467dd1f06f57cb7eba38a70e65e2d26effeaf737e8",
+      "imports": [
+        "sherlock.sherlock"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 8.6,
+        "before": 3.9,
+        "after": 3.4
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/typeddjango/django-stubs/pull/1805",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:31:46Z",
+      "inputs_sha256": "1eae4b3256753e36dba0cf3c843dc01943c3dcdec6dd60e397e3f4746f04f5ce",
+      "before": "0a61d8175b39468c10a55d118cecd61e35ea7c98",
+      "after": "53cdbe4c9e31a491378e027f08c6b5421a843958",
+      "python_image": "python:3.12.0-bookworm@sha256:5eba34eb667213abb09a4c470365180d5706076f76945e49b963ac15d428a684",
+      "imports": [
+        "mypy_django_plugin.main",
+        "django_stubs_ext"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 18.1,
+        "before": 6.8,
+        "after": 5.5
+      }
+    }
+  ]
+}

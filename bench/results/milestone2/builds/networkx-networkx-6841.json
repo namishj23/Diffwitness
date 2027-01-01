@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/networkx/networkx/pull/6841",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:34:53Z",
+      "inputs_sha256": "bbb636359acc0c1cffa79ea1c0aa13ef22ba98b17169bf0de449f8d6ffa42f9a",
+      "before": "dee3e4e86c67c0afea6fbdf5c0694ac92145c6df",
+      "after": "622726f3b7accef92750b3cd9da3d29c958daf29",
+      "python_image": "python:3.11.5-bookworm@sha256:844b3044eef9d990d3c640e046241ac3963cf6bf4a4cd6b831bf3e1752687698",
+      "imports": [
+        "networkx"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 36.2,
+        "before": 4.7,
+        "after": 5.7
+      }
+    }
+  ]
+}

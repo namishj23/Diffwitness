@@ -1,0 +1,23 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/pex-tool/pex/pull/1811",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:30:53Z",
+      "inputs_sha256": "8bcca2c659d2197737af4cb49a9fa09edc4840517eb9083d6d20753a6c17f320",
+      "before": "75ccdb44f6cc2e27ac299fdbd1f34c51af119988",
+      "after": "3e71bc7896935a8177e9bbe9399769c3522528dc",
+      "python_image": "python:3.10.5-bullseye@sha256:af97a1a117a4a48a42d7f7eadfdc0add452d3c7555112528bcd207ff88b2a524",
+      "imports": [
+        "pex",
+        "pex.bin.pex"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.2,
+        "before": 5.0,
+        "after": 3.7
+      }
+    }
+  ]
+}
