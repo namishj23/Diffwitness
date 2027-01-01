@@ -11,7 +11,7 @@ subagents. They reviewed the verdict function and tests, the saved evidence, and
 **What it did**
 - Recorded the user's decision that Claude Code writes all code and tests (DECISIONS.md D33).
 - Committed the user's two verdict files unchanged, then converted the tests to unittest and extended
-  them. `verdict.py` itself did not change.
+  them.
 - Counted the Gate 1 numbers again from the saved attempts. Nothing was rebuilt.
 - Confirmed on GitHub that the SymPy test is the project's own. The commit blamed for the regression
   belongs to the PR: it is in the history of the after commit and not of the before commit.
@@ -21,16 +21,21 @@ subagents. They reviewed the verdict function and tests, the saved evidence, and
 - The first converted version, with the 3 cases the user asked for, still missed 4 wrong versions of the
   rules. One of them reported PPP / FFP as Changed. Four more cases now catch them.
 - Roadmap v2 added the HAND rule on purpose (p.2). D33 records what is given up by ending it.
+- `decide` silently called plain words Invalid. This was first only reported as a risk, then fixed when
+  the user asked Claude Code to carry out its recommendations.
 - CLAUDE.md also said that Claude Code must not write HAND parts. It was not among the files the brief
   asked to update, but it was changed too, so that the rules agree.
 
 **What changed**
+- `verdict.py` now refuses anything but `Status` values. No verdict for real input changed.
+- Code that decides results gets an independent check, and the user works out the scorer's example on
+  paper (D34).
 - `tests/test_verdict.py`, a docstring in `sandbox/results.py`, and the five planning documents.
   `sandbox/runner.py` still mentions the HAND rules: it was left alone because D30 relies on that file
   not having changed since the results were measured.
 
 **What is done**
-- 150 tests pass, with none skipped. All eight sessions of milestone 1 are done.
+- 151 tests pass, with none skipped. All eight sessions of milestone 1 are done.
 - Every Gate 1 condition is met. Next: the user reviews and merges the PR, and Codex decides the gate.
   Milestone 2 has not started.
 
@@ -365,9 +370,7 @@ names Sonnet 5.6, high for milestone 1 work.
 8. **Repository count:** the ORION paper says 65 repositories; the records give 62.
 9. **Roadmap PDFs:** untracked in the project folder. Whether to commit them is the user's
    decision.
-10. **The scorer's worked example:** who works it out on paper is not decided (DECISIONS.md, open
-    questions).
 
-Resolved: the verdict tests (2027-01-01), the Docker runtime and uv (installed 2026-12-30), the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
+Resolved: who works out the scorer's example (2027-01-01, D34), the verdict tests (2027-01-01), the Docker runtime and uv (installed 2026-12-30), the HAND sampling rules (2026-12-30, `bench/SAMPLING.md`), the ORION download
 location (2026-12-30, `external/ORION/`), how the bootstrap files reach `main` (PR #1, merged
 2026-12-29), and the earlier spot check (2026-12-27, DECISIONS.md D6).

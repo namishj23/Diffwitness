@@ -32,6 +32,9 @@ the one before it passes its gate (v2 p.1).
 
 Milestones 2 to 7 stay at this summary level until they are planned.
 
+Before the scorer is built in milestone 2, the user works out its small example on paper (v2 p.5,
+DECISIONS.md D34).
+
 ## Milestone 1: Two-version runner
 
 - **Goal:** run one test against two versions of a project, safely, and show that enough of
@@ -69,16 +72,18 @@ Since 2027-01-01 no part is reserved for the user to code (DECISIONS.md D33).
   - v2 p.4 defines the rule this way: changed means three passes on old and three fails on
     new; mixed runs are flaky; anything else is the same or invalid. The user's full rules are in
     DECISIONS.md D31.
-  - **Function:** the user wrote `verdict.py`, and it is unchanged. Two separate checks compared it with
-    D31 on all 116,281 pairs of 0 to 4 outcomes and found no difference.
-  - **Tests:** 7 test methods run 25 subtests: the user's 14 cases, 3 the user asked for, 4 that an
-    independent review showed were missing, and 4 for saved records. 24 deliberately wrong versions of
+  - **Function:** the user wrote `verdict.py`. Two separate checks compared it with D31 on all 116,281
+    pairs of 0 to 4 outcomes and found no difference. Claude Code then added one check of the input (see
+    below). All 116,281 verdicts are the same as before.
+  - **Tests:** 8 test methods run 29 subtests: the user's 14 cases, 3 the user asked for, 4 that an
+    independent review showed were missing, 4 for saved records and 4 for wrong input. 24 deliberately wrong versions of
     the rules were tried in memory, and the tests catch all of them. The script for that was temporary and
     is not in the repository.
   - **On the saved records:** of the 18 finished PRs, 16 are Same and 2 are Changed (both SymPy). The
     reproduced regression is Changed.
-  - **For later callers:** pass `VersionRecord.statuses`. The plain words stored in `evaluation.json`
-    ("pass", "fail") are not `Status` values, so `decide` calls them Invalid. No code does this today.
+  - **Input check:** pass `VersionRecord.statuses`. Anything else raises a TypeError. The plain words
+    saved in `evaluation.json` used to be silently Invalid: 52 of its 54 saved lists got the wrong
+    verdict. No code passed them, so no result was affected.
 
 ### Session 1 results (measured 2026-12-30)
 
@@ -263,7 +268,7 @@ has its own record beside it.
 Status on 2027-01-01: **every condition is met; waiting for Codex's decision** (v2 p.9). Claude Code
 recommends a pass, but wrote most of this code and does not pass its own gate.
 
-**Full suite, 2027-01-01, at commit `2545e02`:** 150 test methods run, 150 passed, 0 failed, 0 errors, 0
+**Full suite, 2027-01-01, at commit `7a671b4`:** 151 test methods run, 151 passed, 0 failed, 0 errors, 0
 skipped. Command: `python3 -m unittest discover -v`, in one run with Docker. That includes 16 sandbox
 container tests and 1 project-build test. Subtests are not in the count.
 
@@ -326,4 +331,4 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 | 2026-12-30 | Milestone 1, sessions 6 to 8: evaluation, regression and gate evidence | `milestone-1/sessions-6-8-gate` | #5, merged 2026-12-30 | 18 of 20 PRs build on both versions; one regression reproduced; 134 tests pass. Session 6 waits for the user. |
 | 2026-12-30 | Corrections to PR #5: result reuse and test folders (not a milestone session) | `milestone-1/result-reuse-corrections` | #6, merged 2026-12-30 | 18 results reclassified, none changed; 139 tests pass. Session 6 still waits for the user. |
 | 2026-12-31 | Milestone 1, session 6: verdict review and gate check | `milestone-1/session-6-verdict` | none yet: the brief asks for one PR once the review passes | Verdict function reviewed and correct. Its tests are not collected by unittest; the user corrects them. Evidence checked; saved records are no longer overwritten; 143 tests pass and 1 file cannot be loaded. Gate 1 not passed. |
-| 2027-01-01 | Milestone 1, session 6: verdict tests, coding ownership and gate evidence | `milestone-1/session-6-verdict` | #7, open | Claude Code now writes all code (D33). Verdict tests run under unittest; 150 tests pass. Every Gate 1 condition is met; Codex decides. |
+| 2027-01-01 | Milestone 1, session 6: verdict tests, coding ownership and gate evidence | `milestone-1/session-6-verdict` | #7, open | Claude Code now writes all code (D33). Code that decides results gets an independent check (D34). Verdict tests run under unittest; 151 tests pass. Every Gate 1 condition is met; Codex decides. |

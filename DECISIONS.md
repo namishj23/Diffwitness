@@ -465,8 +465,9 @@ A 200 response only shows that the page exists. It does not verify the claim.
   - Three fails before with a pass/fail mix after is Flaky, because the mixed rule comes first.
   - A wrong number of outcomes on either side is Invalid.
 - The user wrote the function (`verdict.py`) and its tests. Their review is in PLAN.md, session 6.
-  Later update (2027-01-01): Claude Code converted the tests to unittest and extended them (D33). The
-  function and these rules are unchanged.
+  Later update (2027-01-01): Claude Code converted the tests to unittest and extended them (D33). These
+  rules are unchanged. `decide` now raises a TypeError for anything that is not a `Status`. Before, the
+  plain words saved in `evaluation.json` were silently Invalid, which would hide real regressions.
 
 ## D32. A saved record is never overwritten
 
@@ -486,8 +487,9 @@ A 200 response only shows that the page exists. It does not verify the claim.
 
 - Date: 2027-01-01. Source: the user's brief: "Claude writes ALL code and tests. I will only perform
   manual checks or make decisions when required."
-- **Replaces:** D18, and every place where Roadmap v2 has the user write a HAND part (p.2 to p.6 and p.9). From now on no part is
-  reserved for the user to code, including the scorer and the agent stop conditions.
+- **Replaces:** D18, and every place where Roadmap v2 has the user write a HAND part (p.2 to p.6
+  and p.9). From now on no part is reserved for the user to code, including the scorer and the agent
+  stop conditions.
 - **Unchanged:** what each part must do, the evaluation rules, the gate thresholds, the user's approval
   of scope changes and merges, and Codex's review and gate decisions (v2 p.9).
 - **What the user had already written:** the sampling rules (D19), and the first version of
@@ -495,7 +497,23 @@ A 200 response only shows that the page exists. It does not verify the claim.
 - **What is given up:** v2 p.2 added this rule because the verdict rules are "the part interviewers
   will test you on". It also meant that two people had looked at the code that decides results. Codex's
   review of the diff and the user's manual checks are now the only checks by someone other than the
-  author.
+  author. D34 adds another.
+
+## D34. An independent check for code that decides results
+
+- Date: 2027-01-01. Source: the user asked Claude Code to carry out its own recommendations on the points
+  it had challenged. The details are Claude Code's choices, for the user to review in PR #7.
+- **Applies to** the verdict rules, the scorer and the agent stop conditions.
+- **The check, before such code is called done:**
+  1. Its rules are written in this file before the code.
+  2. A separate reviewer, which did not write the code, builds its own version from those rules before
+     reading the code. The two are compared on every small input, or on many if that is not possible.
+  3. The reviewer breaks the code on purpose and confirms that the tests notice.
+- **Why:** this is what worked for the verdict rules. It found 4 mistakes that the tests missed.
+- **Its limit:** the reviewer is also a Claude model, so it can share the author's blind spots. It does
+  not replace Codex's review, the gate decision or the user's approval.
+- **The scorer's example:** the user works out v2 p.5's small example on paper, before seeing the
+  scorer's output. This is a manual check, not code.
 
 ## Open questions (as of 2027-01-01)
 
@@ -510,8 +528,8 @@ A 200 response only shows that the page exists. It does not verify the claim.
    the user's decision.
 7. **Repository count:** the paper says 65 repositories; the records give 62 (D22).
 8. **Python version:** the project has no pinned Python version.
-9. **The scorer's worked example:** v2 p.5 checks the scorer against an example "worked out on paper".
-   Who works it out is not decided. If Claude Code writes both, the check is not independent (D33).
+
+Resolved on 2027-01-01: who works out the scorer's example (D34).
 
 Resolved on 2026-12-30: which commit pairs to use (D27), ARM compatibility for the sample (D4), the Docker runtime (D25), uv (D23), the ORION download location (D20), the HAND sampling rules (D19), and
 whether an exact 20/20 split exists (it does; D19).
