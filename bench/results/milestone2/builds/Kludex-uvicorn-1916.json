@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/Kludex/uvicorn/pull/1916",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:32:00Z",
+      "inputs_sha256": "482adcb78ef8f9bdb5cc120d3925d27f65f71943ffc8732ed67c355bb2a780d9",
+      "before": "7d274ed3894b8e16fcbdc69a6456f8ca12b33711",
+      "after": "656818496e136139c1daeb9ab86c8253b7bbad2d",
+      "python_image": "python:3.12.1-bookworm@sha256:0ca7e92b1ed169c62683b131f49830fa198a2b9829e4741589bed83656ea7434",
+      "imports": [
+        "uvicorn"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 19.5,
+        "before": 7.8,
+        "after": 7.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/aio-libs/yarl/pull/954",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:34:37Z",
+      "inputs_sha256": "d95d874a687a6d4561a8a3fd61e0ed1fc91e97e7bb75f10a2a1d5a0abb4da0b4",
+      "before": "7128872ef83dc798c2f7f7fafc830bfb927fc164",
+      "after": "32739364fb032dc1a55c62c0cb6c28ccfa95f765",
+      "python_image": "python:3.12.6-bookworm@sha256:78409b7acdc408ff1dbdc936e246edcb07bba423581db47399f7db3ecad68852",
+      "imports": [
+        "yarl",
+        "yarl._quoting_c",
+        "yarl._helpers_c"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.2,
+        "before": 7.5,
+        "after": 6.7
+      }
+    }
+  ]
+}

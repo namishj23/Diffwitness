@@ -1,0 +1,23 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/Kludex/starlette/pull/2815",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:31:44Z",
+      "inputs_sha256": "6ebfb052078a3386fb6f2706282bfba3237fdd609190d8c71ca72722aea53ac2",
+      "before": "d6ace924c4b8732a54c97c198ee48a2b582f84f5",
+      "after": "cef7834e2b9eec9ec7bd1e00f9dacf7c3048c65e",
+      "python_image": "python:3.13.1-bookworm@sha256:331d6556baf032897f36a9ef4b52688d7f4809d14927dab9fb2400651e4aaa89",
+      "imports": [
+        "starlette",
+        "starlette.testclient"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 7.0,
+        "before": 3.6,
+        "after": 3.8
+      }
+    }
+  ]
+}

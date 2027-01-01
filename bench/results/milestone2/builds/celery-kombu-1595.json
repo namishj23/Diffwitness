@@ -1,0 +1,54 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/celery/kombu/pull/1595",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:37:56Z",
+      "inputs_sha256": "9183c35826d42e2e2a4a0dda5f47bb58291f86faf05ea836576b8baaa4436c19",
+      "before": "8699920e050727d385a6d5a19c939e55a86688d6",
+      "after": "afcde0a0bd6fc7554146dc8f177702a723043516",
+      "python_image": "python:3.10.7-bullseye@sha256:234b63accb43e9af2fc01f3916e7950974aba9254898bc2081e5d295de657b7d",
+      "imports": [
+        "kombu"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": "259              super().run_command(command)\n4.259            File \"/tmp/.tmp39jzLr/builds-v0/.tmpb30TrO/lib/python3.10/site-packages/setuptools/_distutils/dist.py\", line 992, in run_command\n4.259              cmd_obj.run()\n4.259            File \"<string>\", line 134, in run\n4.259            File \"<string>\", line 183, in build_cmake\n4.259            File \"/usr/local/lib/python3.10/subprocess.py\", line 369, in check_call\n4.259              raise CalledProcessError(retcode, cmd)\n4.259          subprocess.CalledProcessError: Command 'cmake /tmp/.tmp39jzLr/sdists-v11/pypi/uamqp/1.6.0/nWC_w7znE6BN_B5j/src/src/vendor/azure-uamqp-c/ -G \"Unix Makefiles\" -Duse_openssl:bool=ON -Duse_default_uuid:bool=ON  -Duse_builtin_httpapi:bool=ON  -Dskip_samples:bool=ON -DCMAKE_POSITION_INDEPENDENT_CODE=TRUE -DCMAKE_BUILD_TYPE=Release' returned non-zero exit status 127.\n4.259 \n4.259 hint: Build failures usually indicate a problem with the package or the build environment\n------\nDockerfile:11\n--------------------\n   9 |     FROM base\n  10 |     COPY --from=resolve /environment.lock /environment.lock\n  11 | >>> RUN uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\n  12 |     RUN useradd --uid 65532 --no-create-home --home-dir /tmp --shell /usr/sbin/nologin sandbox\n  13 |     \n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 19.9
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:41:05Z",
+      "inputs_sha256": "003d73dc476702156f2916ec1d919f591c14b8dccc13690077a78eb8a13278b0",
+      "before": "8699920e050727d385a6d5a19c939e55a86688d6",
+      "after": "afcde0a0bd6fc7554146dc8f177702a723043516",
+      "python_image": "python:3.10.7-bullseye@sha256:234b63accb43e9af2fc01f3916e7950974aba9254898bc2081e5d295de657b7d",
+      "imports": [
+        "kombu"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": " 2.428 E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?\n#10 ERROR: process \"/bin/sh -c apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake && rm -rf /var/lib/apt/lists/*\" did not complete successfully: exit code: 100\n------\n > [base 4/4] RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake && rm -rf /var/lib/apt/lists/*:\n2.428 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/liba/libarchive/libarchive13_3.4.3-2%2bdeb11u5_arm64.deb  404  Not Found [IP: 167.82.62.132 80]\n2.428 E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?\n------\nDockerfile:6\n--------------------\n   4 |     COPY extra.in /extra.in\n   5 |     ENV UV_SYSTEM_PYTHON=1 UV_NO_CACHE=1 UV_PYTHON_DOWNLOADS=never UV_EXCLUDE_NEWER=2022-09-09T16:52:54Z\n   6 | >>> RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake && rm -rf /var/lib/apt/lists/*\n   7 |     FROM base AS resolve\n   8 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/celery/kombu 8699920e050727d385a6d5a19c939e55a86688d6 && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = 8699920e050727d385a6d5a19c939e55a86688d6\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake && rm -rf /var/lib/apt/lists/*\" did not complete successfully: exit code: 100",
+      "build_seconds": {
+        "environment": 2.9
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:41:25Z",
+      "inputs_sha256": "04b66a45f4f06c13e615ec1972c725cfe471c63cdff35d8057e3d61c50ddf6bf",
+      "before": "8699920e050727d385a6d5a19c939e55a86688d6",
+      "after": "afcde0a0bd6fc7554146dc8f177702a723043516",
+      "python_image": "python:3.10.7-bullseye@sha256:234b63accb43e9af2fc01f3916e7950974aba9254898bc2081e5d295de657b7d",
+      "imports": [
+        "kombu"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 30.1,
+        "before": 7.8,
+        "after": 6.9
+      }
+    }
+  ]
+}

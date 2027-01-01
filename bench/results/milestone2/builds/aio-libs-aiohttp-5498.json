@@ -1,0 +1,26 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/aio-libs/aiohttp/pull/5498",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:33:41Z",
+      "inputs_sha256": "47b81881119aec30217e3fe47769723a4e0bc40f617eadd899498280b79f3e73",
+      "before": "e44f21d0364251d2ea60620438a9ba1a7232ac0c",
+      "after": "f2afa2f054ba9e6c5d142e00233f0073925e7893",
+      "python_image": "python:3.9.2-buster@sha256:56f1b4dbdebb3b6ec31126e256c0852d18e79909ed1df8b594e562ab31f9e562",
+      "imports": [
+        "aiohttp",
+        "aiohttp._helpers",
+        "aiohttp._http_parser",
+        "aiohttp._http_writer",
+        "aiohttp._websocket"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 30.9,
+        "before": 11.2,
+        "after": 12.6
+      }
+    }
+  ]
+}

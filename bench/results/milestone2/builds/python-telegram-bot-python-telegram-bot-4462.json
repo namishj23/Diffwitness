@@ -1,0 +1,23 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/python-telegram-bot/python-telegram-bot/pull/4462",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:44:18Z",
+      "inputs_sha256": "efcb952b5ac34a28c6d51c21a76a481ca2d9f6aba4129eb96017a1d4cc8718ff",
+      "before": "5dd7b8f1e24f3ab8c99400520933e8406cce8507",
+      "after": "d7e063dbad23d18bbafcfb1832467b38dbd5650d",
+      "python_image": "python:3.13.1-bookworm@sha256:331d6556baf032897f36a9ef4b52688d7f4809d14927dab9fb2400651e4aaa89",
+      "imports": [
+        "telegram",
+        "telegram.ext"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 14.2,
+        "before": 6.1,
+        "after": 4.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/agronholm/anyio/pull/779",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:33:05Z",
+      "inputs_sha256": "69027d6b652d8d0094258d1ad44d65321a3ddc86423fc0465ac36c855fd69785",
+      "before": "c1aff53d8ae5ddc2cf1b8558614a7a2d60c12518",
+      "after": "d1aea98c4f552d04458e49f1484b9c018f2a3ca8",
+      "python_image": "python:3.12.6-bookworm@sha256:78409b7acdc408ff1dbdc936e246edcb07bba423581db47399f7db3ecad68852",
+      "imports": [
+        "anyio",
+        "anyio.pytest_plugin"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 22.7,
+        "before": 5.0,
+        "after": 3.7
+      }
+    }
+  ]
+}

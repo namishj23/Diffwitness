@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/reflex-dev/reflex/pull/4322",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:47:48Z",
+      "inputs_sha256": "3a442d9b285d5e32193f905f133e03bbef275b0dc6a11d2a18e52baef63b1229",
+      "before": "227d09a02c4cd61a7885d92613d26c0f971bdf50",
+      "after": "855a20fd1c1a8009aedbd12ee24dc92e20599fd4",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "imports": [
+        "reflex"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 20.0,
+        "before": 4.7,
+        "after": 6.7
+      }
+    }
+  ]
+}

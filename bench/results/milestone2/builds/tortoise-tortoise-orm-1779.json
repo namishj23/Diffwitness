@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/tortoise/tortoise-orm/pull/1779",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:31:28Z",
+      "inputs_sha256": "251000339031ed586e5c102a92884afd42c3bc5002e7c9770b6ab85d0456a0eb",
+      "before": "9758bd90a4c50a5e03d22f357abdb0ef2cbf1f6f",
+      "after": "916d6cb0c3070a116b31588837c157ade29dd253",
+      "python_image": "python:3.12.7-bookworm@sha256:78c6833ca878fd221957db5d580f7f2e9e31265b38656e97368caf23f12e24c8",
+      "imports": [
+        "tortoise"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 7.6,
+        "before": 4.6,
+        "after": 3.5
+      }
+    }
+  ]
+}

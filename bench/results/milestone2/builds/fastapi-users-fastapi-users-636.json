@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/fastapi-users/fastapi-users/pull/636",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:41:08Z",
+      "inputs_sha256": "eb9106b274566a6387cfb7a45e7b6d1310760f255e51f393d39f70da6169a7af",
+      "before": "a690e824089556332e8d7ef15503389ea6c44cd0",
+      "after": "455f695f520d646389767bcde3b0fe7c8b2f9b4d",
+      "python_image": "python:3.9.5-buster@sha256:bb738a13e61033430204bc70344a87f4db911c024bb5374d71dd94646ac46d67",
+      "imports": [
+        "fastapi_users"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 44.7,
+        "before": 10.1,
+        "after": 4.8
+      }
+    }
+  ]
+}

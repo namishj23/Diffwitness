@@ -1,0 +1,70 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/hangoutsbot/hangoutsbot/pull/776",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:36:01Z",
+      "inputs_sha256": "b1512a12587f95092bfc2f3be55474dd9a75b38224cb3a06961398b78340cda2",
+      "before": "c1bd9e53043e84e13b9a30ffe0e7603b09cbd2dc",
+      "after": "2390fdd6dad0e98de80fee2987cc78d85b33a242",
+      "python_image": "python:3.6.2-stretch@sha256:41a2fdb3b69ef66ca74a597479a5b6dee643580f307885ecadcfbb4584887663",
+      "imports": [
+        "hangupsbot"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": "cbe830b95ba548b58c7ceea07923589a8ec:refs/commit/bce0dcbe830b95ba548b58c7ceea07923589a8ec'` (exit status: 1)\n#18 ERROR: process \"/bin/sh -c uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\" did not complete successfully: exit code: 1\n------\n > [stage-3 2/3] RUN uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt:\n0.190 error: Failed to download and build `pyslack-real @ git+https://github.com/loisaidasam/pyslack.git@bce0dcbe830b95ba548b58c7ceea07923589a8ec`\n0.190   cause: Git operation failed\n0.190   cause: failed to clone into: /tmp/.tmp5XedDL/git-v2/db/c19712c871384647\n0.190   cause: failed to fetch commit `bce0dcbe830b95ba548b58c7ceea07923589a8ec`\n0.190   cause: process didn't exit successfully: `/usr/bin/git fetch --force --update-head-ok 'https://github.com/loisaidasam/pyslack.git' '+bce0dcbe830b95ba548b58c7ceea07923589a8ec:refs/commit/bce0dcbe830b95ba548b58c7ceea07923589a8ec'` (exit status: 1)\n------\nDockerfile:18\n--------------------\n  16 |     FROM base\n  17 |     COPY --from=resolve /environment.lock /environment.lock\n  18 | >>> RUN uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\n  19 |     RUN useradd --uid 65532 --no-create-home --home-dir /tmp --shell /usr/sbin/nologin sandbox\n  20 |     \n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 14.6
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:37:10Z",
+      "inputs_sha256": "7082a7ff28f99dea3b39b59d09a9fa1e243c049c355f1560564d9fbd18fd0c9c",
+      "before": "c1bd9e53043e84e13b9a30ffe0e7603b09cbd2dc",
+      "after": "2390fdd6dad0e98de80fee2987cc78d85b33a242",
+      "python_image": "python:3.6.2-stretch@sha256:41a2fdb3b69ef66ca74a597479a5b6dee643580f307885ecadcfbb4584887663",
+      "imports": [
+        "hangupsbot"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": "hen resolving dependencies\n#19 1.929   cause: Because only hangups==0.2.10.2 is available and hangups==0.2.10.2 depends on aiohttp==0.15.1, we can conclude that all versions of hangups depend on aiohttp==0.15.1.\n#19 1.929          And because you require aiohttp==1.0.5 and hangups, we can conclude that your requirements are unsatisfiable.\n#19 ERROR: process \"/bin/sh -c uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\" did not complete successfully: exit code: 1\n------\n > [stage-3 2/3] RUN uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt:\n1.929 error: No solution found when resolving dependencies\n1.929   cause: Because only hangups==0.2.10.2 is available and hangups==0.2.10.2 depends on aiohttp==0.15.1, we can conclude that all versions of hangups depend on aiohttp==0.15.1.\n1.929          And because you require aiohttp==1.0.5 and hangups, we can conclude that your requirements are unsatisfiable.\n------\nDockerfile:19\n--------------------\n  17 |     FROM base\n  18 |     COPY --from=resolve /environment.lock /environment.lock\n  19 | >>> RUN uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\n  20 |     RUN useradd --uid 65532 --no-create-home --home-dir /tmp --shell /usr/sbin/nologin sandbox\n  21 |     \n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 14.1
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:39:58Z",
+      "inputs_sha256": "f50c3741993df22735fdbc209d8b7c3abce6a754701d51d2ddd13bb3efe5b4f3",
+      "before": "c1bd9e53043e84e13b9a30ffe0e7603b09cbd2dc",
+      "after": "2390fdd6dad0e98de80fee2987cc78d85b33a242",
+      "python_image": "python:3.6.2-stretch@sha256:41a2fdb3b69ef66ca74a597479a5b6dee643580f307885ecadcfbb4584887663",
+      "imports": [
+        "hangupsbot"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 23.0,
+        "before": 5.1,
+        "after": 5.1
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:49:11Z",
+      "inputs_sha256": "bb5ac6d1cea69b9663475ee65836d7b58e442af50ded284858891545700556f0",
+      "before": "c1bd9e53043e84e13b9a30ffe0e7603b09cbd2dc",
+      "after": "2390fdd6dad0e98de80fee2987cc78d85b33a242",
+      "python_image": "python:3.6.2-stretch@sha256:41a2fdb3b69ef66ca74a597479a5b6dee643580f307885ecadcfbb4584887663",
+      "imports": [
+        "hangupsbot"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 22.6,
+        "before": 5.5,
+        "after": 5.3
+      }
+    }
+  ]
+}

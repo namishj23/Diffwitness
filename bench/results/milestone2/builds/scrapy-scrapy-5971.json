@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/scrapy/scrapy/pull/5971",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:50:04Z",
+      "inputs_sha256": "9131c5c593b88a41e870cdb3ccc609ff4b5dd573a17b755128ec1e06cbda6101",
+      "before": "af2aa4b4211f813acca08e165e36d3be0c5f50b5",
+      "after": "7522aeed357d90ed95ee10d3b5a506f1b1049d1f",
+      "python_image": "python:3.11.4-bookworm@sha256:d7df302a1bcf4db50650da79c174f5d8d973fa4753e0275696644c5bdb477c00",
+      "imports": [
+        "scrapy"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 19.7,
+        "before": 6.2,
+        "after": 7.0
+      }
+    }
+  ]
+}

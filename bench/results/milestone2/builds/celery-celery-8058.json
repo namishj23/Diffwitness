@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/celery/celery/pull/8058",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:35:32Z",
+      "inputs_sha256": "4b25b5931df67ed125a1c094bbf143ef746e6c18304c3eea850a95b84a422fa1",
+      "before": "8000bb1bd4f5a0d93bb32224c69264a1acccc1a2",
+      "after": "17dff0c00e5cd72a1fceb8fb7f66d62debdba68a",
+      "python_image": "python:3.10.10-bullseye@sha256:44c9f73a82a6d95d85d4b768611ceb2c726fd501b8876447819e402295c66755",
+      "imports": [
+        "celery"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 28.4,
+        "before": 4.2,
+        "after": 4.6
+      }
+    }
+  ]
+}
