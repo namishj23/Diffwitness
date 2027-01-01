@@ -29,6 +29,7 @@ class DecideTest(unittest.TestCase):
             "too many old runs": ("PPPP", "FFF", Verdict.INVALID),
             "too few new runs": ("PPP", "FF", Verdict.INVALID),
             "too many new runs": ("PPP", "FFFF", Verdict.INVALID),
+            "two runs on both sides": ("PP", "FF", Verdict.INVALID),
             "no runs": ("", "", Verdict.INVALID),
         })
 
@@ -39,12 +40,15 @@ class DecideTest(unittest.TestCase):
             "timeout on old": ("TPP", "FFF", Verdict.INVALID),
             "timeout on new": ("PPP", "PPT", Verdict.INVALID),
             "error beats flaky": ("PFE", "FFF", Verdict.INVALID),
+            "error on new beats flaky old": ("PFP", "EEE", Verdict.INVALID),
         })
 
     def test_runs_that_disagree_on_either_side_are_flaky(self) -> None:
         self.check({
             "old runs disagree": ("PFP", "FFF", Verdict.FLAKY),
             "new runs disagree": ("PPP", "PFP", Verdict.FLAKY),
+            "only the last new run disagrees": ("PPP", "FFP", Verdict.FLAKY),
+            "old runs disagree, new all pass": ("PFP", "PPP", Verdict.FLAKY),
             "flaky beats failing baseline": ("FFF", "PFP", Verdict.FLAKY),
         })
 
