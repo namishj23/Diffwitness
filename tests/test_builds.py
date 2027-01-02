@@ -12,12 +12,15 @@ from unittest import mock
 
 from bench import build_recipes
 from bench.build_recipes import BuildPlan
-from bench.builds import BUILT, FAILED, build_slot, check_build, load_attempts, summarise
+from bench.builds import (
+    BUILT, FAILED, build_and_import, build_slot, check_build, load_attempts, summarise,
+)
 from bench.cli import write_atomically
 from bench.pairs import PairError, Versions, result_path
 from bench.recipes import FAILURE_CAUSES, PLANS, python
 from sandbox.client import SandboxError
 from sandbox.project import BuildFailure, Recipe, version_dockerfile
+from sandbox.runner import Outcome, SandboxResult
 from tests.fixtures import PROJECT, temporary_folder
 
 URL = "https://github.com/a/b/pull/1"
@@ -94,6 +97,43 @@ class CheckBuildTest(unittest.TestCase):
         self.check()
         with self.assertRaises(PairError):
             load_attempts(result_path(self.results, URL), URL + "2")
+
+
+class BuildAndImportTest(unittest.TestCase):
+    """The order and meaning of the checks, with Docker replaced."""
+
+    def check(self, files: Dict[str, str], exit_code: int = 0) -> Dict[str, float]:
+        images = {"environment": "e", "before": "image-before", "after": "image-after"}
+        self.ran: List[str] = []
+
+        def run(image: str, command: List[str], **_: Any) -> SandboxResult:
+            if "find_spec" in command[2]:
+                return SandboxResult(Outcome.EXITED, 0, files[image].encode() + b"\n", b"", 0.1)
+            self.ran.append(image)
+            return SandboxResult(Outcome.EXITED, exit_code, b"", b"No module named b", 0.1)
+        with mock.patch("bench.builds.build_versions", return_value=(images, SECONDS)), \
+                mock.patch("bench.builds.run_in_sandbox", run):
+            return build_and_import(PLAN, VERSIONS)
+
+    def test_only_the_before_version_is_imported(self) -> None:
+        good = {"image-before": "/src/b/__init__.py", "image-after": "/src/b/__init__.py"}
+        self.assertEqual(self.check(good), SECONDS)
+        self.assertEqual(self.ran, ["image-before"])
+        with self.assertRaises(BuildFailure) as caught:
+            self.check(good, exit_code=1)
+        self.assertEqual(caught.exception.stage, "before import")
+
+    def test_a_released_copy_of_the_project_is_not_a_build(self) -> None:
+        released = "/usr/local/lib/python3.12/site-packages/b/__init__.py"
+        for side in ("before", "after"):
+            files = {"image-before": "/src/b/__init__.py", "image-after": "/src/b/__init__.py"}
+            files[f"image-{side}"] = released
+            with self.subTest(side), self.assertRaises(BuildFailure) as caught:
+                self.check(files)
+            self.assertEqual(caught.exception.stage, f"{side} source")
+            self.assertIn(released, caught.exception.detail)
+        with self.subTest("missing"), self.assertRaises(BuildFailure):
+            self.check({"image-before": "None", "image-after": "/src/b/__init__.py"})
 
 
 class BuildSlotTest(unittest.TestCase):

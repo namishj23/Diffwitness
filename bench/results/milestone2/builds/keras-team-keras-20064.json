@@ -1,0 +1,38 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/keras-team/keras/pull/20064",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:37:18Z",
+      "inputs_sha256": "a1ad22cb470046ae688e176dec184356c2911b1a127acc64420660baa9e5ea60",
+      "before": "755d85f40ec77ce4f2f440e04fc8c21ec1ad99b2",
+      "after": "01381abb4addf785b9329ad7b26aa68d541ddd0a",
+      "python_image": "python:3.11.9-bookworm@sha256:c95170ff7d59de63e9445d3d503644a635c1b8cb7f4fa99f19a1c76da92a849a",
+      "imports": [
+        "keras"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": "y\n#13 4.704 \n#13 4.704 hint: Build failures usually indicate a problem with the package or the build environment\n#13 ERROR: process \"/bin/sh -c uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\" did not complete successfully: exit code: 1\n------\n > [stage-3 2/3] RUN uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt:\n4.704          copying h5py/tests/data_files/vlen_string_dset.h5 -> build/lib.linux-aarch64-cpython-311/h5py/tests/data_files\n4.704          running build_ext\n4.704          Loading library to get build settings and version: libhdf5.so\n4.704          error: Unable to load dependency HDF5, make sure HDF5 is installed properly\n4.704          Library dirs checked: []\n4.704 \n4.704          [stderr]\n4.704          error: libhdf5.so: cannot open shared object file: No such file or directory\n4.704 \n4.704 hint: Build failures usually indicate a problem with the package or the build environment\n------\nDockerfile:11\n--------------------\n   9 |     FROM base\n  10 |     COPY --from=resolve /environment.lock /environment.lock\n  11 | >>> RUN uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\n  12 |     RUN useradd --uid 65532 --no-create-home --home-dir /tmp --shell /usr/sbin/nologin sandbox\n  13 |     \n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c uv pip install -q -r /environment.lock && uv pip freeze -q > /installed.txt\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 10.8
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:45:34Z",
+      "inputs_sha256": "41fa6f6a2530a16f18e847722ab3b1d7ef682dec1b8a131f0fce9b79346f3cd0",
+      "before": "755d85f40ec77ce4f2f440e04fc8c21ec1ad99b2",
+      "after": "01381abb4addf785b9329ad7b26aa68d541ddd0a",
+      "python_image": "python:3.11.9-bookworm@sha256:c95170ff7d59de63e9445d3d503644a635c1b8cb7f4fa99f19a1c76da92a849a",
+      "imports": [
+        "keras"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 163.7,
+        "before": 5.8,
+        "after": 6.4
+      }
+    }
+  ]
+}

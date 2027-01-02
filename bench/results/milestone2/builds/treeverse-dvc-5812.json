@@ -1,0 +1,24 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/treeverse/dvc/pull/5812",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:49:01Z",
+      "inputs_sha256": "c8bf04153a8299050533eb62fd5a84f217c08524ba6c4e3f09d0a25af22fef9e",
+      "before": "25eb9ad8c1e1d2762db82cf6e8dce393cea92e7b",
+      "after": "b349b39d6266a28705b03b1b06e5c0cf98a9080d",
+      "python_image": "python:3.9.5-buster@sha256:bb738a13e61033430204bc70344a87f4db911c024bb5374d71dd94646ac46d67",
+      "imports": [
+        "dvc",
+        "dvc.repo",
+        "pygit2"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 80.5,
+        "before": 12.0,
+        "after": 5.8
+      }
+    }
+  ]
+}

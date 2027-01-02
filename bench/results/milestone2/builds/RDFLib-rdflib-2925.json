@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/RDFLib/rdflib/pull/2925",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:35:33Z",
+      "inputs_sha256": "cf49420806671449af1926160ff19134ab843b7d01b1a601903ad7d8559256e1",
+      "before": "0b69f4f5f49aa2ea1caf23bbee20c7166625a4bd",
+      "after": "dc304a48be7edfde12c446da1ee42614bfb9709e",
+      "python_image": "python:3.11.10-bookworm@sha256:5e5ef24d131e78708b5947823f2830ab42328132b6caff002bf6481d64b99593",
+      "imports": [
+        "rdflib"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 8.2,
+        "before": 7.8,
+        "after": 10.3
+      }
+    }
+  ]
+}

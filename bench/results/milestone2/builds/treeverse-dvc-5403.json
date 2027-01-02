@@ -1,0 +1,79 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/treeverse/dvc/pull/5403",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:36:33Z",
+      "inputs_sha256": "ff9c2a4c677964b36c0fd95cadf7c0a521ad22e287b9eb31276102eeb368fdc2",
+      "before": "2c81bf1748c9a857507ce80ed3587c8de9e0e46b",
+      "after": "b87e76aa844926a15244066fac4032c66fba22d1",
+      "python_image": "python:3.8.7-buster@sha256:2b0938fa260b4afd9c9f460b48de27e86113479e8668242f8034404c12ecc5a9",
+      "imports": [
+        "dvc",
+        "dvc.repo",
+        "pygit2"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": "ing dependencies\n#13 1.837   cause: Because there is no version of moto==1.3.16.dev122 and dvc depends on moto==1.3.16.dev122, we can conclude that your requirements are unsatisfiable.\n#13 ERROR: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate setup.py --extra tests /extra.in -o /environment.lock\" did not complete successfully: exit code: 1\n------\n > [resolve 2/2] RUN cd /src && uv pip compile -q --no-header --no-annotate setup.py --extra tests /extra.in -o /environment.lock:\n1.837 error: No solution found when resolving dependencies\n1.837   cause: Because there is no version of moto==1.3.16.dev122 and dvc depends on moto==1.3.16.dev122, we can conclude that your requirements are unsatisfiable.\n------\nDockerfile:10\n--------------------\n   8 |     FROM base AS resolve\n   9 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/treeverse/dvc 2c81bf1748c9a857507ce80ed3587c8de9e0e46b && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = 2c81bf1748c9a857507ce80ed3587c8de9e0e46b\n  10 | >>> RUN cd /src && uv pip compile -q --no-header --no-annotate setup.py --extra tests /extra.in -o /environment.lock\n  11 |     FROM base\n  12 |     COPY --from=resolve /environment.lock /environment.lock\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate setup.py --extra tests /extra.in -o /environment.lock\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 43.8
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:42:11Z",
+      "inputs_sha256": "ca3a01dd7c778b8fca147485f3da436fa7a5e76afedc954b724fd04a279687e0",
+      "before": "2c81bf1748c9a857507ce80ed3587c8de9e0e46b",
+      "after": "b87e76aa844926a15244066fac4032c66fba22d1",
+      "python_image": "python:3.8.7-buster@sha256:2b0938fa260b4afd9c9f460b48de27e86113479e8668242f8034404c12ecc5a9",
+      "imports": [
+        "dvc",
+        "dvc.repo",
+        "pygit2"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": ".5.3 and dvc depends on pylint==2.5.3, we can conclude that your requirements are unsatisfiable.\n#14 ERROR: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate setup.py --extra tests --override /override.txt /extra.in -o /environment.lock\" did not complete successfully: exit code: 1\n------\n > [resolve 2/2] RUN cd /src && uv pip compile -q --no-header --no-annotate setup.py --extra tests --override /override.txt /extra.in -o /environment.lock:\n2.892 error: No solution found when resolving dependencies\n2.892   cause: Because there is no version of pylint==2.5.3 and dvc depends on pylint==2.5.3, we can conclude that your requirements are unsatisfiable.\n------\nDockerfile:11\n--------------------\n   9 |     FROM base AS resolve\n  10 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/treeverse/dvc 2c81bf1748c9a857507ce80ed3587c8de9e0e46b && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = 2c81bf1748c9a857507ce80ed3587c8de9e0e46b\n  11 | >>> RUN cd /src && uv pip compile -q --no-header --no-annotate setup.py --extra tests --override /override.txt /extra.in -o /environment.lock\n  12 |     FROM base\n  13 |     COPY --from=resolve /environment.lock /environment.lock\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate setup.py --extra tests --override /override.txt /extra.in -o /environment.lock\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 25.0
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:50:44Z",
+      "inputs_sha256": "5006e5b7f71962ea03e378fea864e6c3c9737215e5fbbfe9dcee45077f8f67f0",
+      "before": "2c81bf1748c9a857507ce80ed3587c8de9e0e46b",
+      "after": "b87e76aa844926a15244066fac4032c66fba22d1",
+      "python_image": "python:3.8.7-buster@sha256:2b0938fa260b4afd9c9f460b48de27e86113479e8668242f8034404c12ecc5a9",
+      "imports": [
+        "dvc",
+        "dvc.repo",
+        "pygit2"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 86.9,
+        "before": 11.2,
+        "after": 10.6
+      }
+    },
+    {
+      "started_utc": "2027-01-01T19:01:56Z",
+      "inputs_sha256": "e416d72b7dc10cf311ead454490d85225bdb3bfd6775cd0c37c2486d650ab7ab",
+      "before": "2c81bf1748c9a857507ce80ed3587c8de9e0e46b",
+      "after": "b87e76aa844926a15244066fac4032c66fba22d1",
+      "python_image": "python:3.8.7-buster@sha256:2b0938fa260b4afd9c9f460b48de27e86113479e8668242f8034404c12ecc5a9",
+      "imports": [
+        "dvc",
+        "dvc.repo",
+        "pygit2",
+        "moto"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 74.3,
+        "before": 10.7,
+        "after": 6.1
+      }
+    }
+  ]
+}

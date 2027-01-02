@@ -1,0 +1,74 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/pola-rs/polars/pull/25016",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T19:37:06Z",
+      "inputs_sha256": "48f49a7e58ddb246558586fe826e71e0dc780a0fe5a3a8a72ae2e07757f7e101",
+      "before": "a3474bb4e2de5a6155bae8082e86b19cffa0f72b",
+      "after": "69b0e25ecbd57eed1a45419551e6a66f8aadc8c0",
+      "python_image": "python:3.12.12-bookworm@sha256:c0abd0758831ad99b7a29e0c1a875da9c4abb9a2e3f21e2eeb585dbcadfb6cd0",
+      "imports": [
+        "polars",
+        "_polars_runtime_64._polars_runtime_64"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": "ked (reason: backend deprecation) and only the following versions of polars-cloud are available:\n1.207              polars-cloud<=0.1.2\n1.207              polars-cloud==0.1.3\n1.207              polars-cloud>=0.1.4\n1.207          we can conclude that all of:\n1.207              polars-cloud<0.1.3\n1.207              polars-cloud>0.1.3,<=0.1.4\n1.207           cannot be used.\n1.207          And because polars-cloud==0.1.3 was yanked (reason: missing packaging), we can conclude that polars-cloud<=0.1.4 cannot be used.\n1.207          And because polars-cloud>=0.2.0 was yanked and you require polars-cloud, we can conclude that your requirements are unsatisfiable.\n------\nDockerfile:16\n--------------------\n  14 |     FROM base AS resolve\n  15 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/pola-rs/polars a3474bb4e2de5a6155bae8082e86b19cffa0f72b && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = a3474bb4e2de5a6155bae8082e86b19cffa0f72b\n  16 | >>> RUN cd /src && uv pip compile -q --no-header --no-annotate py-polars/requirements-dev.txt --override /overrides.in /extra.in -o /environment.lock\n  17 |     FROM base\n  18 |     COPY --from=resolve /environment.lock /environment.lock\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate py-polars/requirements-dev.txt --override /overrides.in /extra.in -o /environment.lock\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 50.7
+      }
+    },
+    {
+      "started_utc": "2027-01-02T03:48:57Z",
+      "inputs_sha256": "c2a5d657c5fd7b97c79eb796c958c4b941fe4676b1a3febaff10f5a79e596277",
+      "before": "a3474bb4e2de5a6155bae8082e86b19cffa0f72b",
+      "after": "69b0e25ecbd57eed1a45419551e6a66f8aadc8c0",
+      "python_image": "python:3.12.12-bookworm@sha256:c0abd0758831ad99b7a29e0c1a875da9c4abb9a2e3f21e2eeb585dbcadfb6cd0",
+      "imports": [
+        "polars",
+        "_polars_runtime_64._polars_runtime_64"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 152.4,
+        "before": 172.0,
+        "after": 169.1
+      }
+    },
+    {
+      "started_utc": "2027-01-02T04:48:42Z",
+      "inputs_sha256": "7e9a9959af74d29dd742adcb620983ebb651b8e068a9fbbca35676f5639c3a63",
+      "before": "a3474bb4e2de5a6155bae8082e86b19cffa0f72b",
+      "after": "69b0e25ecbd57eed1a45419551e6a66f8aadc8c0",
+      "python_image": "python:3.12.12-bookworm@sha256:c0abd0758831ad99b7a29e0c1a875da9c4abb9a2e3f21e2eeb585dbcadfb6cd0",
+      "imports": [
+        "polars",
+        "_polars_runtime_64._polars_runtime_64"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 69.2,
+        "before": 178.4,
+        "after": 167.5
+      }
+    },
+    {
+      "started_utc": "2027-01-02T05:11:01Z",
+      "inputs_sha256": "2e64ac9624187ce4122355e74a5dc75aaafbfa579665cf7766bfd39cd1ba4671",
+      "before": "a3474bb4e2de5a6155bae8082e86b19cffa0f72b",
+      "after": "69b0e25ecbd57eed1a45419551e6a66f8aadc8c0",
+      "python_image": "python:3.12.12-bookworm@sha256:c0abd0758831ad99b7a29e0c1a875da9c4abb9a2e3f21e2eeb585dbcadfb6cd0",
+      "imports": [
+        "polars",
+        "_polars_runtime_64._polars_runtime_64"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 49.4,
+        "before": 169.4,
+        "after": 157.2
+      }
+    }
+  ]
+}

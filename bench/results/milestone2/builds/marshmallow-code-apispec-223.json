@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/marshmallow-code/apispec/pull/223",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:46:21Z",
+      "inputs_sha256": "87685d2f3cedc2eb73a3ba52942fde2a95ba72c6193b4361fca0be22a16710da",
+      "before": "1e1e93d4bf710cff346962ac4707382e10032974",
+      "after": "1db29fe3a3840343a6031652cc8f30d93534bb13",
+      "python_image": "python:3.6.5-stretch@sha256:e848082d43737694694ab7054b9b41e2598af53ec8a9eaf43e2298c6f5e3873d",
+      "imports": [
+        "apispec"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 31.6,
+        "before": 4.5,
+        "after": 3.5
+      }
+    }
+  ]
+}

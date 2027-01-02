@@ -1,0 +1,25 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/mongodb/mongo-python-driver/pull/1703",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:37:19Z",
+      "inputs_sha256": "8bd8d1d0d72a22416b91e60289ff3409aa128a5c58d0e7b0327133970b76d767",
+      "before": "1d9adfa3b94758e135135dd8c154a4ac9edfbb46",
+      "after": "ff1d903bf2cc2036f398f7b873993a2614a987de",
+      "python_image": "python:3.12.4-bookworm@sha256:40eb6aea06bc8f9f1bb1f8467dd1f06f57cb7eba38a70e65e2d26effeaf737e8",
+      "imports": [
+        "pymongo",
+        "gridfs",
+        "bson._cbson",
+        "pymongo._cmessage"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.4,
+        "before": 6.7,
+        "after": 5.7
+      }
+    }
+  ]
+}

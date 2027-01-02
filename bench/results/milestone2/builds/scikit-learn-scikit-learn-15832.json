@@ -1,0 +1,44 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/scikit-learn/scikit-learn/pull/15832",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T19:45:34Z",
+      "inputs_sha256": "3f2e5b2d06abfb44259b4cb1be2a1997d9ab903e9365b83e8038a56d2a3f4ff9",
+      "before": "9d61fe031724634d412ac8107b0542139e901aca",
+      "after": "29932e690e00fa0c610a8fba2dfb0abc1d66cbac",
+      "python_image": "python:3.8.0-buster@sha256:149ca71b51adeb687c69b59bb81d498fc986d44141b95e63fb3c97e09ba4fe32",
+      "imports": [
+        "sklearn",
+        "sklearn.tree",
+        "sklearn.svm"
+      ],
+      "state": "failed",
+      "stage": "after",
+      "cause": "2dfb0abc1d66cbac && git checkout -q FETCH_HEAD && test \\\"$(git rev-parse HEAD)\\\" = 29932e690e00fa0c610a8fba2dfb0abc1d66cbac\" did not complete successfully: exit code: 128\n------\n > [2/4] RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/scikit-learn/scikit-learn 29932e690e00fa0c610a8fba2dfb0abc1d66cbac && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = 29932e690e00fa0c610a8fba2dfb0abc1d66cbac:\n10806.4 fatal: unable to access 'https://github.com/scikit-learn/scikit-learn/': GnuTLS recv error (-110): The TLS connection was non-properly terminated.\n------\nDockerfile:2\n--------------------\n   1 |     FROM diffwitness-scikit-learn-env:9d61fe031724\n   2 | >>> RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/scikit-learn/scikit-learn 29932e690e00fa0c610a8fba2dfb0abc1d66cbac && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = 29932e690e00fa0c610a8fba2dfb0abc1d66cbac\n   3 |     RUN cd /src && uv pip compile -q --no-header --no-annotate setup.py /extra.in -o /declared.lock\n   4 |     RUN cd /src && python setup.py build_ext --inplace -j 4\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/scikit-learn/scikit-learn 29932e690e00fa0c610a8fba2dfb0abc1d66cbac && git checkout -q FETCH_HEAD && test \\\"$(git rev-parse HEAD)\\\" = 29932e690e00fa0c610a8fba2dfb0abc1d66cbac\" did not complete successfully: exit code: 128",
+      "build_seconds": {
+        "environment": 371.5,
+        "before": 75.0,
+        "after": 151.1
+      }
+    },
+    {
+      "started_utc": "2027-01-02T04:37:50Z",
+      "inputs_sha256": "3f2e5b2d06abfb44259b4cb1be2a1997d9ab903e9365b83e8038a56d2a3f4ff9",
+      "before": "9d61fe031724634d412ac8107b0542139e901aca",
+      "after": "29932e690e00fa0c610a8fba2dfb0abc1d66cbac",
+      "python_image": "python:3.8.0-buster@sha256:149ca71b51adeb687c69b59bb81d498fc986d44141b95e63fb3c97e09ba4fe32",
+      "imports": [
+        "sklearn",
+        "sklearn.tree",
+        "sklearn.svm"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 294.0,
+        "before": 37.1,
+        "after": 42.5
+      }
+    }
+  ]
+}

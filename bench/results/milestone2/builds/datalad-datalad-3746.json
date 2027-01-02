@@ -1,0 +1,23 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/datalad/datalad/pull/3746",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:47:03Z",
+      "inputs_sha256": "016ac432b62763640b143f1a3cab3cc2bc124ff89806e9d80d82c5c8ca3d278d",
+      "before": "acfc6f1455f3c1c20a93cc3ec9cba475fad7f60c",
+      "after": "a43da55f2b0814816a39b53f7db4e6b705b04e59",
+      "python_image": "python:3.7.4-buster@sha256:a4a5652675afc5d78c16f351fa5fc0ce581b33e1406cf753d24c41cd15da2838",
+      "imports": [
+        "datalad",
+        "datalad.api"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 102.1,
+        "before": 11.6,
+        "after": 13.0
+      }
+    }
+  ]
+}

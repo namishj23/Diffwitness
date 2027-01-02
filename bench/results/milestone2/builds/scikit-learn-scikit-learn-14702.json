@@ -1,0 +1,24 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/scikit-learn/scikit-learn/pull/14702",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T19:38:50Z",
+      "inputs_sha256": "d899441fbc588ae34d1d85bc40e00718146b8a5a2c8116606733e1d8d244b3ed",
+      "before": "7effc37174ff82e2252a7f4ff442a2bc7562ea0b",
+      "after": "a91bae74aaca4979f5d927db327654b1d8e3ae58",
+      "python_image": "python:3.7.5-buster@sha256:f2b8ab91d713a2556c217987835696fe068adf201891736fe3c4af0a100425f2",
+      "imports": [
+        "sklearn",
+        "sklearn.tree",
+        "sklearn.svm"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 325.7,
+        "before": 41.2,
+        "after": 35.7
+      }
+    }
+  ]
+}

@@ -14,20 +14,24 @@ import fcntl
 import hashlib
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple
 
 from bench.build_recipes import BuildPlan, load
 from bench.pairs import PairError, Versions, load_versions, result_path
+from bench.recipes import MODULES
+from bench.recipes import PLANS as EARLIER_PLANS
 from sandbox.client import STAGING_ROOT, SandboxError
 from sandbox.project import (
-    ENVIRONMENT, BuildFailure, build_versions, environment_dockerfile, version_dockerfile,
+    ENVIRONMENT, SOURCE, BuildFailure, build_versions, environment_dockerfile, version_dockerfile,
 )
-from sandbox.results import BEFORE
+from sandbox.results import AFTER, BEFORE
 from sandbox.runner import Limits, Outcome, run_in_sandbox
 
 RECORD_FORMAT = "diffwitness-build/1"
 SUMMARY_FORMAT = "diffwitness-builds/1"
+SOURCES_FORMAT = "diffwitness-sources/1"
 BUILT, FAILED = "built", "failed"
 MAX_BUILDS = 4  # at once on this machine, over all processes
 IMPORT_LIMITS = Limits(seconds=180, memory_mib=2048, cpus=2, processes=256)
@@ -74,14 +78,29 @@ def inputs_fingerprint(plan: BuildPlan, versions: Versions) -> str:
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 
+def module_file(image: str, module: str) -> str:
+    """The real path a module would be loaded from, with links followed. Does not run its code."""
+    code = ("import os, sys; from importlib.util import find_spec; s = find_spec(sys.argv[1]); "
+            "print(s and os.path.realpath(s.origin or list(s.submodule_search_locations)[0]))")
+    result = run_in_sandbox(image, ["python", "-c", code, module], limits=IMPORT_LIMITS)
+    if result.outcome is not Outcome.EXITED or result.exit_code != 0:
+        raise SandboxError(f"cannot look up {module} in {image}: {result.stderr[-500:]!r}")
+    return result.stdout.decode("utf-8").strip()
+
+
 def build_and_import(plan: BuildPlan, versions: Versions) -> Dict[str, float]:
     """Build both versions, then import the project and pytest on the before version only.
 
     The after version is not checked beyond its build. Dropping a PR because it broke an import
-    would hide the fault the tool should find.
+    would hide the fault the tool should find. What is checked on both is that the project comes
+    from the PR's source: another package can bring in a released copy of it.
     """
     images, seconds = build_versions(
         plan.recipe, versions.before, versions.after, versions.merged_at)
+    for side in (BEFORE, AFTER):
+        found = module_file(images[side], plan.imports[0].split(".")[0])
+        if not found.startswith(SOURCE + "/"):
+            raise BuildFailure(f"{side} source", seconds, f"the project is loaded from {found}")
     lines = "; ".join(f"import {name}" for name in (*plan.imports, "pytest"))
     result = run_in_sandbox(images[BEFORE], ["python", "-c", lines], limits=IMPORT_LIMITS)
     if result.outcome is not Outcome.EXITED or result.exit_code != 0:
@@ -177,3 +196,41 @@ def summarise(
         side_counts[state] += 1
         side_counts["total"] += 1
     return {"format": SUMMARY_FORMAT, "counts": counts, "prs": entries}
+
+
+def check_sources(orion_dir: Path, results: Path, log: Callable[[str], None] = print
+                  ) -> Dict[str, Any]:
+    """Look up, in the images that exist now, where each built PR's project is loaded from.
+
+    Repeats the check of build_and_import for images that were built before it was added,
+    including those of milestone 1.
+    """
+    jobs = []
+    for url, plan in load()[0].items():
+        attempts = load_attempts(result_path(results, url), url)
+        if attempts and attempts[-1]["state"] == BUILT:
+            jobs.append((url, plan.recipe.repository, plan.imports[0].split(".")[0], "source"))
+    for url, earlier in EARLIER_PLANS.items():
+        name = earlier.recipe.repository.split("github.com/")[1]
+        if name in MODULES:  # the others did not build
+            jobs.append((url, earlier.recipe.repository, MODULES[name], ""))
+
+    def one(job: Tuple[str, str, str, str]) -> Dict[str, Any]:
+        url, repository, module, suffix = job
+        versions = load_versions(orion_dir, url)
+        name = "diffwitness-" + repository.rsplit("/", 1)[1].lower()
+        entry = {"pr": url, "module": module}
+        for side, commit in ((BEFORE, versions.before), (AFTER, versions.after)):
+            tag = f"{name}:{commit[:12]}-{side}-{suffix or versions.before[:12]}"
+            entry[side] = module_file(tag, module)
+        entry["own_source"] = all(entry[x].startswith(SOURCE + "/") for x in (BEFORE, AFTER))
+        return entry
+
+    with ThreadPoolExecutor(8) as pool:
+        entries = sorted(pool.map(one, jobs), key=lambda entry: entry["pr"])
+    wrong = [entry for entry in entries if not entry["own_source"]]
+    log(f"{len(entries) - len(wrong)} of {len(entries)} built PRs load the project from their own "
+        "source in both versions")
+    for entry in wrong:
+        log(f"  not from the PR: {entry}")
+    return {"format": SOURCES_FORMAT, "prs": entries}

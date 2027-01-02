@@ -1,0 +1,23 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/krkn-chaos/krkn/pull/292",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:33:09Z",
+      "inputs_sha256": "ce52afcbc45f5a665ccb34d47f39438362c319009d12e393304e626255e77bab",
+      "before": "f7e27a215e848da79ac6d5f4395e6c9d7df10f09",
+      "after": "6c75d3dddb797a00975948368f27661fd0c50e8d",
+      "python_image": "python:3.9.13-bullseye@sha256:ad3d66018953141b57523c81919695d4c6611313c563c91591496212b5ca1ffd",
+      "imports": [
+        "kraken",
+        "kraken.plugins"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 31.9,
+        "before": 14.7,
+        "after": 12.4
+      }
+    }
+  ]
+}

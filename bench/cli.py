@@ -7,6 +7,7 @@
     python3 -m bench evaluate               # run or resume the 20 sampled PRs (Docker)
     python3 -m bench regression             # run the known regression's test (Docker)
     python3 -m bench builds [PR_URL ...]    # check which planned PRs build (Docker)
+    python3 -m bench builds --check-source  # confirm that images hold the PRs' own code (Docker)
     python3 -m bench builds --summary       # write the list of all 154 PRs and their state
     uv run python -m bench baseline         # ask the model about the 40 tuning PRs (costs money)
     uv run python -m bench baseline --dry-run   # show what it could cost, and send nothing
@@ -27,7 +28,7 @@ import tempfile
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
-from bench.builds import run_builds, summarise
+from bench.builds import check_sources, run_builds, summarise
 from bench.evaluate import INDEX_NAME, evaluate
 from bench.identity import (
     IdentityError,
@@ -59,6 +60,7 @@ DEFAULT_SPLIT = Path("bench/data/split.json")
 DEFAULT_RESULTS = Path("bench/results/milestone1")
 DEFAULT_BUILDS = Path("bench/results/milestone2/builds")
 BUILD_SUMMARY = "builds.json"  # beside the folder of build records
+SOURCE_CHECK = "source-check.json"
 # One log for the whole project, and no option to change it: another folder would be another cap.
 DEFAULT_CALLS = Path("bench/results/model-calls")
 DEFAULT_ANSWERS = Path("bench/results/milestone2/baseline.json")
@@ -177,6 +179,10 @@ def _evaluate(args: argparse.Namespace) -> int:
 
 def _builds(args: argparse.Namespace) -> int:
     verify_checkout(args.orion)
+    if args.check_source:
+        sources = check_sources(args.orion, args.results)
+        write_atomically(args.results.parent / SOURCE_CHECK, json.dumps(sources, indent=2) + "\n")
+        return EXIT_OK if all(pr["own_source"] for pr in sources["prs"]) else EXIT_DIFFERS
     if not args.summary:
         run_builds(args.orion, args.results, write_atomically, args.prs or None,
                    args.retry_failed)
@@ -279,7 +285,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     builds_cmd = commands.add_parser("builds", help="check which PRs build on both versions")
     builds_cmd.add_argument("prs", nargs="*", help="PR links (default: every planned PR)")
-    builds_cmd.add_argument("--summary", action="store_true", help="only write the list")
+    what = builds_cmd.add_mutually_exclusive_group()
+    what.add_argument("--summary", action="store_true", help="only write the list")
+    what.add_argument("--check-source", action="store_true",
+                      help="only check where built images load the project from")
     builds_cmd.add_argument("--retry-failed", action="store_true")
     builds_cmd.add_argument("--orion", type=Path, default=DEFAULT_ORION)
     builds_cmd.add_argument("--split", type=Path, default=DEFAULT_SPLIT)

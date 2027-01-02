@@ -1,0 +1,57 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/pandas-dev/pandas/pull/61985",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T19:04:38Z",
+      "inputs_sha256": "60e614403f0a461ce248d8ac1c38f97740934d06d90de180b9bb6bfa362a6e34",
+      "before": "712b2f62a84c2d712bc60e07a2a0bd70e6fea2c5",
+      "after": "1bd183007b2dded1c712afb29ca90611908ac87e",
+      "python_image": "python:3.12.11-bookworm@sha256:13c9584604a99ca134c4f41800f74ffc64ee6ac8cf555cf1e704a6087fc84f12",
+      "imports": [
+        "pandas",
+        "pandas._libs.algos"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 28.1,
+        "before": 109.8,
+        "after": 74.6
+      }
+    },
+    {
+      "started_utc": "2027-01-02T04:45:44Z",
+      "inputs_sha256": "d731e019734acb1fa4ad8a351dc26857a537284e7d767ba105dc47a16ade8ec6",
+      "before": "712b2f62a84c2d712bc60e07a2a0bd70e6fea2c5",
+      "after": "1bd183007b2dded1c712afb29ca90611908ac87e",
+      "python_image": "python:3.12.11-bookworm@sha256:13c9584604a99ca134c4f41800f74ffc64ee6ac8cf555cf1e704a6087fc84f12",
+      "imports": [
+        "pandas",
+        "pandas._libs.algos"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 27.1,
+        "before": 72.7,
+        "after": 75.8
+      }
+    },
+    {
+      "started_utc": "2027-01-02T04:58:35Z",
+      "inputs_sha256": "c35854e44635a566a8cc2f33d2ebfe313b0ba21225aa961b8e54cee51b82bc56",
+      "before": "712b2f62a84c2d712bc60e07a2a0bd70e6fea2c5",
+      "after": "1bd183007b2dded1c712afb29ca90611908ac87e",
+      "python_image": "python:3.12.11-bookworm@sha256:13c9584604a99ca134c4f41800f74ffc64ee6ac8cf555cf1e704a6087fc84f12",
+      "imports": [
+        "pandas",
+        "pandas._libs.algos"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 23.1,
+        "before": 75.6,
+        "after": 75.9
+      }
+    }
+  ]
+}

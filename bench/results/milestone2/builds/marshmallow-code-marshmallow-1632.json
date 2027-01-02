@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/marshmallow-code/marshmallow/pull/1632",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:33:37Z",
+      "inputs_sha256": "17f7fe86600bfe40e46e0aa5aa7e6d4e09e51e5d97f8c5499d6dbff9f4572c6d",
+      "before": "15f12041ce2422af7c8299eb0b327275924836e5",
+      "after": "356e21b9ee5a9f8a0a739b96a1bc58fc073e53ab",
+      "python_image": "python:3.13.1-bookworm@sha256:331d6556baf032897f36a9ef4b52688d7f4809d14927dab9fb2400651e4aaa89",
+      "imports": [
+        "marshmallow"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.0,
+        "before": 3.7,
+        "after": 6.0
+      }
+    }
+  ]
+}

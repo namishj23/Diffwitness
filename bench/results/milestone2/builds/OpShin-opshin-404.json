@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/OpShin/opshin/pull/404",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:32:51Z",
+      "inputs_sha256": "457f27cebe6d2f01e12877ecf9cf81f0732a7883e67ba244f99c51fb19fcf946",
+      "before": "fd297fbdebe44b7b781ef34510850ed16c3291dc",
+      "after": "6f99124f990f47557a65d95c372788e5733e664e",
+      "python_image": "python:3.11.9-bookworm@sha256:c95170ff7d59de63e9445d3d503644a635c1b8cb7f4fa99f19a1c76da92a849a",
+      "imports": [
+        "opshin"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 8.0,
+        "before": 5.0,
+        "after": 3.9
+      }
+    }
+  ]
+}

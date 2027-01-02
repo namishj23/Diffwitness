@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/meltano/sdk/pull/1752",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:38:20Z",
+      "inputs_sha256": "7e59a0905298dde219d3b6980e42c4902aabdafcbccc9790f779856d04ecccd1",
+      "before": "cf5743901c1b87ad9691e0136b1b08fb42680a6e",
+      "after": "6296599a6955d8239e04cfb7ccaa0963dcc0ae4b",
+      "python_image": "python:3.11.4-bookworm@sha256:d7df302a1bcf4db50650da79c174f5d8d973fa4753e0275696644c5bdb477c00",
+      "imports": [
+        "singer_sdk"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 34.2,
+        "before": 5.0,
+        "after": 4.6
+      }
+    }
+  ]
+}

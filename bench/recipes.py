@@ -238,6 +238,18 @@ PLANS: Dict[str, PairPlan] = {
     ),
 }
 
+# The main module of each repository above, for the check that images hold the PR's own code.
+# The Home Assistant component runs inside Home Assistant, through a link to the PR's source.
+MODULES: Dict[str, str] = {
+    "ManimCommunity/manim": "manim",
+    "basnijholt/adaptive-lighting": "homeassistant.components.adaptive_lighting",
+    "cookiecutter/cookiecutter": "cookiecutter", "huggingface/datasets": "datasets",
+    "minio/minio-py": "minio", "mongodb/mongo-python-driver": "pymongo",
+    "pipecat-ai/pipecat": "pipecat", "pylint-dev/astroid": "astroid", "pypa/pipenv": "pipenv",
+    "pytest-dev/pytest": "_pytest", "pytest-dev/pytest-xdist": "xdist", "saltstack/salt": "salt",
+    "sympy/sympy": "sympy", "tortoise/tortoise-orm": "tortoise", "urwid/urwid": "urwid",
+}
+
 # Where the benchmark's before and after commits do not match the PR (DECISIONS.md D27).
 _LAST_COMMIT_ONLY = "the recorded pair covers only the PR's last commit"
 _UNRELATED = "the recorded pair also contains unrelated upstream changes"

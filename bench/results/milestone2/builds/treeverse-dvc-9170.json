@@ -1,0 +1,40 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/treeverse/dvc/pull/9170",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:44:16Z",
+      "inputs_sha256": "68c9bac75d86862cd1aced8f1b2282ecb131da27662b411151b5bf22b07823fe",
+      "before": "58f74ae543439c503d634c58b14117622b192c54",
+      "after": "ec090c5680c490f34339edf3beaf9b40a90397a9",
+      "python_image": "python:3.11.3-bullseye@sha256:13927a8172d13b6cdc87f50bf0a38ff4eceef05262f83870c9f6474d16117687",
+      "imports": [
+        "dvc",
+        "dvc.repo"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 10.9,
+        "before": 4.8,
+        "after": 6.3
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:58:36Z",
+      "inputs_sha256": "8a08a99349ab79d9208c77836db632abffe963bd7c538eb9578e6b5bb050d9e1",
+      "before": "58f74ae543439c503d634c58b14117622b192c54",
+      "after": "ec090c5680c490f34339edf3beaf9b40a90397a9",
+      "python_image": "python:3.11.3-bullseye@sha256:13927a8172d13b6cdc87f50bf0a38ff4eceef05262f83870c9f6474d16117687",
+      "imports": [
+        "dvc",
+        "dvc.repo"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 10.9,
+        "before": 4.8,
+        "after": 4.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/microsoft/graphrag/pull/1209",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:32:12Z",
+      "inputs_sha256": "0ea67cd09b1f62dabd867d40a930aa0e6b30a0b1b84d539e8e8bdfe1bf981f8b",
+      "before": "f518c8b80b923fab65e2f5b7b0b5f95386d33785",
+      "after": "dda4edd0fd2ad2665045a1689f14e68a198d6a7a",
+      "python_image": "python:3.11.10-bookworm@sha256:5e5ef24d131e78708b5947823f2830ab42328132b6caff002bf6481d64b99593",
+      "imports": [
+        "graphrag"
+      ],
+      "state": "failed",
+      "stage": "environment",
+      "cause": "No solution found when resolving dependencies\n#11 2.371   cause: Because there are no versions of lancedb and graphrag depends on lancedb>=0.13.0,<0.14.0, we can conclude that your requirements are unsatisfiable.\n#11 ERROR: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\" did not complete successfully: exit code: 1\n------\n > [resolve 2/2] RUN cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock:\n2.371 error: No solution found when resolving dependencies\n2.371   cause: Because there are no versions of lancedb and graphrag depends on lancedb>=0.13.0,<0.14.0, we can conclude that your requirements are unsatisfiable.\n------\nDockerfile:10\n--------------------\n   8 |     FROM base AS resolve\n   9 |     RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/microsoft/graphrag f518c8b80b923fab65e2f5b7b0b5f95386d33785 && git checkout -q FETCH_HEAD && test \"$(git rev-parse HEAD)\" = f518c8b80b923fab65e2f5b7b0b5f95386d33785\n  10 | >>> RUN cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\n  11 |     FROM base\n  12 |     COPY --from=resolve /environment.lock /environment.lock\n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c cd /src && uv pip compile -q --no-header --no-annotate pyproject.toml /extra.in -o /environment.lock\" did not complete successfully: exit code: 1",
+      "build_seconds": {
+        "environment": 5.0
+      }
+    }
+  ]
+}

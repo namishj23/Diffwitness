@@ -1,0 +1,1715 @@
+{
+  "format": "diffwitness-builds/1",
+  "counts": {
+    "final": {
+      "built": 113,
+      "failed": 1,
+      "not tried": 0,
+      "total": 114
+    },
+    "tuning": {
+      "built": 37,
+      "failed": 3,
+      "not tried": 0,
+      "total": 40
+    }
+  },
+  "prs": [
+    {
+      "pr": "https://github.com/agronholm/anyio/pull/779",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 22.7,
+        "before": 5.0,
+        "after": 3.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/aio-libs/aiohttp/pull/5498",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 30.9,
+        "before": 11.2,
+        "after": 12.6
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/aio-libs/yarl/pull/954",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.2,
+        "before": 7.5,
+        "after": 6.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/basnijholt/adaptive-lighting/pull/590",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 33.6,
+        "before": 4.5,
+        "after": 4.5
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/bbolli/tumblr-utils/pull/209",
+      "split": "final",
+      "state": "failed",
+      "stage": "before import",
+      "named_cause": "its scripts run only on Python 2, for which uv installs no packages, so pytest is missing",
+      "build_seconds": {
+        "environment": 18.5,
+        "before": 1.8,
+        "after": 6.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/celery/celery/pull/8058",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 28.4,
+        "before": 4.2,
+        "after": 4.6
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/celery/celery/pull/8064",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 11.5,
+        "before": 5.7,
+        "after": 4.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/celery/celery/pull/9430",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 15.3,
+        "before": 10.3,
+        "after": 5.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/celery/kombu/pull/1595",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 30.1,
+        "before": 7.8,
+        "after": 6.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/celery/kombu/pull/1694",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 40.7,
+        "before": 4.2,
+        "after": 4.6
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/cookiecutter/cookiecutter/pull/1997",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.6,
+        "before": 4.9,
+        "after": 4.5
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/coveragepy/coveragepy/pull/1851",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.6,
+        "before": 6.0,
+        "after": 6.1
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/dask/pull/9302",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 31.2,
+        "before": 5.9,
+        "after": 6.0
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/dask/pull/11736",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 33.2,
+        "before": 5.5,
+        "after": 5.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/6016",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 33.0,
+        "before": 5.5,
+        "after": 4.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/6975",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 29.7,
+        "before": 7.3,
+        "after": 4.2
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/7007",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 29.1,
+        "before": 5.2,
+        "after": 4.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/7075",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 28.3,
+        "before": 6.1,
+        "after": 5.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/8511",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 26.2,
+        "before": 5.7,
+        "after": 4.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/8793",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 24.0,
+        "before": 5.4,
+        "after": 5.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/8810",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 19.3,
+        "before": 5.2,
+        "after": 6.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/8823",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 21.8,
+        "before": 5.6,
+        "after": 6.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/8968",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 19.7,
+        "before": 4.8,
+        "after": 5.6
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/datalad/datalad/pull/3746",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 102.1,
+        "before": 11.6,
+        "after": 13.0
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/elastic/apm-agent-python/pull/1938",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 14.6,
+        "before": 4.0,
+        "after": 3.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/fastapi-users/fastapi-users/pull/636",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 44.7,
+        "before": 10.1,
+        "after": 4.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/fastapi/fastapi/pull/10895",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 11.9,
+        "before": 5.8,
+        "after": 6.2
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/fastapi/fastapi/pull/11867",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 12.8,
+        "before": 6.7,
+        "after": 6.1
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/fsspec/filesystem_spec/pull/1047",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 72.3,
+        "before": 5.8,
+        "after": 6.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/fsspec/filesystem_spec/pull/1377",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 89.7,
+        "before": 6.4,
+        "after": 5.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/fsspec/filesystem_spec/pull/1436",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 85.4,
+        "before": 5.2,
+        "after": 6.1
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/fsspec/filesystem_spec/pull/1576",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 107.4,
+        "before": 5.7,
+        "after": 4.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/fsspec/filesystem_spec/pull/1631",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 88.5,
+        "before": 4.8,
+        "after": 4.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/GitGuardian/ggshield/pull/290",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.8,
+        "before": 4.7,
+        "after": 5.0
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/hangoutsbot/hangoutsbot/pull/776",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 22.6,
+        "before": 5.5,
+        "after": 5.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/huggingface/datasets/pull/6165",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 10.2,
+        "before": 5.2,
+        "after": 5.1
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/keras-team/keras/pull/20064",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 163.7,
+        "before": 5.8,
+        "after": 6.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/keras-team/keras/pull/20736",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 128.6,
+        "before": 5.8,
+        "after": 5.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/Kludex/starlette/pull/2815",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 7.0,
+        "before": 3.6,
+        "after": 3.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/Kludex/uvicorn/pull/1916",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 19.5,
+        "before": 7.8,
+        "after": 7.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/Kludex/uvicorn/pull/2243",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 14.3,
+        "before": 6.9,
+        "after": 7.1
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/krkn-chaos/krkn/pull/292",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 31.9,
+        "before": 14.7,
+        "after": 12.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/ManimCommunity/manim/pull/3520",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 43.1,
+        "before": 4.9,
+        "after": 5.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/ManimCommunity/manim/pull/3524",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 33.6,
+        "before": 6.5,
+        "after": 6.2
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/marshmallow-code/apispec/pull/223",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 31.6,
+        "before": 4.5,
+        "after": 3.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/marshmallow-code/marshmallow/pull/1632",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.0,
+        "before": 3.7,
+        "after": 6.0
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/marshmallow-code/marshmallow/pull/2771",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.7,
+        "before": 2.8,
+        "after": 3.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/meltano/sdk/pull/1752",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 34.2,
+        "before": 5.0,
+        "after": 4.6
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/meltano/sdk/pull/3023",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 39.2,
+        "before": 6.0,
+        "after": 5.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/microsoft/graphrag/pull/783",
+      "split": "tuning",
+      "state": "failed",
+      "stage": "environment build",
+      "named_cause": "a required package version no longer exists: lancedb 0.11 was removed from PyPI",
+      "build_seconds": {
+        "environment": 3.2
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/microsoft/graphrag/pull/1179",
+      "split": "tuning",
+      "state": "failed",
+      "stage": "environment build",
+      "named_cause": "a required package version no longer exists: lancedb 0.13 was removed from PyPI",
+      "build_seconds": {
+        "environment": 5.5
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/microsoft/graphrag/pull/1209",
+      "split": "tuning",
+      "state": "failed",
+      "stage": "environment",
+      "named_cause": "a required package version no longer exists: lancedb 0.13 was removed from PyPI",
+      "build_seconds": {
+        "environment": 5.0
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/mikf/gallery-dl/pull/5824",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.8,
+        "before": 2.4,
+        "after": 3.1
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/minio/minio-py/pull/1253",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.0,
+        "before": 3.7,
+        "after": 3.3
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/1703",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.4,
+        "before": 6.7,
+        "after": 5.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/1735",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.5,
+        "before": 10.4,
+        "after": 5.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/1951",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.0,
+        "before": 4.3,
+        "after": 4.1
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/1979",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.2,
+        "before": 6.0,
+        "after": 4.4
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/2004",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.9,
+        "before": 5.6,
+        "after": 7.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/MozillaSecurity/grizzly/pull/441",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 7.4,
+        "before": 4.7,
+        "after": 4.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/MozillaSecurity/grizzly/pull/443",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.6,
+        "before": 3.7,
+        "after": 4.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/6682",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 21.9,
+        "before": 4.5,
+        "after": 3.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/6759",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 38.4,
+        "before": 4.0,
+        "after": 3.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/6814",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 21.0,
+        "before": 4.1,
+        "after": 4.0
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/6841",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 36.2,
+        "before": 4.7,
+        "after": 5.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/6941",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 24.9,
+        "before": 4.5,
+        "after": 6.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7019",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 25.5,
+        "before": 5.1,
+        "after": 4.1
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7059",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 20.0,
+        "before": 6.0,
+        "after": 4.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7338",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 21.6,
+        "before": 4.6,
+        "after": 4.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7414",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 21.4,
+        "before": 4.0,
+        "after": 3.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7424",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 22.3,
+        "before": 3.6,
+        "after": 4.2
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7447",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 21.9,
+        "before": 5.2,
+        "after": 4.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7739",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 30.4,
+        "before": 4.1,
+        "after": 3.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/opendatateam/udata/pull/2913",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 85.8,
+        "before": 4.6,
+        "after": 5.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/OpShin/opshin/pull/404",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 8.0,
+        "before": 5.0,
+        "after": 3.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pandas-dev/pandas/pull/61985",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 23.1,
+        "before": 75.6,
+        "after": 75.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pex-tool/pex/pull/1811",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.2,
+        "before": 5.0,
+        "after": 3.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pipecat-ai/pipecat/pull/2358",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 14.3,
+        "before": 160.1,
+        "after": 158.7
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/pola-rs/polars/pull/25016",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 49.4,
+        "before": 169.4,
+        "after": 157.2
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/py-pdf/fpdf2/pull/1179",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 161.1,
+        "before": 7.5,
+        "after": 6.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pydata/xarray/pull/3936",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 432.2,
+        "before": 76.6,
+        "after": 78.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pydata/xarray/pull/6389",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 69.0,
+        "before": 6.1,
+        "after": 5.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pydata/xarray/pull/8575",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 95.4,
+        "before": 5.9,
+        "after": 5.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pydata/xarray/pull/9369",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 93.9,
+        "before": 4.7,
+        "after": 5.0
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pydata/xarray/pull/9530",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 94.9,
+        "before": 5.3,
+        "after": 5.2
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/astroid/pull/1617",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 7.1,
+        "before": 5.1,
+        "after": 5.2
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/astroid/pull/2459",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.6,
+        "before": 4.3,
+        "after": 4.5
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/5158",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 23.7,
+        "before": 5.1,
+        "after": 5.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/5201",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 11.8,
+        "before": 4.8,
+        "after": 6.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/5402",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 23.9,
+        "before": 5.9,
+        "after": 4.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/5640",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 29.6,
+        "before": 6.1,
+        "after": 5.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/5662",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 9.5,
+        "before": 7.5,
+        "after": 6.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/7036",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 14.3,
+        "before": 10.5,
+        "after": 9.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/7386",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 9.4,
+        "before": 6.0,
+        "after": 7.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/7509",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 12.5,
+        "before": 7.4,
+        "after": 9.6
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/7520",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 11.6,
+        "before": 7.7,
+        "after": 7.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/9728",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 10.8,
+        "before": 6.2,
+        "after": 6.2
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/10044",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 8.7,
+        "before": 7.3,
+        "after": 8.2
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/10075",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 11.1,
+        "before": 8.5,
+        "after": 5.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pymeasure/pymeasure/pull/1004",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 82.8,
+        "before": 6.0,
+        "after": 4.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pymeasure/pymeasure/pull/1043",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 39.7,
+        "before": 4.8,
+        "after": 5.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pypa/pipenv/pull/6057",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.1,
+        "before": 7.8,
+        "after": 6.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pypa/pipenv/pull/6178",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.3,
+        "before": 8.2,
+        "after": 8.0
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/pypa/pipenv/pull/6208",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 5.6,
+        "before": 7.8,
+        "after": 8.0
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/pypa/pipenv/pull/6279",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.8,
+        "before": 8.1,
+        "after": 6.6
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pypa/setuptools-scm/pull/148",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 20.2,
+        "before": 2.5,
+        "after": 2.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/pytest-dev/pytest/pull/11721",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.9,
+        "before": 5.6,
+        "after": 5.7
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/pytest-dev/pytest-xdist/pull/824",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.0,
+        "before": 5.2,
+        "after": 4.3
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/python-telegram-bot/python-telegram-bot/pull/4462",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 14.2,
+        "before": 6.1,
+        "after": 4.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/RDFLib/rdflib/pull/2869",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.2,
+        "before": 8.2,
+        "after": 7.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/RDFLib/rdflib/pull/2925",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 8.2,
+        "before": 7.8,
+        "after": 10.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/reflex-dev/reflex/pull/4322",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 20.0,
+        "before": 4.7,
+        "after": 6.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/saltstack/salt/pull/59943",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 56.0,
+        "before": 12.3,
+        "after": 16.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/saltstack/salt/pull/61896",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 15.9,
+        "before": 10.5,
+        "after": 13.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/saltstack/salt/pull/62043",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 17.1,
+        "before": 14.8,
+        "after": 20.8
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/scikit-learn/scikit-learn/pull/10830",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 400.1,
+        "before": 45.8,
+        "after": 45.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/scikit-learn/scikit-learn/pull/14702",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 325.7,
+        "before": 41.2,
+        "after": 35.7
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/scikit-learn/scikit-learn/pull/15832",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 294.0,
+        "before": 37.1,
+        "after": 42.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/scikit-learn/scikit-learn/pull/28348",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 94.9,
+        "before": 154.8,
+        "after": 133.1
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/scrapy/scrapy/pull/5971",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 19.7,
+        "before": 6.2,
+        "after": 7.0
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/sherlock-project/sherlock/pull/2111",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 8.6,
+        "before": 3.9,
+        "after": 3.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/sympy/sympy/pull/19425",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 11.9,
+        "before": 15.9,
+        "after": 14.2
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/sympy/sympy/pull/19548",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 8.7,
+        "before": 11.0,
+        "after": 5.1
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/sympy/sympy/pull/21589",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 12.0,
+        "before": 9.3,
+        "after": 14.9
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/sympy/sympy/pull/21626",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 8.0,
+        "before": 10.9,
+        "after": 5.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/sympy/sympy/pull/22286",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 25.2,
+        "before": 7.3,
+        "after": 11.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/tortoise/tortoise-orm/pull/1756",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.3,
+        "before": 4.9,
+        "after": 4.3
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/tortoise/tortoise-orm/pull/1765",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.3,
+        "before": 3.8,
+        "after": 3.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/tortoise/tortoise-orm/pull/1779",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 7.6,
+        "before": 4.6,
+        "after": 3.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/5403",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 74.3,
+        "before": 10.7,
+        "after": 6.1
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/5812",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 80.5,
+        "before": 12.0,
+        "after": 5.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/7724",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 20.5,
+        "before": 9.9,
+        "after": 8.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/8024",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 14.6,
+        "before": 6.9,
+        "after": 5.6
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/8067",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 16.4,
+        "before": 5.7,
+        "after": 6.6
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9041",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 14.6,
+        "before": 4.7,
+        "after": 4.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9146",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 13.5,
+        "before": 4.6,
+        "after": 5.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9170",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 10.9,
+        "before": 4.8,
+        "after": 4.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9246",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 9.6,
+        "before": 4.2,
+        "after": 4.2
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9271",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 12.7,
+        "before": 4.3,
+        "after": 4.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9391",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 14.8,
+        "before": 4.5,
+        "after": 4.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9424",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 10.2,
+        "before": 4.5,
+        "after": 5.0
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/10923",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 13.6,
+        "before": 5.2,
+        "after": 4.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/typeddjango/django-stubs/pull/1805",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 18.1,
+        "before": 6.8,
+        "after": 5.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/urwid/urwid/pull/809",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 4.4,
+        "before": 5.6,
+        "after": 4.6
+      },
+      "measured_in": "milestone 1"
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/7985",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 22.5,
+        "before": 3.5,
+        "after": 3.3
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/9613",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 9.7,
+        "before": 3.1,
+        "after": 3.2
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/10149",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 7.1,
+        "before": 4.9,
+        "after": 3.5
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/10248",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.1,
+        "before": 3.1,
+        "after": 2.9
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/10649",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 22.9,
+        "before": 2.7,
+        "after": 3.1
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/11250",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.1,
+        "before": 3.3,
+        "after": 2.8
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/12664",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 10.1,
+        "before": 5.4,
+        "after": 3.4
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/13563",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.7,
+        "before": 2.7,
+        "after": 3.0
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/15145",
+      "split": "final",
+      "state": "built",
+      "build_seconds": {
+        "environment": 20.1,
+        "before": 2.9,
+        "after": 2.6
+      },
+      "measured_in": "milestone 2"
+    },
+    {
+      "pr": "https://github.com/ytdl-org/youtube-dl/pull/9288",
+      "split": "tuning",
+      "state": "built",
+      "build_seconds": {
+        "environment": 20.4,
+        "before": 2.5,
+        "after": 2.3
+      },
+      "measured_in": "milestone 2"
+    }
+  ]
+}

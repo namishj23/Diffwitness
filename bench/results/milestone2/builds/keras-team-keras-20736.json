@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/keras-team/keras/pull/20736",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:37:28Z",
+      "inputs_sha256": "fc84ca153a639b1b6cba01ffce97c12faa014e43e6c47c32fc0b9523170e6f24",
+      "before": "26e71f5aff68ccac9c7651f6de802af81f720b1d",
+      "after": "f97be63281f505530cf5e88187e2faadbeb2ea07",
+      "python_image": "python:3.11.11-bookworm@sha256:4ca910a51a1a474e5d95aa52455331b2a94272eeae3c498be1ad7a2ff9b00bf3",
+      "imports": [
+        "keras"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 128.6,
+        "before": 5.8,
+        "after": 5.7
+      }
+    }
+  ]
+}

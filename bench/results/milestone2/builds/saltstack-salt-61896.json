@@ -1,0 +1,40 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/saltstack/salt/pull/61896",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:44:47Z",
+      "inputs_sha256": "0a346eb042a492bb45dea3218e426d8c0587200a813352aae00d2ef9a6302e38",
+      "before": "3bab5bdd3f2cb1767bd8264374d665baed5f5049",
+      "after": "4005843f42d88d4733d5c84fe1185f815cfc1a6e",
+      "python_image": "python:3.9.12-bullseye@sha256:76fe1cd08db04656b7d47dd9b9e888b037ba40f46679996c0782c099312ac4fe",
+      "imports": [
+        "salt",
+        "salt.minion"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 34.1,
+        "before": 13.7,
+        "after": 9.3
+      }
+    },
+    {
+      "started_utc": "2027-01-01T18:58:03Z",
+      "inputs_sha256": "d5ee9914047c37de9ad8626a8fbbda6b29211bc42b1d00eb754972c0cb962d94",
+      "before": "3bab5bdd3f2cb1767bd8264374d665baed5f5049",
+      "after": "4005843f42d88d4733d5c84fe1185f815cfc1a6e",
+      "python_image": "python:3.9.12-bullseye@sha256:76fe1cd08db04656b7d47dd9b9e888b037ba40f46679996c0782c099312ac4fe",
+      "imports": [
+        "salt",
+        "salt.minion"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 15.9,
+        "before": 10.5,
+        "after": 13.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/MozillaSecurity/grizzly/pull/443",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:32:35Z",
+      "inputs_sha256": "a3ff9fa5f43fc9e6390e628516c8db9062b387508ce4824a9e70394588125622",
+      "before": "879bdf93a1cc44f30c12da3a2642d9f654ea3637",
+      "after": "01d2798bf588bb6f9050261bf81ea2ca6bb0d72b",
+      "python_image": "python:3.11.9-bookworm@sha256:c95170ff7d59de63e9445d3d503644a635c1b8cb7f4fa99f19a1c76da92a849a",
+      "imports": [
+        "grizzly",
+        "loki",
+        "sapphire"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 6.6,
+        "before": 3.7,
+        "after": 4.9
+      }
+    }
+  ]
+}

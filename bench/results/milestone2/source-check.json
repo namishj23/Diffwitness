@@ -1,0 +1,1055 @@
+{
+  "format": "diffwitness-sources/1",
+  "prs": [
+    {
+      "pr": "https://github.com/GitGuardian/ggshield/pull/290",
+      "module": "ggshield",
+      "before": "/src/ggshield/__init__.py",
+      "after": "/src/ggshield/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/Kludex/starlette/pull/2815",
+      "module": "starlette",
+      "before": "/src/starlette/__init__.py",
+      "after": "/src/starlette/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/Kludex/uvicorn/pull/1916",
+      "module": "uvicorn",
+      "before": "/src/uvicorn/__init__.py",
+      "after": "/src/uvicorn/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/Kludex/uvicorn/pull/2243",
+      "module": "uvicorn",
+      "before": "/src/uvicorn/__init__.py",
+      "after": "/src/uvicorn/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/ManimCommunity/manim/pull/3520",
+      "module": "manim",
+      "before": "/src/manim/__init__.py",
+      "after": "/src/manim/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/ManimCommunity/manim/pull/3524",
+      "module": "manim",
+      "before": "/src/manim/__init__.py",
+      "after": "/src/manim/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/MozillaSecurity/grizzly/pull/441",
+      "module": "grizzly",
+      "before": "/src/grizzly/__init__.py",
+      "after": "/src/grizzly/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/MozillaSecurity/grizzly/pull/443",
+      "module": "grizzly",
+      "before": "/src/grizzly/__init__.py",
+      "after": "/src/grizzly/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/OpShin/opshin/pull/404",
+      "module": "opshin",
+      "before": "/src/opshin/__init__.py",
+      "after": "/src/opshin/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/RDFLib/rdflib/pull/2869",
+      "module": "rdflib",
+      "before": "/src/rdflib/__init__.py",
+      "after": "/src/rdflib/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/RDFLib/rdflib/pull/2925",
+      "module": "rdflib",
+      "before": "/src/rdflib/__init__.py",
+      "after": "/src/rdflib/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/agronholm/anyio/pull/779",
+      "module": "anyio",
+      "before": "/src/src/anyio/__init__.py",
+      "after": "/src/src/anyio/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/aio-libs/aiohttp/pull/5498",
+      "module": "aiohttp",
+      "before": "/src/aiohttp/__init__.py",
+      "after": "/src/aiohttp/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/aio-libs/yarl/pull/954",
+      "module": "yarl",
+      "before": "/src/yarl/__init__.py",
+      "after": "/src/yarl/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/basnijholt/adaptive-lighting/pull/590",
+      "module": "homeassistant.components.adaptive_lighting",
+      "before": "/src/custom_components/adaptive_lighting/__init__.py",
+      "after": "/src/custom_components/adaptive_lighting/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/celery/celery/pull/8058",
+      "module": "celery",
+      "before": "/src/celery/__init__.py",
+      "after": "/src/celery/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/celery/celery/pull/8064",
+      "module": "celery",
+      "before": "/src/celery/__init__.py",
+      "after": "/src/celery/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/celery/celery/pull/9430",
+      "module": "celery",
+      "before": "/src/celery/__init__.py",
+      "after": "/src/celery/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/celery/kombu/pull/1595",
+      "module": "kombu",
+      "before": "/src/kombu/__init__.py",
+      "after": "/src/kombu/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/celery/kombu/pull/1694",
+      "module": "kombu",
+      "before": "/src/kombu/__init__.py",
+      "after": "/src/kombu/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/cookiecutter/cookiecutter/pull/1997",
+      "module": "cookiecutter",
+      "before": "/src/cookiecutter/__init__.py",
+      "after": "/src/cookiecutter/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/coveragepy/coveragepy/pull/1851",
+      "module": "coverage",
+      "before": "/src/coverage/__init__.py",
+      "after": "/src/coverage/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/dask/pull/11736",
+      "module": "dask",
+      "before": "/src/dask/__init__.py",
+      "after": "/src/dask/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/dask/pull/9302",
+      "module": "dask",
+      "before": "/src/dask/__init__.py",
+      "after": "/src/dask/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/6016",
+      "module": "distributed",
+      "before": "/src/distributed/__init__.py",
+      "after": "/src/distributed/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/6975",
+      "module": "distributed",
+      "before": "/src/distributed/__init__.py",
+      "after": "/src/distributed/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/7007",
+      "module": "distributed",
+      "before": "/src/distributed/__init__.py",
+      "after": "/src/distributed/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/7075",
+      "module": "distributed",
+      "before": "/src/distributed/__init__.py",
+      "after": "/src/distributed/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/8511",
+      "module": "distributed",
+      "before": "/src/distributed/__init__.py",
+      "after": "/src/distributed/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/8793",
+      "module": "distributed",
+      "before": "/src/distributed/__init__.py",
+      "after": "/src/distributed/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/8810",
+      "module": "distributed",
+      "before": "/src/distributed/__init__.py",
+      "after": "/src/distributed/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/8823",
+      "module": "distributed",
+      "before": "/src/distributed/__init__.py",
+      "after": "/src/distributed/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/dask/distributed/pull/8968",
+      "module": "distributed",
+      "before": "/src/distributed/__init__.py",
+      "after": "/src/distributed/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/datalad/datalad/pull/3746",
+      "module": "datalad",
+      "before": "/src/datalad/__init__.py",
+      "after": "/src/datalad/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/elastic/apm-agent-python/pull/1938",
+      "module": "elasticapm",
+      "before": "/src/elasticapm/__init__.py",
+      "after": "/src/elasticapm/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/fastapi-users/fastapi-users/pull/636",
+      "module": "fastapi_users",
+      "before": "/src/fastapi_users/__init__.py",
+      "after": "/src/fastapi_users/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/fastapi/fastapi/pull/10895",
+      "module": "fastapi",
+      "before": "/src/fastapi/__init__.py",
+      "after": "/src/fastapi/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/fastapi/fastapi/pull/11867",
+      "module": "fastapi",
+      "before": "/src/fastapi/__init__.py",
+      "after": "/src/fastapi/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/fsspec/filesystem_spec/pull/1047",
+      "module": "fsspec",
+      "before": "/src/fsspec/__init__.py",
+      "after": "/src/fsspec/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/fsspec/filesystem_spec/pull/1377",
+      "module": "fsspec",
+      "before": "/src/fsspec/__init__.py",
+      "after": "/src/fsspec/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/fsspec/filesystem_spec/pull/1436",
+      "module": "fsspec",
+      "before": "/src/fsspec/__init__.py",
+      "after": "/src/fsspec/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/fsspec/filesystem_spec/pull/1576",
+      "module": "fsspec",
+      "before": "/src/fsspec/__init__.py",
+      "after": "/src/fsspec/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/fsspec/filesystem_spec/pull/1631",
+      "module": "fsspec",
+      "before": "/src/fsspec/__init__.py",
+      "after": "/src/fsspec/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/hangoutsbot/hangoutsbot/pull/776",
+      "module": "hangupsbot",
+      "before": "/src/hangupsbot/hangupsbot.py",
+      "after": "/src/hangupsbot/hangupsbot.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/huggingface/datasets/pull/6165",
+      "module": "datasets",
+      "before": "/src/src/datasets/__init__.py",
+      "after": "/src/src/datasets/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/keras-team/keras/pull/20064",
+      "module": "keras",
+      "before": "/src/keras/__init__.py",
+      "after": "/src/keras/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/keras-team/keras/pull/20736",
+      "module": "keras",
+      "before": "/src/keras/__init__.py",
+      "after": "/src/keras/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/krkn-chaos/krkn/pull/292",
+      "module": "kraken",
+      "before": "/src/kraken/__init__.py",
+      "after": "/src/kraken/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/marshmallow-code/apispec/pull/223",
+      "module": "apispec",
+      "before": "/src/apispec/__init__.py",
+      "after": "/src/apispec/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/marshmallow-code/marshmallow/pull/1632",
+      "module": "marshmallow",
+      "before": "/src/src/marshmallow/__init__.py",
+      "after": "/src/src/marshmallow/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/marshmallow-code/marshmallow/pull/2771",
+      "module": "marshmallow",
+      "before": "/src/src/marshmallow/__init__.py",
+      "after": "/src/src/marshmallow/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/meltano/sdk/pull/1752",
+      "module": "singer_sdk",
+      "before": "/src/singer_sdk/__init__.py",
+      "after": "/src/singer_sdk/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/meltano/sdk/pull/3023",
+      "module": "singer_sdk",
+      "before": "/src/singer_sdk/__init__.py",
+      "after": "/src/singer_sdk/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/mikf/gallery-dl/pull/5824",
+      "module": "gallery_dl",
+      "before": "/src/gallery_dl/__init__.py",
+      "after": "/src/gallery_dl/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/minio/minio-py/pull/1253",
+      "module": "minio",
+      "before": "/src/minio/__init__.py",
+      "after": "/src/minio/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/1703",
+      "module": "pymongo",
+      "before": "/src/pymongo/__init__.py",
+      "after": "/src/pymongo/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/1735",
+      "module": "pymongo",
+      "before": "/src/pymongo/__init__.py",
+      "after": "/src/pymongo/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/1951",
+      "module": "pymongo",
+      "before": "/src/pymongo/__init__.py",
+      "after": "/src/pymongo/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/1979",
+      "module": "pymongo",
+      "before": "/src/pymongo/__init__.py",
+      "after": "/src/pymongo/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/mongodb/mongo-python-driver/pull/2004",
+      "module": "pymongo",
+      "before": "/src/pymongo/__init__.py",
+      "after": "/src/pymongo/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/6682",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/6759",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/6814",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/6841",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/6941",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7019",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7059",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7338",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7414",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7424",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7447",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/networkx/networkx/pull/7739",
+      "module": "networkx",
+      "before": "/src/networkx/__init__.py",
+      "after": "/src/networkx/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/opendatateam/udata/pull/2913",
+      "module": "udata",
+      "before": "/src/udata/__init__.py",
+      "after": "/src/udata/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pandas-dev/pandas/pull/61985",
+      "module": "pandas",
+      "before": "/src/pandas/__init__.py",
+      "after": "/src/pandas/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pex-tool/pex/pull/1811",
+      "module": "pex",
+      "before": "/src/pex/__init__.py",
+      "after": "/src/pex/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pipecat-ai/pipecat/pull/2358",
+      "module": "pipecat",
+      "before": "/src/src/pipecat/__init__.py",
+      "after": "/src/src/pipecat/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pola-rs/polars/pull/25016",
+      "module": "polars",
+      "before": "/src/py-polars/src/polars/__init__.py",
+      "after": "/src/py-polars/src/polars/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/py-pdf/fpdf2/pull/1179",
+      "module": "fpdf",
+      "before": "/src/fpdf/__init__.py",
+      "after": "/src/fpdf/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pydata/xarray/pull/3936",
+      "module": "xarray",
+      "before": "/src/xarray/__init__.py",
+      "after": "/src/xarray/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pydata/xarray/pull/6389",
+      "module": "xarray",
+      "before": "/src/xarray/__init__.py",
+      "after": "/src/xarray/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pydata/xarray/pull/8575",
+      "module": "xarray",
+      "before": "/src/xarray/__init__.py",
+      "after": "/src/xarray/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pydata/xarray/pull/9369",
+      "module": "xarray",
+      "before": "/src/xarray/__init__.py",
+      "after": "/src/xarray/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pydata/xarray/pull/9530",
+      "module": "xarray",
+      "before": "/src/xarray/__init__.py",
+      "after": "/src/xarray/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/astroid/pull/1617",
+      "module": "astroid",
+      "before": "/src/astroid/__init__.py",
+      "after": "/src/astroid/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/astroid/pull/2459",
+      "module": "astroid",
+      "before": "/src/astroid/__init__.py",
+      "after": "/src/astroid/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/10044",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/10075",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/5158",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/5201",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/5402",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/5640",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/5662",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/7036",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/7386",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/7509",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/7520",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pylint-dev/pylint/pull/9728",
+      "module": "pylint",
+      "before": "/src/pylint/__init__.py",
+      "after": "/src/pylint/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pymeasure/pymeasure/pull/1004",
+      "module": "pymeasure",
+      "before": "/src/pymeasure/__init__.py",
+      "after": "/src/pymeasure/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pymeasure/pymeasure/pull/1043",
+      "module": "pymeasure",
+      "before": "/src/pymeasure/__init__.py",
+      "after": "/src/pymeasure/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pypa/pipenv/pull/6057",
+      "module": "pipenv",
+      "before": "/src/pipenv/__init__.py",
+      "after": "/src/pipenv/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pypa/pipenv/pull/6178",
+      "module": "pipenv",
+      "before": "/src/pipenv/__init__.py",
+      "after": "/src/pipenv/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pypa/pipenv/pull/6208",
+      "module": "pipenv",
+      "before": "/src/pipenv/__init__.py",
+      "after": "/src/pipenv/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pypa/pipenv/pull/6279",
+      "module": "pipenv",
+      "before": "/src/pipenv/__init__.py",
+      "after": "/src/pipenv/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pypa/setuptools-scm/pull/148",
+      "module": "setuptools_scm",
+      "before": "/src/setuptools_scm/__init__.py",
+      "after": "/src/setuptools_scm/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pytest-dev/pytest-xdist/pull/824",
+      "module": "xdist",
+      "before": "/src/src/xdist/__init__.py",
+      "after": "/src/src/xdist/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/pytest-dev/pytest/pull/11721",
+      "module": "_pytest",
+      "before": "/src/src/_pytest/__init__.py",
+      "after": "/src/src/_pytest/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/python-telegram-bot/python-telegram-bot/pull/4462",
+      "module": "telegram",
+      "before": "/src/telegram/__init__.py",
+      "after": "/src/telegram/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/reflex-dev/reflex/pull/4322",
+      "module": "reflex",
+      "before": "/src/reflex/__init__.py",
+      "after": "/src/reflex/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/saltstack/salt/pull/59943",
+      "module": "salt",
+      "before": "/src/salt/__init__.py",
+      "after": "/src/salt/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/saltstack/salt/pull/61896",
+      "module": "salt",
+      "before": "/src/salt/__init__.py",
+      "after": "/src/salt/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/saltstack/salt/pull/62043",
+      "module": "salt",
+      "before": "/src/salt/__init__.py",
+      "after": "/src/salt/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/scikit-learn/scikit-learn/pull/10830",
+      "module": "sklearn",
+      "before": "/src/sklearn/__init__.py",
+      "after": "/src/sklearn/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/scikit-learn/scikit-learn/pull/14702",
+      "module": "sklearn",
+      "before": "/src/sklearn/__init__.py",
+      "after": "/src/sklearn/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/scikit-learn/scikit-learn/pull/15832",
+      "module": "sklearn",
+      "before": "/src/sklearn/__init__.py",
+      "after": "/src/sklearn/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/scikit-learn/scikit-learn/pull/28348",
+      "module": "sklearn",
+      "before": "/src/sklearn/__init__.py",
+      "after": "/src/sklearn/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/scrapy/scrapy/pull/5971",
+      "module": "scrapy",
+      "before": "/src/scrapy/__init__.py",
+      "after": "/src/scrapy/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/sherlock-project/sherlock/pull/2111",
+      "module": "sherlock",
+      "before": "/src/sherlock/__init__.py",
+      "after": "/src/sherlock/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/sympy/sympy/pull/19425",
+      "module": "sympy",
+      "before": "/src/sympy/__init__.py",
+      "after": "/src/sympy/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/sympy/sympy/pull/19548",
+      "module": "sympy",
+      "before": "/src/sympy/__init__.py",
+      "after": "/src/sympy/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/sympy/sympy/pull/21589",
+      "module": "sympy",
+      "before": "/src/sympy/__init__.py",
+      "after": "/src/sympy/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/sympy/sympy/pull/21626",
+      "module": "sympy",
+      "before": "/src/sympy/__init__.py",
+      "after": "/src/sympy/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/sympy/sympy/pull/22286",
+      "module": "sympy",
+      "before": "/src/sympy/__init__.py",
+      "after": "/src/sympy/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/tortoise/tortoise-orm/pull/1756",
+      "module": "tortoise",
+      "before": "/src/tortoise/__init__.py",
+      "after": "/src/tortoise/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/tortoise/tortoise-orm/pull/1765",
+      "module": "tortoise",
+      "before": "/src/tortoise/__init__.py",
+      "after": "/src/tortoise/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/tortoise/tortoise-orm/pull/1779",
+      "module": "tortoise",
+      "before": "/src/tortoise/__init__.py",
+      "after": "/src/tortoise/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/10923",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/5403",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/5812",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/7724",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/8024",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/8067",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9041",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9146",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9170",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9246",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9271",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9391",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/treeverse/dvc/pull/9424",
+      "module": "dvc",
+      "before": "/src/dvc/__init__.py",
+      "after": "/src/dvc/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/typeddjango/django-stubs/pull/1805",
+      "module": "mypy_django_plugin",
+      "before": "/src/mypy_django_plugin/__init__.py",
+      "after": "/src/mypy_django_plugin/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/urwid/urwid/pull/809",
+      "module": "urwid",
+      "before": "/src/urwid/__init__.py",
+      "after": "/src/urwid/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/10149",
+      "module": "yt_dlp",
+      "before": "/src/yt_dlp/__init__.py",
+      "after": "/src/yt_dlp/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/10248",
+      "module": "yt_dlp",
+      "before": "/src/yt_dlp/__init__.py",
+      "after": "/src/yt_dlp/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/10649",
+      "module": "yt_dlp",
+      "before": "/src/yt_dlp/__init__.py",
+      "after": "/src/yt_dlp/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/11250",
+      "module": "yt_dlp",
+      "before": "/src/yt_dlp/__init__.py",
+      "after": "/src/yt_dlp/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/12664",
+      "module": "yt_dlp",
+      "before": "/src/yt_dlp/__init__.py",
+      "after": "/src/yt_dlp/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/13563",
+      "module": "yt_dlp",
+      "before": "/src/yt_dlp/__init__.py",
+      "after": "/src/yt_dlp/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/15145",
+      "module": "yt_dlp",
+      "before": "/src/yt_dlp/__init__.py",
+      "after": "/src/yt_dlp/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/7985",
+      "module": "yt_dlp",
+      "before": "/src/yt_dlp/__init__.py",
+      "after": "/src/yt_dlp/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/yt-dlp/yt-dlp/pull/9613",
+      "module": "yt_dlp",
+      "before": "/src/yt_dlp/__init__.py",
+      "after": "/src/yt_dlp/__init__.py",
+      "own_source": true
+    },
+    {
+      "pr": "https://github.com/ytdl-org/youtube-dl/pull/9288",
+      "module": "youtube_dl",
+      "before": "/src/youtube_dl/__init__.py",
+      "after": "/src/youtube_dl/__init__.py",
+      "own_source": true
+    }
+  ]
+}

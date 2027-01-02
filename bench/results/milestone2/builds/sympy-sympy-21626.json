@@ -1,0 +1,22 @@
+{
+  "format": "diffwitness-build/1",
+  "pr": "https://github.com/sympy/sympy/pull/21626",
+  "attempts": [
+    {
+      "started_utc": "2027-01-01T18:31:01Z",
+      "inputs_sha256": "cb2aa9b2dfed18601faa75587b182884e6bc4beeee0ae963af295d275715f7f6",
+      "before": "d95d4798b21a76d0f22ac265d3a0daca20baeb12",
+      "after": "f7bb8e05640c6748ae6bf1220d2d6ffd925c1d81",
+      "python_image": "python:3.8.11-buster@sha256:2a289cf6a2180556707fd5be4f2dbf86464e10f27af54f3d0fa4a1001f6898d0",
+      "imports": [
+        "sympy"
+      ],
+      "state": "built",
+      "build_seconds": {
+        "environment": 8.0,
+        "before": 10.9,
+        "after": 5.9
+      }
+    }
+  ]
+}
