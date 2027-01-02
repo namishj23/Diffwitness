@@ -590,6 +590,18 @@ A 200 response only shows that the page exists. It does not verify the claim.
 - No project test is run on any final-test PR, and recipes are written without seeing labels.
 - The 20 PRs from milestone 1 keep their results. They are not built again.
 - At most 30 minutes goes into fixing any one PR. Failures are published with a named cause.
+- **Added on 2027-01-02: the project must be loaded from the PR's own source**, on both versions. Some
+  packages depend on the project under test and silently bring in a released copy of it. Two images had
+  been recorded as built with such a copy beside the source (pandas and polars; both were fixed). The path
+  is looked up without running the project's code, so it says nothing about what a PR changed.
+- **Departures from the recipe rules**, each explained in `bench/build_recipes/`:
+  - Three old projects run on a newer Python than they declared or than was current, because no older one
+    works on arm64 with uv: youtube-dl#9288 (3.6.15), setuptools-scm#148 and hangoutsbot#776 (3.6.2).
+  - dvc#5403 uses moto 1.3.16, because the development version it pins is gone from PyPI.
+  - Some older projects are built with a setuptools released after their merge date, because uv needs it.
+- **Blindness:** six subagents wrote the recipes. Their tool calls were searched afterwards: none opened the
+  split file, a label folder or a PR page. One noted that PLAN.md shows the labels of milestone 1's 20 PRs,
+  which were not among the 134.
 
 ## Open questions (as of 2027-01-01)
 

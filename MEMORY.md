@@ -3,6 +3,33 @@
 Each entry has four parts: what it did, issues hit, what changed, what is done (spec p.7).
 Newest entry first.
 
+## 2027-01-02: Milestone 2: scorer, spending cap and builds (not finished)
+
+Branch `milestone-2/scorer-and-baseline`, from `main` at `925b1ea`. Run by Claude Code on Opus 5.6 with
+seven subagents: six wrote build recipes, one reviewed the scorer and the spending cap.
+
+**What it did**
+- Recorded the Gate 1 pass (D35), then wrote the rules for spending, scoring, the baseline and builds
+  before the code (D36 to D39).
+- Built the other 134 PRs: 132 build. With milestone 1's 20, that is 150 of 154.
+- Wrote the spending cap, the baseline and the scorer. No paid call has been made.
+
+**Issues hit**
+- The first spending cap could be passed unnoticed, because the SDK's own retries hid lost answers.
+- Two images recorded as built held a released copy of the project beside the PR's code. Both were fixed,
+  and every image is now checked for this.
+- Two processes building the same PR could lose an attempt. No record was lost.
+- The published single-prompt baseline saw the PRs' comments. Ours may not, so the two are not comparable.
+- The price of Claude Haiku 5.5 is five times higher for prompts over 100,000 tokens. v2 does not say so.
+
+**What changed**
+- New: `reviewer/`, `bench/score.py`, `bench/baseline.py`, `bench/builds.py`, `bench/build_recipes/`,
+  `bench/results/milestone2/`, `pyproject.toml`, `uv.lock` and four test files.
+
+**What is done**
+- 205 tests pass. One of three Gate 2 conditions is met: 113 of 114 final-test PRs build.
+- Next: the user's API key and paper example, then the baseline, its scores and the re-plan.
+
 ## 2027-01-01: Milestone 1, session 6: verdict tests, coding ownership and gate evidence
 
 Same branch, `milestone-1/session-6-verdict`. Run by Claude Code on Opus 5.6, with three read-only

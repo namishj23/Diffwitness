@@ -7,7 +7,8 @@ Status on 2027-01-01:
 - The planning documents are aligned with Roadmap v2, except that Claude Code now writes all code and
   tests, including the parts v2 marks HAND (DECISIONS.md D33).
 - **Milestone 1 is done.** All eight sessions are merged (PRs #2 to #7), and Gate 1 passed (D35).
-- **Milestone 2 is in progress** on branch `milestone-2/scorer-and-baseline`.
+- **Milestone 2 is in progress** on branch `milestone-2/scorer-and-baseline`. Everything that needs no
+  paid call is done. It waits for two things from the user: an API key, and the scorer's paper example.
 
 ## Milestones (summary)
 
@@ -319,11 +320,49 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 
 | # | Work (v2 p.5) | Status |
 |---|---------------|--------|
-| 1 | Spending cap, reply cache and call log, before the first paid call (D36) | in progress |
-| 2 | Build all 154 PRs on both versions, without using labels. Publish the failures with causes (D39) | in progress |
-| 3 | Scorer, checked against a small example the user works out on paper (D37) | in progress |
-| 4 | Baseline on the 40 tuning PRs: one prompt, no test running, three runs (D38) | waits for 1, 3 and an API key |
-| 5 | Re-plan the remaining hours | not started |
+| 1 | Spending cap, reply cache and call log, before the first paid call (D36) | done |
+| 2 | Build all 154 PRs on both versions, without using labels. Publish the failures with causes (D39) | done: 150 of 154 build |
+| 3 | Scorer, checked against a small example the user works out on paper (D37) | written and reviewed; waits for the user's example |
+| 4 | Baseline on the 40 tuning PRs: one prompt, no test running, three runs (D38) | ready to run; waits for an API key |
+| 5 | Re-plan the remaining hours | waits for the baseline's cost and scores |
+
+### Build results (measured 2027-01-01 and 2027-01-02)
+
+`bench/results/milestone2/builds.json` lists all 154 PRs with their state, build times and causes. Each of
+the 134 new PRs also has a record of every attempt in `bench/results/milestone2/builds/`. The 20 PRs of
+milestone 1 keep their results and were not built again.
+
+| Split | Regression | Clean | Build | Fail | Total |
+|-------|-----------:|------:|------:|-----:|------:|
+| Tuning | 20 of 20 | 17 of 20 | **37** | 3 | 40 |
+| Final test | 56 of 57 | 57 of 57 | **113** | 1 | 114 |
+
+The regression and clean columns count the PRs that build. Labels were read only after every recipe was
+final.
+
+- **Failures:** microsoft/graphrag#783, #1179 and #1209 need a lancedb version that is gone from PyPI.
+  bbolli/tumblr-utils#209 is a set of Python 2 scripts, for which uv installs no packages.
+- **What this allows later:** with 56 regressions, the 95% range at 50% recall is 37% to 63%, the best case
+  in v2 p.5's table. The stop rule for fewer than 30 regressions (v2 p.9) does not apply.
+- **Own source:** in all 150 PRs, both versions load the project from the PR's own source
+  (`python3 -m bench builds --check-source`; `source-check.json`).
+- **Not known:** whether the projects' own tests run. No project test was run, by rule (D39).
+
+**Risks for milestone 3, from the recipe writers:**
+- youtube-dl#9288, a tuning PR, gets pytest 2.9.2. The test runner uses options which that version probably
+  does not have.
+- The environment holds the before version's packages. A PR that adds a dependency may fail on the after
+  version for that reason alone (seen in celery#9430 and hangoutsbot#776).
+
+### Scorer and spending cap (reviewed 2027-01-01)
+
+- **Scorer** (`bench/score.py`): a separate reviewer wrote a second scorer from D37 alone. The two agree on
+  all 81,287 cases compared. The reviewer's deliberate mistakes showed six gaps in the tests, now closed.
+- **Spending cap** (`reviewer/model.py`): the same review found that the first version could pass the cap
+  unnoticed. It was rewritten before any paid call (D36). In 400 simulated trials with random failures and
+  restarts, it never counted less than was billed and never passed the cap.
+- **Baseline** (`reviewer/single_prompt.py`): three runs of 40 prompts can cost at most ₹180 if no attempt
+  has to be repeated (`uv run python -m bench baseline --dry-run`). Nothing has been spent.
 
 ### Gate 2 (v2 p.5)
 
@@ -331,9 +370,14 @@ The ORION download location was decided on 2026-12-30: `external/ORION/`, git-ig
 |-----------|----------|
 | The baseline is scored on the tuning PRs with cost logged. | not yet |
 | The scorer matches the hand-worked example. | not yet |
-| The number of buildable final-test PRs is written down. | not yet |
+| The number of buildable final-test PRs is written down. | **113 of 114: met** (`builds.json`) |
 
 Also at the gate: run the full test suite and record the counts (v2 p.3). Re-plan the remaining hours.
+
+**Full suite, 2027-01-02, at commit `4cd64ab`:** 205 test methods run, 205 passed, 0 failed, 0 errors, 0
+skipped, on Python 3.12 with Docker, one process per test file. It must run again after the last code
+change of the milestone. The tests now need `uv run python -m unittest discover`, because the reviewer
+uses the Anthropic SDK.
 
 Be ready to explain: one false positive and one false negative from the results (v2 p.5).
 
